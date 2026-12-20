@@ -122,15 +122,15 @@ test('gallery media are unique named assets on this site', () => {
   }
 });
 
-test('homepage hero uses the approved still and never preloads or embeds video in server HTML', () => {
+test('homepage hero uses only the clean still and booking and treatment links', () => {
   const home = built('index');
   const hero = home.match(/<section[^>]+aria-labelledby="home-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
-  assert.match(hero, /carbon-laser-hands\.jpg/);
-  assert.match(hero, /href="\/reels#carbon-laser-hands"/);
+  assert.match(hero, /clinic-hero-hands\.jpg/);
+  assert.ok(fs.statSync("public/media/clinic-hero-hands.jpg").size > 0);
+  assert.match(hero, /href="\/services"/);
   assert.match(hero, /href="\/book"/);
-  assert.doesNotMatch(hero, /<video|carbon-laser-hands\.mp4/);
-  assert.match(hero, /Hero_motionLayer/);
+  assert.doesNotMatch(hero, /<video|\.mp4|Pause background|Play background|Watch the Carbon Laser reel|href="\/reels|Hero_motionLayer/);
   assert.match(hero, /Hero_scrim/);
 });
 
@@ -162,9 +162,11 @@ test('services and treatment pages use only approved matching treatment photogra
 });
 
 test('reel cards route to the immersive viewer with a return path and controls', () => {
-  for (const route of ['index','gallery','treatments/carbon']) {
-    assert.match(built(route), /href="\/reels#carbon-laser-hands"/, route);
+  for (const route of ['index','treatments/carbon']) {
+    assert.match(built(route), /href="\/gallery#carbon-laser-hands"/, route);
+    assert.doesNotMatch(built(route), /href="\/reels/, route);
   }
+  assert.match(built('gallery'), /href="\/reels#carbon-laser-hands"/);
   const viewer = built('reels');
   assert.match(viewer, /aria-label="Back to gallery"[^>]*href="\/gallery"|href="\/gallery"[^>]*aria-label="Back to gallery"/);
   assert.match(viewer, /data-immersive-reels/);
@@ -175,12 +177,4 @@ test('reel cards route to the immersive viewer with a return path and controls',
   for (const text of ['aria-label="Play reel"', 'aria-label="Share reel"', 'aria-label="Like reel on this device"']) {
     assert.ok(viewer.includes(text), text);
   }
-});
-
-test('the optional hero motion respects reduced motion and data saver', () => {
-  const { backgroundMotionAllowed } = load('src/lib/gallery.ts');
-  assert.equal(backgroundMotionAllowed(false, undefined), true);
-  assert.equal(backgroundMotionAllowed(true, undefined), false);
-  assert.equal(backgroundMotionAllowed(false, true), false);
-  assert.equal(backgroundMotionAllowed(true, true), false);
 });

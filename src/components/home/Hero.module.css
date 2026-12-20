@@ -31,43 +31,8 @@
 .body { margin-top: var(--space-4); font: var(--text-body-lg); color: var(--mist); max-width: 38ch; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 .actions a { min-height: 44px; }
-.reelLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; text-decoration: underline; text-underline-offset: .25em; }
 @media (max-width: 720px) {
   .photo { object-position: center 46%; }
   .scrim { background: linear-gradient(0deg, rgba(18,16,15,.95), rgba(18,16,15,.77) 63%, rgba(18,16,15,.33)); }
   .inner { align-items: flex-end; }
 }
-
-.motionLayer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.motionVideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  object-fit: cover;
-  object-position: center 48%;
-  transition: opacity .25s ease;
-}
-.motionVideo[data-playing="true"] { opacity: 1; }
-.motionControl {
-  position: absolute;
-  z-index: 2;
-  inset: auto clamp(.85rem, 3vw, 1.75rem) .75rem auto;
-  min-height: 44px;
-  padding: .4rem .75rem;
-  border: 1px solid var(--ash-white);
-  border-radius: var(--radius-pill);
-  background: rgba(24,22,20,.87);
-  color: var(--ash-white);
-  cursor: pointer;
-}
-.motionControl:focus-visible { outline: 2px solid var(--ash-white); outline-offset: 3px; }
-.hero:has(.motionControl) .inner { padding-bottom: max(4.25rem, clamp(2.5rem, 7vw, 5rem)); }
-@media (max-width: 720px) { .motionVideo { object-position: center 46%; } }
-@media (prefers-reduced-motion: reduce) { .motionLayer, .motionControl { display: none; } }

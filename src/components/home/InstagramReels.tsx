@@ -28,7 +28,7 @@ export default function InstagramReels() {
         </div>
 
         <ul className={styles.grid}>
-          {galleryReels.map(reel => <li key={reel.id}><ReelTile reel={reel} /></li>)}
+          {galleryReels.map(reel => <li key={reel.id}><ReelTile reel={reel} destination="gallery" /></li>)}
         </ul>
         <div className={styles.links}><Link href="/gallery" className="btn btn--ghost">Explore the clinic gallery</Link></div>
         <p>More clinic updates on Instagram:{" "}

@@ -76,8 +76,8 @@ export default async function TreatmentPage({ params }: Props) {
           <TreatmentOptions items={t.items} />
           {t.slug === "carbon" && (
             <p className={styles.demo}>
-              <Link href="/reels#carbon-laser-hands" className="btn btn--ghost">
-                Watch the Carbon Laser demonstration
+              <Link href="/gallery#carbon-laser-hands" className="btn btn--ghost">
+                View the Carbon Laser demonstration in the gallery
               </Link>
             </p>
           )}
