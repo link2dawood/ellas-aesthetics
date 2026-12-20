@@ -1,7 +1,7 @@
 export type IconName =
   | "laser" | "facial" | "skin" | "prp"
   | "pin" | "clock" | "phone" | "star" | "whatsapp" | "instagram"
-  | "arrow" | "chevron" | "menu" | "close" | "check" | "grid" | "play";
+  | "arrow" | "chevron" | "menu" | "close" | "check" | "grid" | "play" | "heart" | "share";
 
 interface IconProps {
   name: IconName;
@@ -26,6 +26,8 @@ const paths: Record<IconName, React.ReactNode> = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   grid: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>,
+  heart: <path d="M20 9c0-2.4-1.8-4-4-4-1.6 0-3 1-4 2.2C11 6 9.6 5 8 5 5.8 5 4 6.6 4 9c0 4.2 4.7 7.7 8 10 3.3-2.3 8-5.8 8-10Z" />,
+  share: <path d="M12 16V3m-4 4 4-4 4 4m-9 3H5v11h14V10h-2" />,
   play: <path d="M9 6.5v11l9-5.5Z" />,
 };
 

@@ -1,31 +1,75 @@
-.feed { display: grid; gap: 2rem; }
-.reel { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 5vw, 3rem); scroll-margin-top: 8rem; }
-.reel:target .screen { outline: 2px solid var(--focus); outline-offset: 4px; }
-.screen { background: var(--charcoal); overflow: hidden; border-radius: var(--radius-md); }
-.screen video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; max-height: 68svh; object-fit: contain; }
-.info { display: grid; min-width: 0; gap: .75rem; }
-.info p { color: var(--ink-soft); }
-.info small { color: var(--ink-muted); }
-.controls { display: flex; flex-wrap: wrap; gap: .5rem; }
-.controls button { min-height: 44px; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: inherit; }
-.controls button:not(:disabled) { cursor: pointer; }
-.controls button:hover:not(:disabled), .controls button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
-.controls button:disabled { opacity: .55; }
-.share { display: grid; gap: .25rem; min-width: 0; }
+.feed {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.feed::-webkit-scrollbar { display: none; }
+.reel {
+  position: relative;
+  height: 100%;
+  isolation: isolate;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #151413;
+}
+.reel video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  background: transparent;
+  border: 0;
+  color: var(--ash-white);
+  cursor: pointer;
+}
+.toggle:focus-visible { outline: 2px solid var(--ash-white); outline-offset: -4px; }
+.glyph {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(18,17,16,.73);
+}
+.overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  padding: 3rem 1rem max(1rem, env(safe-area-inset-bottom));
+  gap: .7rem;
+  background: linear-gradient(0deg, rgba(0,0,0,.90), rgba(0,0,0,.67) 54%, transparent);
+}
+.info { min-width: 0; display: grid; gap: .25rem; }
+.info h2 { font: var(--text-heading-3); }
+.info p { font: var(--text-caption); color: var(--mist); max-width: 48ch; }
+.info small { color: var(--silver); }
+.info .status:empty { display: none; }
+.actions { display: grid; gap: .45rem; flex: none; pointer-events: auto; }
+.actions button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--slate);
+  background: rgba(18,17,16,.72);
+  color: var(--ash-white);
+  cursor: pointer;
+}
+.actions button:focus-visible { outline: 2px solid var(--ash-white); outline-offset: 2px; }
+.actions button[aria-pressed="true"] svg { fill: currentColor; }
+.share { display: grid; min-width: 0; gap: .25rem; pointer-events: auto; }
 .share input { width: 100%; min-width: 0; padding: .5rem; }
-@media (max-width: 700px) {
-  .feed { max-block-size: 86svh; overflow-y: auto; scroll-snap-type: y proximity; padding: 4px; }
-  .feed:has(.reel:only-child) { max-block-size: none; overflow: visible; scroll-snap-type: none; }
-  .reel { grid-template-columns: minmax(0, 1fr); scroll-snap-align: start; scroll-margin-top: 1rem; }
-  .screen video { max-height: 60svh; }
-}
-@media (prefers-reduced-motion: reduce) { .feed { scroll-snap-type: none; } }
-
-.feed .reel { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); }
-.feed .screen { outline: 1px solid var(--slate); }
-.feed .info p { color: var(--mist); }
-.feed .info small { color: var(--silver); }
-.feed .controls button:hover:not(:disabled), .feed .controls button[aria-pressed="true"] { background: var(--mist); color: var(--charcoal); border-color: var(--mist); }
-@media (max-width: 700px) {
-  .feed .reel { grid-template-columns: minmax(0, 1fr); }
-}

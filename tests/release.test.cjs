@@ -24,7 +24,8 @@ test('only the dedicated viewer embeds the approved reel', () => {
   for (const route of routes.filter(r => r !== 'reels')) {
     assert.doesNotMatch(built(route), /carbon-laser-hands\.mp4/, route);
   }
-  assert.match(viewer, /<video[^>]*controls[^>]*preload="none"/);
+  assert.match(viewer, /<video[^>]*plays(?:I|i)nline[^>]*preload="none"/i);
+  assert.doesNotMatch(viewer, /<video[^>]*\bcontrols\b/i);
   assert.doesNotMatch(viewer, /<video[^>]*autoplay/i);
 });
 
@@ -106,7 +107,7 @@ test('gallery uses safe app-local deep links and clamps playback seeks', () => {
   assert.equal(seekTime(12, -10, 30), 2);
   assert.equal(seekTime(12, 10, NaN), 0);
   assert.match(built('gallery'), /id="carbon-laser-hands"/);
-  assert.match(built('reels'), /Likes and viewing status stay on this device/);
+  assert.match(built('reels'), /Like reel on this device/);
   assert.doesNotMatch(built('gallery'), /<video[^>]*autoplay/i);
 });
 
@@ -121,7 +122,7 @@ test('gallery media are unique named assets on this site', () => {
   }
 });
 
-test('homepage hero uses the approved still and links to booking and the reel without embedding video', () => {
+test('homepage hero uses the approved still and never preloads or embeds video in server HTML', () => {
   const home = built('index');
   const hero = home.match(/<section[^>]+aria-labelledby="home-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
@@ -129,6 +130,8 @@ test('homepage hero uses the approved still and links to booking and the reel wi
   assert.match(hero, /href="\/reels#carbon-laser-hands"/);
   assert.match(hero, /href="\/book"/);
   assert.doesNotMatch(hero, /<video|carbon-laser-hands\.mp4/);
+  assert.match(hero, /Hero_motionLayer/);
+  assert.match(hero, /Hero_scrim/);
 });
 
 test('dedicated clinic pages have navigation, phone, maps and a booking form', () => {
@@ -163,11 +166,21 @@ test('reel cards route to the immersive viewer with a return path and controls',
     assert.match(built(route), /href="\/reels#carbon-laser-hands"/, route);
   }
   const viewer = built('reels');
-  assert.match(viewer, /href="\/gallery"[^>]*>Back to gallery</);
+  assert.match(viewer, /aria-label="Back to gallery"[^>]*href="\/gallery"|href="\/gallery"[^>]*aria-label="Back to gallery"/);
+  assert.match(viewer, /data-immersive-reels/);
   assert.match(viewer, /id="carbon-laser-hands"/);
   assert.match(viewer, /aria-describedby="carbon-laser-hands-description"/);
   assert.match(viewer, /hands prepared with a carbon layer.*silent treatment demonstration/);
-  for (const text of ['Back 10 seconds', 'Forward 10 seconds', 'Stop &amp; reset', 'Share reel', 'Like']) {
+  assert.doesNotMatch(viewer, /Back 10 seconds|Forward 10 seconds|Stop &amp; reset/);
+  for (const text of ['aria-label="Play reel"', 'aria-label="Share reel"', 'aria-label="Like reel on this device"']) {
     assert.ok(viewer.includes(text), text);
   }
+});
+
+test('the optional hero motion respects reduced motion and data saver', () => {
+  const { backgroundMotionAllowed } = load('src/lib/gallery.ts');
+  assert.equal(backgroundMotionAllowed(false, undefined), true);
+  assert.equal(backgroundMotionAllowed(true, undefined), false);
+  assert.equal(backgroundMotionAllowed(false, true), false);
+  assert.equal(backgroundMotionAllowed(true, true), false);
 });

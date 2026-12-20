@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import ReelFeed from "@/components/gallery/ReelFeed";
 import { galleryReels } from "@/data/gallery";
 import styles from "./reels.module.css";
@@ -10,14 +11,13 @@ export const metadata: Metadata = {
 };
 
 export default function ReelsPage() {
-  return <section className={styles.viewer} aria-labelledby="reels-heading">
-    <div className={`container ${styles.inner}`}>
-      <header className={styles.heading}>
-        <div><p className="eyebrow">Ella’s Aesthetics</p><h1 id="reels-heading">Clinic reels</h1></div>
-        <Link href="/gallery" className="btn btn--onDark">Back to gallery</Link>
-      </header>
-      <p className={styles.note}>Likes and viewing status stay on this device.</p>
-      <ReelFeed reels={galleryReels} />
-    </div>
+  return <section className={styles.viewer} data-immersive-reels aria-labelledby="reels-heading">
+    <header className={styles.heading}>
+      <h1 id="reels-heading">Clinic reels</h1>
+      <Link href="/gallery" className={styles.close} aria-label="Back to gallery">
+        <Icon name="close" size={22} />
+      </Link>
+    </header>
+    <ReelFeed reels={galleryReels} />
   </section>;
 }

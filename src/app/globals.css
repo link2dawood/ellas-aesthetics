@@ -276,3 +276,5 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+body:has([data-immersive-reels]) [data-site-chrome] { display: none; }

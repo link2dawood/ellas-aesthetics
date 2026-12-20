@@ -6,6 +6,7 @@ import styles from "./FloatingWhatsApp.module.css";
 export default function FloatingWhatsApp() {
   return (
     <a
+      data-site-chrome
       href={whatsAppLink(
         `Assalam o Alaikum, I'd like to ask about treatments at ${site.name}.`,
       )}

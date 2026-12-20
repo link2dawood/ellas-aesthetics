@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroBackground from "./HeroBackground";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -13,6 +14,7 @@ export default function Hero() {
         sizes="100vw"
         className={styles.photo}
       />
+      <HeroBackground />
       <div className={styles.scrim} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>

@@ -10,7 +10,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer data-site-chrome className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brand}>
           <Image src="/media/ellas-aesthetics-logo-white.svg" alt={site.name} width={160} height={40} />

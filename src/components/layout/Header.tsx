@@ -49,7 +49,7 @@ export default function Header() {
   return (
     <>
       {/* Branch strip: pick a branch, see its phone number */}
-      <div className={styles.topbar}>
+      <div data-site-chrome className={styles.topbar}>
         <div className={`container ${styles.topbarInner}`}>
           <div className={styles.branchTabs} role="group" aria-label="Choose a branch">
             {branchList.map((b) => (
@@ -77,7 +77,7 @@ export default function Header() {
         </div>
       </div>
 
-      <header className={styles.header}>
+      <header data-site-chrome className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <Link href="/" className={styles.logo} onClick={closeAll}>
             <Image src="/media/ellas-aesthetics-logo.svg" alt={site.name} width={160} height={40} />

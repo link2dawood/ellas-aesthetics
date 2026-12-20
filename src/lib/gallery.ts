@@ -8,3 +8,7 @@ export function reelShareUrl(origin: string, id: string): string {
   url.hash = id;
   return url.href;
 }
+
+export function backgroundMotionAllowed(reducedMotion: boolean, saveData?: boolean): boolean {
+  return !reducedMotion && !saveData;
+}
