@@ -39,22 +39,22 @@
 .hero { touch-action: pan-y pinch-zoom; }
 .inner { flex-direction: column; align-items: stretch; justify-content: center; min-height: clamp(27rem, 68svh, 43rem); }
 .copy { padding-bottom: 2.75rem; }
-.controls { position: absolute; inset: auto 0 0; padding: 0 1rem .75rem; display: flex; align-items: center; justify-content: center; gap: clamp(.15rem, 1vw, .6rem); }
-.controls button { display: grid; place-items: center; background: #171614; color: #fff; border: 1px solid #94918d; border-radius: 50%; min-width: 42px; min-height: 42px; font-size: 1.25rem; cursor: pointer; }
+/* Edge arrows remain separate from the slide indicators. */
+.controls { position: absolute; inset: 0; pointer-events: none; }
+.controls button { display: grid; place-items: center; background: #171614; color: white; border: 1px solid #94918d; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; pointer-events: auto; }
 .controls button:hover { background: #45413e; }
 .controls button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
-.dots { display: flex; flex-wrap: wrap; justify-content: center; }
-.controls .dots button { border: 0; min-width: 24px; min-height: 28px; padding: 0; background: transparent; }
+.previous, .next { position: absolute; top: 50%; transform: translateY(-50%); }
+.previous { left: clamp(.4rem, 1.7vw, 1.7rem); }
+.next { right: clamp(.4rem, 1.7vw, 1.7rem); }
+.inner { padding-inline: max(4rem, var(--space-6)); }
+.dots { position: absolute; inset: auto 0 .7rem; display: flex; justify-content: center; }
+.controls .dots button { border: 0; width: 24px; height: 32px; padding: 0; background: transparent; }
 .dots button span { width: 7px; height: 7px; border-radius: 50%; background: #c0bcb7; box-shadow: 0 0 0 1px #171614; }
 .dots button[aria-current] span { width: 12px; height: 12px; background: white; }
 @media (max-width: 720px) {
-  .inner { align-items: stretch; }
-  .controls { padding-inline: .25rem; }
-  .controls button { min-width: 40px; min-height: 40px; }
-}
-@media (max-width: 420px) {
-  .copy { padding-bottom: 4.5rem; }
-  .controls { display: grid; grid-template-columns: repeat(3, 42px); column-gap: .55rem; }
-  .controls .dots { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(10, 24px); justify-content: center; }
-  .controls > button { grid-row: 2; }
+  .inner { align-items: stretch; padding-inline: var(--space-4); }
+  .previous, .next { top: auto; bottom: .4rem; transform: none; }
+  .dots { inset: auto 48px .78rem; }
+  .controls .dots button { min-width: 0; }
 }

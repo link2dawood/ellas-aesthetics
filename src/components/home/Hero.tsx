@@ -65,9 +65,8 @@ export default function Hero() {
       data-slide={slide.slug}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={(event) => {
-        if (!(event.target instanceof HTMLElement) || !event.target.dataset.rotation) setPlaying(false);
-      }}
+      onFocusCapture={() => setPlaying(false)}
+      onPointerDown={() => setPlaying(false)}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -106,17 +105,15 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-        <div className={styles.controls} aria-label="Choose a treatment slide" role="group">
-          <button type="button" aria-label="Previous slide" onClick={() => pick(index - 1)}>‹</button>
+      </div>
+      <div className={styles.controls} aria-label="Choose a treatment slide" role="group" data-hero-navigation="side">
+          <button type="button" className={styles.previous} aria-label="Previous slide" onClick={() => pick(index - 1)}>‹</button>
           <div className={styles.dots}>
             {slides.map((entry, i) => <button key={entry.slug} type="button"
               aria-label={`Show slide: ${entry.name}`} aria-current={i === index ? "true" : undefined}
               onClick={() => pick(i)}><span /></button>)}
           </div>
-          <button type="button" aria-label="Next slide" onClick={() => pick(index + 1)}>›</button>
-          {!reduced && <button type="button" data-rotation="true" aria-label={playing ? "Pause slides" : "Play slides"}
-            onClick={() => setPlaying(on => !on)}>{playing ? "Ⅱ" : "▷"}</button>}
-        </div>
+          <button type="button" className={styles.next} aria-label="Next slide" onClick={() => pick(index + 1)}>›</button>
       </div>
     </section>
   );

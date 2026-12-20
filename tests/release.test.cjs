@@ -130,7 +130,7 @@ test('homepage hero uses only the clean still and booking and treatment links', 
   assert.ok(fs.statSync("public/media/clinic-hero-hands.jpg").size > 0);
   assert.match(hero, /href="\/services"/);
   assert.match(hero, /href="\/book"/);
-  assert.doesNotMatch(hero, /<video|\.mp4|Pause background|Play background|Watch the Carbon Laser reel|href="\/reels|Hero_motionLayer/);
+  assert.doesNotMatch(hero, /<video|\.mp4|Pause background|Play background|Pause slides|Play slides|Watch the Carbon Laser reel|href="\/reels|Hero_motionLayer/);
   assert.match(hero, /Hero_scrim/);
 });
 
@@ -188,6 +188,7 @@ test('hero wraps navigation, distinguishes deliberate swipe from vertical scroll
   assert.equal(swipeDirection(20, 3), 0);
   assert.equal(swipeDirection(85, 90), 0);
   assert.match(built('index'), /aria-roledescription="carousel"/);
+  assert.match(built('index'), /data-hero-navigation="side"/);
   assert.match(built('index'), /Previous slide/);
   assert.match(built('index'), /Next slide/);
   assert.match(built('index'), /Book Consultation/);
