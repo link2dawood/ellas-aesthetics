@@ -211,3 +211,12 @@ test('branch photos use the original locations and disclose the Bahawalpur fallb
   assert.equal(branches.bahawalpur.photoCity, 'Multan');
   assert.match(built('branches/bahawalpur'), /Photo: (?:<!-- -->)?Multan(?:<!-- -->)? clinic/);
 });
+
+test('location cards keep clinic photos and omit the repeated branch logos', () => {
+  for (const route of ['index', 'locations']) {
+    const html = built(route);
+    assert.match(html, /clinic-karachi-reception\.webp/);
+    assert.match(html, /clinic-multan-reception\.webp/);
+    assert.doesNotMatch(html, /branch-(?:karachi|multan|bahawalpur)\.svg/);
+  }
+});

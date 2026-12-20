@@ -32,7 +32,6 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
 
               <div className={styles.bodyWrap}>
                 {b.photoCity && <small>Photo: {b.photoCity} clinic</small>}
-                <Image src={`/media/branch-${b.slug}.svg`} alt="" width={160} height={46} />
                 <h3>
                   {b.city}
                   {b.main && <span className={styles.badge}>Main branch</span>}
