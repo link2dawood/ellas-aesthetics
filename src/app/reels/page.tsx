@@ -1,3 +1,4 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
@@ -6,6 +7,7 @@ import { galleryReels } from "@/data/gallery";
 import styles from "./reels.module.css";
 
 export const metadata: Metadata = {
+  ...pageCanonical("/reels"),
   title: "Clinic reels",
   description: "Watch Ella’s Aesthetics clinic treatment demonstrations in the on-site reel viewer.",
 };

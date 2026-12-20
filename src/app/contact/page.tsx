@@ -1,3 +1,4 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
@@ -7,6 +8,7 @@ import { whatsAppLink } from "@/lib/whatsapp";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
+  ...pageCanonical("/contact"),
   title: "Contact us",
   description: "Find clinic phone numbers, WhatsApp, opening hours and directions for Ella’s Aesthetics.",
 };

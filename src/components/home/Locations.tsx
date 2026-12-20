@@ -45,7 +45,7 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
                     <a href={b.tel}>{b.phone}</a>
                   </li>
                   <li className={styles.rating}>
-                    <Icon name="star" size={16} /> {b.rating}
+                    <Icon name="star" size={16} /> <a href={b.map} target="_blank" rel="noopener noreferrer">Read Google reviews</a>
                   </li>
                   <li><Icon name="grid" size={16} /> Plus code {b.plus}</li>
                 </ul>

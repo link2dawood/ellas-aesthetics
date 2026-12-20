@@ -1,9 +1,11 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import Locations from "@/components/home/Locations";
 import MapSection from "@/components/home/MapSection";
 
 export const metadata: Metadata = {
+  ...pageCanonical("/locations"),
   title: "Clinic locations",
   description: "Explore Ella’s Aesthetics clinics in Multan, Karachi and Bahawalpur. Find maps, directions and contacts.",
 };

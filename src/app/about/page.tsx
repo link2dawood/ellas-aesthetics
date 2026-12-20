@@ -1,8 +1,10 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
+  ...pageCanonical("/about"),
   title: "About the clinic",
   description: "Learn about Ella’s Aesthetics, our three clinics and how to arrange a consultation.",
 };

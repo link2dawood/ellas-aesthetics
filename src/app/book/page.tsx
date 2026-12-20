@@ -1,9 +1,11 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import BookingForm from "@/components/booking/BookingForm";
 
 export const metadata: Metadata = {
+  ...pageCanonical("/book"),
   title: "Book an appointment",
   description: "Prepare an appointment request for Ella’s Aesthetics in Multan, Karachi or Bahawalpur.",
 };

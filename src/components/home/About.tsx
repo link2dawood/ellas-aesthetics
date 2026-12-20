@@ -3,7 +3,6 @@ import styles from "./About.module.css";
 
 const stats = [
   { value: "3", label: "Branches" },
-  { value: "1,600+", label: "Google reviews, rated 4.7–4.8 ★" },
   { value: "11–10", label: "Open 11 AM – 10 PM" },
 ];
 

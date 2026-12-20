@@ -1,3 +1,5 @@
+import { pageCanonical } from "@/lib/seo";
+import GoogleReviews from "@/components/home/GoogleReviews";
 import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
 import ServicesGrid from "@/components/home/ServicesGrid";
@@ -7,6 +9,8 @@ import Locations from "@/components/home/Locations";
 import MapSection from "@/components/home/MapSection";
 import BookingForm from "@/components/booking/BookingForm";
 
+export const metadata = pageCanonical("/");
+
 export default function HomePage() {
   return (
     <>
@@ -14,6 +18,7 @@ export default function HomePage() {
       <About />
       <ServicesGrid />
       <InstagramReels />
+      <GoogleReviews />
       <ConsultCta />
 
       <section className="section" id="book">

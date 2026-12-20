@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import { site } from "@/data/site";
+import { siteOrigin } from "@/lib/seo";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -14,6 +15,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: {
     default: `${site.name} — Advanced Aesthetic & Skin Care`,
     template: `%s — ${site.name}`,

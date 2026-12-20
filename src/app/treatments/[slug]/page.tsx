@@ -1,3 +1,4 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTreatment(slug);
   if (!t) return { title: "Treatment not found" };
   return {
+    ...pageCanonical(`/treatments/${slug}`),
     title: t.name,
     description: t.lead,
   };

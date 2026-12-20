@@ -8,9 +8,6 @@ export interface Branch {
   gaddr: string;
   phone: string;
   tel: string;
-  rating: string;
-  ratingValue: string;
-  reviewCount: number;
   plus: string;
   map: string;
   mapShort: string;

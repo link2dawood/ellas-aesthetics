@@ -1,3 +1,4 @@
+import { pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = getBranch(slug);
   if (!b) return { title: "Branch not found" };
   return {
+    ...pageCanonical(`/branches/${slug}`),
     title: `${b.city} clinic`,
     description: `${site.name} in ${b.city} — ${b.addr}. Open ${site.hours}. Call ${b.phone}.`,
   };
@@ -87,7 +89,7 @@ export default async function BranchPage({ params }: Props) {
                 <a href={b.tel}>{b.phone}</a>
               </li>
               <li className={styles.rating}>
-                <Icon name="star" size={18} /><span>{b.rating}</span>
+                <Icon name="star" size={18} /><a href={b.map} target="_blank" rel="noopener noreferrer">Read Google reviews</a>
               </li>
               <li>
                 <Icon name="whatsapp" size={18} />

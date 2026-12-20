@@ -220,3 +220,23 @@ test('location cards keep clinic photos and omit the repeated branch logos', () 
     assert.doesNotMatch(html, /branch-(?:karachi|multan|bahawalpur)\.svg/);
   }
 });
+
+test('home, treatments, branches and the other public pages have distinct canonical URLs', () => {
+  for(const route of routes) {
+    const url = 'https://www.ellasaesthetics.pk/' + (route === 'index' ? '' : route);
+    const actual = built(route).match(/rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(actual, url);
+    assert.equal(new URL(actual).href, url);
+  }
+});
+
+test('home links to authentic Google reviews for all branches without self-review markup', () => {
+  const home = built('index');
+  for(const city of ['Multan','Karachi','Bahawalpur']) {
+    assert.ok(home.includes(`Read ${city} clinic reviews on Google Maps`));
+  }
+  for(const uri of ['nSa7XMANdWzP9YbY7','yHE7YxaCiZFfnyxc6','MoLGJeGCy2ToqH6G6']) {
+    assert.ok(home.includes('https://maps.app.goo.gl/'+uri));
+  }
+  assert.doesNotMatch(home, /"@type"\s*:\s*"(Review|AggregateRating)"/);
+});
