@@ -20,7 +20,7 @@ export default function InstagramReels() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Icon name="instagram" size={16} /> Follow @{site.instagram}
+            <Icon name="instagram" size={16} /> Follow us on Instagram
           </a>
         </div>
 

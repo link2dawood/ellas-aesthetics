@@ -6,12 +6,13 @@
 
 .visit {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: var(--space-8);
   align-items: start;
 }
 
 .mapWrap {
+  min-inline-size: 0;
   position: relative;
   min-height: 420px;
   border-radius: var(--radius-md);
@@ -29,6 +30,7 @@
 }
 
 .facts {
+  min-inline-size: 0;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -38,7 +40,7 @@
 
 .facts li {
   display: grid;
-  grid-template-columns: 20px 1fr;
+  grid-template-columns: 20px minmax(0, 1fr);
   gap: var(--space-3);
   align-items: start;
   font: var(--text-body);
@@ -50,6 +52,10 @@
 .facts li:last-child {
   border-bottom: 0;
   padding-bottom: 0;
+}
+
+.facts a {
+  overflow-wrap: anywhere;
 }
 
 .facts a:hover {
@@ -163,7 +169,7 @@
 @media (max-width: 960px) {
   .visit,
   .others {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .treatments {

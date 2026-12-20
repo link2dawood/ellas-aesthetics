@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { branchList } from "@/data/branches";
 import { bookableTreatments } from "@/data/treatments";
 import { site, timeSlots } from "@/data/site";
 import { bookingWhatsAppLink, isValidPhone } from "@/lib/whatsapp";
+import { suggestedBranch } from "@/lib/branch-default";
 import type { BookingFields } from "@/types";
 import styles from "./BookingForm.module.css";
 
@@ -19,7 +20,7 @@ interface BookingFormProps {
 }
 
 export default function BookingForm({
-  defaultBranch = "Multan",
+  defaultBranch,
   defaultTreatment = "Consultation",
   heading = "Book your appointment",
   lead = "Choose your branch, treatment and a time that suits you. Send your request and our team will confirm your slot.",
@@ -27,7 +28,7 @@ export default function BookingForm({
   const [fields, setFields] = useState<BookingFields>({
     name: "",
     phone: "",
-    branch: defaultBranch,
+    branch: defaultBranch ?? "Multan",
     treatment: defaultTreatment,
     date: "",
     time: timeSlots[0],
@@ -36,6 +37,24 @@ export default function BookingForm({
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
 
+  const branchLocked = useRef(false);
+
+  useEffect(() => {
+    if (defaultBranch || branchLocked.current) return;
+    const controller = new AbortController();
+    fetch("/api/branch-default", { cache: "no-store", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (controller.signal.aborted || branchLocked.current) return;
+        setFields(previous => {
+          const branch = suggestedBranch(previous.branch, result?.branch, !!defaultBranch, branchLocked.current);
+          return branch === previous.branch ? previous : { ...previous, branch };
+        });
+      })
+      .catch(() => { /* Geolocation is optional; the normal branch chooser still works. */ });
+    return () => controller.abort();
+  }, [defaultBranch]);
+
   const set =
     (key: keyof BookingFields) =>
     (
@@ -43,6 +62,7 @@ export default function BookingForm({
         HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
       >,
     ) => {
+      if (key === "branch") branchLocked.current = true;
       setFields((f) => ({ ...f, [key]: e.target.value }));
       setError(false);
     };
@@ -53,6 +73,7 @@ export default function BookingForm({
       setError(true);
       return;
     }
+    branchLocked.current = true;
     setSent(true);
     setError(false);
   };

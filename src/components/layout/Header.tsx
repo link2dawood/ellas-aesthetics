@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { explicitBranchSlug, isBranchCity } from "@/lib/branch-default";
 import Icon from "@/components/ui/Icon";
 import { branchList, branches, DEFAULT_BRANCH } from "@/data/branches";
 import { treatmentList } from "@/data/treatments";
@@ -12,7 +14,26 @@ import type { BranchSlug } from "@/types";
 import styles from "./Header.module.css";
 
 export default function Header() {
-  const [activeBranch, setActiveBranch] = useState<BranchSlug>(DEFAULT_BRANCH);
+  const pathname = usePathname();
+  const explicitBranch = explicitBranchSlug(pathname);
+  const [geoBranch, setGeoBranch] = useState<BranchSlug | null>(null);
+  const [manual, setManual] = useState<{ path: string; slug: BranchSlug } | null>(null);
+  const manualBranch = manual?.path === pathname ? manual.slug : null;
+  const activeBranch = manualBranch ?? explicitBranch ?? geoBranch ?? DEFAULT_BRANCH;
+
+  useEffect(() => {
+    if (explicitBranch || geoBranch || manualBranch) return;
+    const controller = new AbortController();
+    fetch("/api/branch-default", { cache: "no-store", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (controller.signal.aborted || !isBranchCity(result?.branch)) return;
+        const suggested = branchList.find(entry => entry.city === result.branch);
+        if (suggested) setGeoBranch(suggested.slug);
+      })
+      .catch(() => { /* The branch selector remains usable without an estimate. */ });
+    return () => controller.abort();
+  }, [explicitBranch, geoBranch, manualBranch]);
   const [megaOpen, setMegaOpen] = useState(false);
   const [locOpen, setLocOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -38,7 +59,7 @@ export default function Header() {
                 className={styles.branchTab}
                 data-active={b.slug === activeBranch}
                 aria-pressed={b.slug === activeBranch}
-                onClick={() => setActiveBranch(b.slug)}
+                onClick={() => setManual({ path: pathname, slug: b.slug })}
               >
                 {b.city}
               </button>

@@ -84,3 +84,5 @@ or form service if you need submissions stored.
 ## Release checks
 
 Run `npm run build && npm run typecheck && npm test` to verify routes, price-free copy, the Carbon Laser media, and booking draft generation. Booking tests do not open WhatsApp or send messages.
+
+The booking form can suggest Karachi, Multan or Bahawalpur from Vercel’s approximate city headers. It does not redirect or store a location. Explicit branch pages and user selections take precedence. Unknown locations retain the default choice.

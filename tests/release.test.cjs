@@ -48,3 +48,51 @@ test('booking drafts include the selected branch without sending a message', () 
     assert.doesNotMatch(url.searchParams.get('text'), /\b(?:Rs|PKR)\s*\d/);
   }
 });
+
+test('Vercel branch suggestions accept only exact supported Pakistani cities', () => {
+  const { resolveBranchCity, suggestedBranch } = load('src/lib/branch-default.ts');
+  for (const city of ['Karachi','Multan','Bahawalpur']) {
+    assert.equal(resolveBranchCity(city.toLowerCase(), 'pk'), city);
+    assert.equal(suggestedBranch('Multan', city, false, false), city);
+  }
+  assert.equal(resolveBranchCity('%4Barachi', 'PK'), 'Karachi');
+  for (const city of [null, '', 'Karachi Division', '%ZZ', 'Karachi,Multan', '__proto__', 'x'.repeat(101)]) {
+    assert.equal(resolveBranchCity(city, 'PK'), null);
+    assert.equal(suggestedBranch('Multan', city, false, false), 'Multan');
+  }
+  assert.equal(resolveBranchCity('Karachi', null), null);
+  assert.equal(resolveBranchCity('Karachi', 'US'), null);
+  assert.equal(suggestedBranch('Bahawalpur', 'Karachi', true, false), 'Bahawalpur');
+  assert.equal(suggestedBranch('Karachi', 'Multan', false, true), 'Karachi');
+});
+
+test('the non-cached endpoint returns a suggestion only in the Vercel environment', async () => {
+  const helpers = load('src/lib/branch-default.ts');
+  const route = load('src/app/api/branch-default/route.ts', {'@/lib/branch-default': helpers});
+  const request = new Request('https://example.com/api/branch-default', {
+    headers: {'x-vercel-ip-country':'PK','x-vercel-ip-city':'BAHAWALPUR'},
+  });
+  const original = process.env.VERCEL;
+  try {
+    delete process.env.VERCEL;
+    assert.deepEqual(await route.GET(request).json(), {branch:null});
+    process.env.VERCEL = '1';
+    const response = route.GET(request);
+    assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+    assert.deepEqual(await response.json(), {branch:'Bahawalpur'});
+  } finally {
+    if (original === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = original;
+  }
+});
+
+test('only valid explicit branch routes control the header default', () => {
+  const { explicitBranchSlug } = load('src/lib/branch-default.ts');
+  for (const slug of branches) {
+    assert.equal(explicitBranchSlug('/branches/'+slug), slug);
+    assert.equal(explicitBranchSlug('/branches/'+slug+'/'), slug);
+  }
+  for (const path of ['/', '/branches', '/branches/unknown', '/treatments/multan', '/branches/multan/other']) {
+    assert.equal(explicitBranchSlug(path), null);
+  }
+});
