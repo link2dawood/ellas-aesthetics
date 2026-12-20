@@ -35,3 +35,5 @@ baseline against existing tables and do not reset the database.
 For future changes, create a new file with `supabase migration new <name>`,
 test it in staging, and commit it alongside the related app changes. Treat an
 applied migration as immutable.
+
+For staged appointment mail, see [the SMTP setup checklist](booking-email.md) and [the non-secret configuration example](booking-email.env.example).
