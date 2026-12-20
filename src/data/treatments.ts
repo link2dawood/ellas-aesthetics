@@ -16,6 +16,11 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   carbon: {
     slug: "carbon",
+    approvedImage: {
+      src: "/media/carbon-laser-hands.jpg",
+      alt: "A gloved clinician holds a laser handpiece above hands prepared for treatment.",
+      position: "center 42%",
+    },
     name: "Carbon Laser",
     category: "Laser",
     icon: "laser",

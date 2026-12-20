@@ -37,6 +37,7 @@ export interface Treatment {
   category: TreatmentCategory;
   icon: TreatmentIcon;
   lead: string;
+  approvedImage?: { src: string; alt: string; position?: string };
   items: TreatmentOption[];
 }
 

@@ -45,10 +45,11 @@ export default function Footer() {
         <div className={styles.col}>
           <h3>Clinic</h3>
           <ul>
-            <li><Link href="/#about">About us</Link></li>
-            <li><Link href="/#locations">Locations</Link></li>
+            <li><Link href="/about">About us</Link></li>
+            <li><Link href="/locations">Locations</Link></li>
             <li><Link href="/gallery">Gallery</Link></li>
-            <li><Link href="/#book">Book appointment</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/book">Book appointment</Link></li>
           </ul>
         </div>
 

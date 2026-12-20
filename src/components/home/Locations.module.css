@@ -103,3 +103,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+.allLink { margin-top: var(--space-6); }

@@ -40,7 +40,7 @@ export default function ServicesPage() {
           className={`section ${i % 2 === 1 ? "section--soft" : ""}`}
         >
           <div className="container">
-            <div className={styles.head}>
+            <div className={styles.head} data-has-photo={Boolean(t.approvedImage)}>
               <div className={styles.headCopy}>
                 <p className="eyebrow">{t.category}</p>
                 <h2>{t.name}</h2>
@@ -55,7 +55,13 @@ export default function ServicesPage() {
                 </Link>
               </div>
 
-              <div className={styles.categoryArt} aria-hidden="true"><Image src={`/media/icon-${t.icon === "skin" ? "skin-care" : t.icon === "prp" ? "hair" : t.icon}.svg`} alt="" width={56} height={56} /></div>
+              {t.approvedImage && (
+                <div className={styles.photo}>
+                  <Image src={t.approvedImage.src} alt={t.approvedImage.alt} fill
+                    sizes="(max-width: 960px) 92vw, 40vw" className={styles.img}
+                    style={{ objectPosition: t.approvedImage.position }} />
+                </div>
+              )}
             </div>
 
             <TreatmentOptions items={t.items} />

@@ -6,7 +6,6 @@ import TreatmentOptions from "@/components/treatment/TreatmentOptions";
 import ProcessSteps from "@/components/treatment/ProcessSteps";
 import Faq from "@/components/treatment/Faq";
 import BookingForm from "@/components/booking/BookingForm";
-import Icon from "@/components/ui/Icon";
 import { getTreatment, treatmentSlugs, treatmentList } from "@/data/treatments";
 import { site } from "@/data/site";
 import styles from "./treatment.module.css";
@@ -54,6 +53,9 @@ export default async function TreatmentPage({ params }: Props) {
         eyebrow={t.category}
         title={t.name}
         lead={t.lead}
+        image={t.approvedImage?.src}
+        imageAlt={t.approvedImage?.alt}
+        position={t.approvedImage?.position}
       >
         <div className={styles.heroMeta}>
           <Link href="#book" className="btn btn--light">
@@ -127,9 +129,6 @@ export default async function TreatmentPage({ params }: Props) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/treatments/${o.slug}`} className={styles.otherCard}>
-                  <span className={styles.otherIcon}>
-                    <Icon name={o.icon} size={20} />
-                  </span>
                   <strong>{o.name}</strong>
                 </Link>
               </li>

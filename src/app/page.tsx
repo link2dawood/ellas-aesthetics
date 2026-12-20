@@ -23,7 +23,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Locations />
+      <Locations showAllLink />
       <MapSection />
     </>
   );

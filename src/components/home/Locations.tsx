@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 import { whatsAppLink } from "@/lib/whatsapp";
 import styles from "./Locations.module.css";
 
-export default function Locations() {
+export default function Locations({ showAllLink = false }: { showAllLink?: boolean }) {
   return (
     <section className="section" id="locations">
       <div className="container">
@@ -83,6 +83,7 @@ export default function Locations() {
             </li>
           ))}
         </ul>
+        {showAllLink && <p className={styles.allLink}><Link href="/locations" className="btn btn--ghost">Explore all clinic locations</Link></p>}
       </div>
     </section>
   );

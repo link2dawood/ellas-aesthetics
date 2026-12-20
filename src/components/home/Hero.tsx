@@ -12,7 +12,7 @@ export default function Hero() {
           <h1 id="home-title">Aesthetic care, close to home.</h1>
           <p className={styles.body}>Explore laser, facials and skin treatments in Multan, Karachi and Bahawalpur.</p>
           <div className={styles.actions}>
-            <Link href="#book" className="btn btn--light">Book an appointment</Link>
+            <Link href="/book" className="btn btn--light">Book an appointment</Link>
             <Link href="/services" className="btn btn--onDark">Explore treatments</Link>
           </div>
         </div>

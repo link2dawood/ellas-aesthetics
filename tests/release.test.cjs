@@ -6,7 +6,7 @@ const ts = require('typescript');
 
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
-const routes = ['index','services','gallery', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const routes = ['index','services','gallery','about','contact','locations','book', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -20,7 +20,7 @@ test('Carbon Laser and the gallery embed the approved video and poster', () => {
   for (const file of ['carbon-laser-hands.mp4','carbon-laser-hands.jpg']) {
     assert.ok(fs.statSync('public/media/'+file).size > 0);
     assert.ok(carbon.includes('/media/'+file));
-    for (const route of routes.filter(r => r !== 'treatments/carbon' && r !== 'gallery' && (r !== 'index' || file.endsWith('.mp4')))) {
+    for (const route of routes.filter(r => r !== 'treatments/carbon' && r !== 'gallery' && (!['index','services'].includes(r) || file.endsWith('.mp4')))) {
       assert.ok(!built(route).includes('/media/'+file), route);
     }
   }
@@ -126,6 +126,33 @@ test('homepage hero uses the approved still and links to booking and the reel wi
   assert.ok(hero);
   assert.match(hero, /carbon-laser-hands\.jpg/);
   assert.match(hero, /href="\/gallery#carbon-laser-hands"/);
-  assert.match(hero, /href="#book"/);
+  assert.match(hero, /href="\/book"/);
   assert.doesNotMatch(hero, /<video|carbon-laser-hands\.mp4/);
+});
+
+test('dedicated clinic pages have navigation, phone, maps and a booking form', () => {
+  for (const path of ['/about','/contact','/locations','/book']) {
+    assert.match(built('index'), new RegExp(`href="${path}"`), path);
+  }
+  assert.match(built('contact'), /href="tel:/);
+  assert.match(built('contact'), /WhatsApp booking/);
+  const locations = built('locations');
+  for (const branch of branches) assert.match(locations, new RegExp(`href="/branches/${branch}"`));
+  assert.match(locations, /https:\/\/www\.google\.com\/maps/);
+  assert.match(built('book'), /<select[^>]*name="branch"/);
+  assert.match(built('index'), /<select[^>]*name="branch"/);
+});
+
+test('services and treatment pages use only approved matching treatment photography', () => {
+  const catalogue = built('services').replace(/<script[\s\S]*?<\/script>/g, '');
+  const carbon = catalogue.match(/<section[^>]*id="carbon"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(carbon);
+  assert.match(carbon, /carbon-laser-hands\.jpg/);
+  assert.doesNotMatch(catalogue.replace(carbon, ''), /carbon-laser-hands\.jpg|\/media\/icon-/);
+  assert.match(built('treatments/carbon'), /data-has-image="true"/);
+  for (const slug of treatments.filter(s => s !== 'carbon')) {
+    const page = built('treatments/'+slug);
+    assert.match(page, /data-has-image="false"/);
+    assert.doesNotMatch(page, /carbon-laser-hands\.jpg|\/media\/icon-/);
+  }
 });

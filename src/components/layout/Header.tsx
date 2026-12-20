@@ -155,6 +155,7 @@ export default function Header() {
 
               {locOpen && (
                 <div className={styles.dropdown}>
+                  <Link href="/locations" className={styles.dropdownItem} onClick={closeAll}>All locations</Link>
                   {branchList.map((b) => (
                     <Link
                       key={b.slug}
@@ -173,13 +174,12 @@ export default function Header() {
               )}
             </div>
 
-            <Link href="/services" className={styles.navLink} onClick={closeAll}>
-              Treatments
-            </Link>
+            <Link href="/about" className={styles.navLink} onClick={closeAll}>About</Link>
+            <Link href="/contact" className={styles.navLink} onClick={closeAll}>Contact</Link>
 
             <Link href="/gallery" className={styles.navLink} onClick={closeAll}>Gallery</Link>
 
-            <Link href="/#book" className={styles.navCta} onClick={closeAll}>
+            <Link href="/book" className={styles.navCta} onClick={closeAll}>
               Book appointment
             </Link>
           </nav>

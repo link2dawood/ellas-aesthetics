@@ -32,7 +32,7 @@ export default function About() {
                 </div>
               ))}
             </dl>
-            <Link href="#locations" className="btn btn--ghost">
+            <Link href="/about" className="btn btn--ghost">
               More about us
             </Link>
           </div>
