@@ -1,0 +1,8 @@
+.intro { background: var(--mist); padding-block: clamp(2.5rem, 8vw, 5rem); color: var(--graphite); }
+.intro h1 { margin-block: .5rem; font: var(--text-display-xl); }
+.intro > div > p:last-child { color: var(--slate); max-width: 42rem; }
+.content { max-width: 65rem; }
+.photos { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); list-style: none; padding: 0; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.photos figcaption { margin-top: .65rem; color: var(--ink-soft); }

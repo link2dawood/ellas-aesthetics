@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import ReelFeed from "@/components/gallery/ReelFeed";
+import { galleryPhotos, galleryReels } from "@/data/gallery";
+import styles from "./gallery.module.css";
+
+export const metadata: Metadata = {
+  title: "Clinic gallery",
+  description: "See Ella's Aesthetics clinic media and treatment demonstrations.",
+};
+
+export default function GalleryPage() {
+  return (
+    <>
+      <section className={styles.intro}>
+        <div className="container">
+          <p className="eyebrow">Ella’s Aesthetics</p>
+          <h1>Clinic gallery</h1>
+          <p>See our clinics and watch short treatment demonstrations.</p>
+        </div>
+      </section>
+      <section className="section" aria-labelledby="reels-title">
+        <div className={`container ${styles.content}`}>
+          <div className="section-head">
+            <h2 id="reels-title">Reels</h2>
+            <p>Likes and viewing status stay on this device.</p>
+          </div>
+          <ReelFeed reels={galleryReels} />
+        </div>
+      </section>
+      {galleryPhotos.length > 0 && (
+        <section className="section section--soft" aria-labelledby="photos-title">
+          <div className="container">
+            <div className="section-head"><h2 id="photos-title">Photos</h2></div>
+            <ul className={styles.photos}>
+              {galleryPhotos.map(photo => <li key={photo.id} id={photo.id}>
+                <figure>
+                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 700px) 100vw, 33vw" />
+                  <figcaption>{photo.title}</figcaption>
+                </figure>
+              </li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+      <section className="section" aria-label="Appointments">
+        <div className="container"><Link href="/#book" className="btn btn--primary">Book an appointment</Link></div>
+      </section>
+    </>
+  );
+}

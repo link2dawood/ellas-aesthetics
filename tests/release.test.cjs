@@ -6,7 +6,7 @@ const ts = require('typescript');
 
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
-const routes = ['index','services', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const routes = ['index','services','gallery', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -15,12 +15,12 @@ test('all public pages render without prices, placeholder reviews or old photos'
     assert.doesNotMatch(html, /(?:\b(?:Rs\.?|PKR)\s*\d|[0-9]+\s*%\s*off|offer prices|Paste a real Google review here|\[Photo:|\/images\/)/i, route);
   }
 });
-test('only Carbon Laser embeds the approved video and poster', () => {
+test('Carbon Laser and the gallery embed the approved video and poster', () => {
   const carbon = built('treatments/carbon');
   for (const file of ['carbon-laser-hands.mp4','carbon-laser-hands.jpg']) {
     assert.ok(fs.statSync('public/media/'+file).size > 0);
     assert.ok(carbon.includes('/media/'+file));
-    for (const route of routes.filter(r => r !== 'treatments/carbon')) {
+    for (const route of routes.filter(r => r !== 'treatments/carbon' && r !== 'gallery' && (r !== 'index' || file.endsWith('.mp4')))) {
       assert.ok(!built(route).includes('/media/'+file), route);
     }
   }
@@ -95,4 +95,37 @@ test('only valid explicit branch routes control the header default', () => {
   for (const path of ['/', '/branches', '/branches/unknown', '/treatments/multan', '/branches/multan/other']) {
     assert.equal(explicitBranchSlug(path), null);
   }
+});
+
+test('gallery uses safe app-local deep links and clamps playback seeks', () => {
+  const { reelShareUrl, seekTime } = load('src/lib/gallery.ts');
+  assert.equal(reelShareUrl('https://ellasaesthetics.pk/some-route','carbon-laser-hands'), 'https://ellasaesthetics.pk/gallery#carbon-laser-hands');
+  assert.equal(seekTime(2, -10, 8), 0);
+  assert.equal(seekTime(2, 10, 8), 8);
+  assert.equal(seekTime(12, -10, 30), 2);
+  assert.equal(seekTime(12, 10, NaN), 0);
+  assert.match(built('gallery'), /id="carbon-laser-hands"/);
+  assert.match(built('gallery'), /Likes and viewing status stay on this device/);
+  assert.doesNotMatch(built('gallery'), /<video[^>]*autoplay/i);
+});
+
+test('gallery media are unique named assets on this site', () => {
+  const { galleryPhotos, galleryReels } = load('src/data/gallery.ts');
+  const ids = [...galleryPhotos, ...galleryReels].map(asset => asset.id);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const id of ids) assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  for (const file of [...galleryPhotos.map(photo => photo.src), ...galleryReels.flatMap(reel => [reel.src, reel.poster])]) {
+    assert.match(file, /^\/media\/[a-z0-9.-]+$/);
+    assert.ok(fs.statSync('public'+file).size > 0, file);
+  }
+});
+
+test('homepage hero uses the approved still and links to booking and the reel without embedding video', () => {
+  const home = built('index');
+  const hero = home.match(/<section[^>]+aria-labelledby="home-title"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero);
+  assert.match(hero, /carbon-laser-hands\.jpg/);
+  assert.match(hero, /href="\/gallery#carbon-laser-hands"/);
+  assert.match(hero, /href="#book"/);
+  assert.doesNotMatch(hero, /<video|carbon-laser-hands\.mp4/);
 });

@@ -47,6 +47,7 @@ export default function Footer() {
           <ul>
             <li><Link href="/#about">About us</Link></li>
             <li><Link href="/#locations">Locations</Link></li>
+            <li><Link href="/gallery">Gallery</Link></li>
             <li><Link href="/#book">Book appointment</Link></li>
           </ul>
         </div>

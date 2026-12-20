@@ -1,131 +1,52 @@
 .hero {
-  position: relative;
-  min-height: clamp(520px, 72vh, 720px);
-  display: flex;
-  align-items: flex-end;
-  background: radial-gradient(ellipse at 86% 28%, var(--slate) 0%, var(--graphite) 37%, var(--charcoal) 76%);
-  overflow: hidden;
-}
-
-.bg {
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.bg[data-active="true"] {
-  opacity: 1;
-}
-
-.scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(28, 27, 26, 0.25) 0%,
-    rgba(28, 27, 26, 0.55) 55%,
-    rgba(28, 27, 26, 0.85) 100%
-  );
-}
-
-.inner {
-  position: relative;
-  padding-top: var(--space-20);
-  padding-bottom: var(--space-12);
-  display: grid;
-  gap: var(--space-8);
-  width: 100%;
-}
-
-.copy {
-  max-width: 640px;
+  background: radial-gradient(ellipse at 86% 28%, var(--slate), var(--graphite) 41%, var(--charcoal) 76%);
   color: var(--ash-white);
 }
-
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(1.75rem, 6vw, 5.5rem);
+  min-height: clamp(30rem, 68svh, 43rem);
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+.copy { min-width: 0; }
 .eyebrow {
   font: var(--text-label);
-  letter-spacing: 0.14em;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(243, 242, 239, 0.75);
+  color: var(--mist);
   margin-bottom: var(--space-4);
 }
-
-.copy h1 {
-  font: var(--text-display-xl);
-  letter-spacing: -0.02em;
-}
-
-.body {
-  margin-top: var(--space-4);
-  font: var(--text-body-lg);
-  color: rgba(243, 242, 239, 0.85);
-  max-width: 52ch;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-8);
-}
-
-.controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.arrow {
+.copy h1 { max-width: 14ch; font: var(--text-display-xl); letter-spacing: -.03em; }
+.body { margin-top: var(--space-4); font: var(--text-body-lg); color: var(--mist); max-width: 38ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.actions a { min-height: 44px; }
+.feature {
   display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: transparent;
-  border: 1px solid rgba(243, 242, 239, 0.35);
-  color: var(--ash-white);
-  transition: background 0.2s ease;
+  justify-self: end;
+  align-self: center;
+  width: min(100%, 22rem);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-raised);
+  color: var(--graphite);
+  text-decoration: none;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, .24);
 }
-
-.arrow:hover {
-  background: rgba(243, 242, 239, 0.12);
+.feature:focus-visible { outline: 2px solid var(--ash-white); outline-offset: 5px; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: center 42%; }
+.caption { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; }
+.caption strong, .caption small { display: block; }
+.caption small { color: var(--ash-grey); margin-top: .15rem; }
+.play {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; background: var(--graphite); color: var(--ash-white);
+  transition: transform .2s ease;
 }
-
-.rotLeft {
-  transform: rotate(90deg);
-}
-
-.rotRight {
-  transform: rotate(-90deg);
-}
-
-.dots {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.dot {
-  width: 32px;
-  height: 3px;
-  border: 0;
-  padding: 0;
-  border-radius: var(--radius-pill);
-  background: var(--silver);
-  opacity: 0.5;
-  transition: opacity 0.2s ease, background 0.2s ease;
-}
-
-.dot[data-active="true"] {
-  background: var(--ash-white);
-  opacity: 1;
-}
-
+.feature:hover .play { transform: scale(1.08); }
 @media (max-width: 720px) {
-  .hero {
-    min-height: 560px;
-  }
-
-  .actions .btn {
-    flex: 1 1 auto;
-  }
+  .inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 1.75rem; }
+  .feature { justify-self: start; }
 }
+@media (prefers-reduced-motion: reduce) { .play { transition: none; } }

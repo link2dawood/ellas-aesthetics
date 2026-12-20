@@ -177,6 +177,8 @@ export default function Header() {
               Treatments
             </Link>
 
+            <Link href="/gallery" className={styles.navLink} onClick={closeAll}>Gallery</Link>
+
             <Link href="/#book" className={styles.navCta} onClick={closeAll}>
               Book appointment
             </Link>

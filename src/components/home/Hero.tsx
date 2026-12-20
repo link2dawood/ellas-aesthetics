@@ -1,71 +1,37 @@
-"use client";
-
-import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import { heroSlides } from "@/data/site";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-  const count = heroSlides.length;
-  const go = (n: number) => setIndex((n + count) % count);
-  const slide = heroSlides[index]!;
-
   return (
-    <section className={styles.hero} aria-roledescription="carousel">
-
-      <div className={styles.scrim} aria-hidden="true" />
-
+    <section className={styles.hero} aria-labelledby="home-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>{slide.eyebrow}</p>
-          <h1>{slide.title}</h1>
-          <p className={styles.body}>{slide.body}</p>
+          <p className={styles.eyebrow}>Ella’s Aesthetics</p>
+          <h1 id="home-title">Aesthetic care, close to home.</h1>
+          <p className={styles.body}>Explore laser, facials and skin treatments in Multan, Karachi and Bahawalpur.</p>
           <div className={styles.actions}>
-            <Link href={slide.primary.href} className="btn btn--light">
-              {slide.primary.label}
-            </Link>
-            <Link href={slide.secondary.href} className="btn btn--onDark">
-              {slide.secondary.label}
-            </Link>
+            <Link href="#book" className="btn btn--light">Book an appointment</Link>
+            <Link href="/services" className="btn btn--onDark">Explore treatments</Link>
           </div>
         </div>
 
-        <div className={styles.controls}>
-          <button
-            type="button"
-            className={styles.arrow}
-            onClick={() => go(index - 1)}
-            aria-label="Previous slide"
-          >
-            <Icon name="chevron" size={20} className={styles.rotLeft} />
-          </button>
-
-          <div className={styles.dots} role="tablist" aria-label="Slides">
-            {heroSlides.map((s, i) => (
-              <button
-                key={s.eyebrow}
-                type="button"
-                role="tab"
-                aria-selected={i === index}
-                aria-label={`Slide ${i + 1}: ${s.eyebrow}`}
-                className={styles.dot}
-                data-active={i === index}
-                onClick={() => go(i)}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className={styles.arrow}
-            onClick={() => go(index + 1)}
-            aria-label="Next slide"
-          >
-            <Icon name="chevron" size={20} className={styles.rotRight} />
-          </button>
-        </div>
+        <Link href="/gallery#carbon-laser-hands" className={styles.feature}>
+          <Image
+            src="/media/carbon-laser-hands.jpg"
+            alt="A gloved clinician holds a laser handpiece above hands prepared for treatment."
+            width={540}
+            height={696}
+            priority
+            sizes="(max-width: 720px) 84vw, (max-width: 1100px) 40vw, 350px"
+            className={styles.photo}
+          />
+          <span className={styles.caption}>
+            <span className={styles.play} aria-hidden="true"><Icon name="play" size={18} /></span>
+            <span><strong>Carbon laser for hands</strong><small>Watch the clinic demonstration</small></span>
+          </span>
+        </Link>
       </div>
     </section>
   );

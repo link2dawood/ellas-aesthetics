@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { instagramReels, site } from "@/data/site";
 import styles from "./InstagramReels.module.css";
@@ -23,6 +24,8 @@ export default function InstagramReels() {
             <Icon name="instagram" size={16} /> Follow us on Instagram
           </a>
         </div>
+
+        <div className={styles.head}><Link href="/gallery" className="btn btn--primary">Watch our gallery</Link></div>
 
         <ul className={styles.grid}>
           {instagramReels.map((r) => (
