@@ -1,0 +1,40 @@
+.inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.eyebrow {
+  font: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: var(--space-3);
+}
+
+.copy h2 {
+  font: var(--text-heading-1);
+  color: var(--ash-white);
+  letter-spacing: -0.01em;
+}
+
+.body {
+  margin-top: var(--space-4);
+  font: var(--text-body-lg);
+  color: rgba(243, 242, 239, 0.8);
+  max-width: 48ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}

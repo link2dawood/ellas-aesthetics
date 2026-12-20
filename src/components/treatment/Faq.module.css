@@ -1,0 +1,45 @@
+.list {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 820px;
+}
+
+.item {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+}
+
+.item summary {
+  cursor: pointer;
+  font: var(--text-heading-3);
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.item summary::after {
+  content: "+";
+  font: var(--text-heading-2);
+  color: var(--ink-muted);
+  line-height: 1;
+}
+
+.item[open] summary::after {
+  content: "–";
+}
+
+.item p {
+  margin-top: var(--space-3);
+  font: var(--text-body);
+  color: var(--ink-soft);
+  max-width: 68ch;
+}
