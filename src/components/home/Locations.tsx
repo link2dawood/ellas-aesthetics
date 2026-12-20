@@ -22,7 +22,7 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
               <div className={styles.photo}>
                   <Image
                     src={b.photo}
-                    alt={`${site.name} ${b.city} reception`}
+                    alt={`${site.name} ${b.photoCity ?? b.city} reception`}
                     fill
                     sizes="(max-width: 960px) 100vw, 33vw"
                     className={styles.img}
@@ -31,6 +31,7 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
               )}
 
               <div className={styles.bodyWrap}>
+                {b.photoCity && <small>Photo: {b.photoCity} clinic</small>}
                 <Image src={`/media/branch-${b.slug}.svg`} alt="" width={160} height={46} />
                 <h3>
                   {b.city}

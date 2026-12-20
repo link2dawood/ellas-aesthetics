@@ -43,7 +43,7 @@ export default async function BranchPage({ params }: Props) {
         title={b.city}
         lead={b.addr}
         image={b.photo ?? undefined}
-        imageAlt={`${site.name} ${b.city} reception`}
+        imageAlt={`${site.name} ${b.photoCity ?? b.city} reception`}
       >
         <div className={styles.heroMeta}>
           <a href={b.tel} className="btn btn--light">
@@ -58,6 +58,7 @@ export default async function BranchPage({ params }: Props) {
             Get directions
           </a>
         </div>
+        {b.photoCity && <p style={{ marginTop: ".75rem" }}>Photo: {b.photoCity} clinic</p>}
       </PageHero>
 
       <section className="section">
@@ -164,7 +165,7 @@ export default async function BranchPage({ params }: Props) {
                     <span className={styles.otherPhoto}>
                       <Image
                         src={o.photo}
-                        alt={`${site.name} ${o.city}`}
+                        alt={`${site.name} ${o.photoCity ?? o.city} reception`}
                         fill
                         sizes="(max-width: 720px) 100vw, 50vw"
                         className={styles.otherImg}
@@ -173,6 +174,7 @@ export default async function BranchPage({ params }: Props) {
                   )}
                   <span className={styles.otherBody}>
                     <strong>{o.city}</strong>
+                    {o.photoCity && <small>Photo: {o.photoCity} clinic</small>}
                     <small>{o.addr}</small>
                     <span className={styles.otherPhone}>{o.phone}</span>
                   </span>

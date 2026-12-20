@@ -22,7 +22,7 @@ export const branches: Record<BranchSlug, Branch> = {
     dir: "https://www.google.com/maps/dir/?api=1&destination=Ella%27s+Aesthetics+Multan%2C+Chungi+No.+6%2C+Bosan+Road%2C+near+Mashallah+Electronics%2C+North+Gulgasht+Colony%2C+Multan+60000",
     ig: "ellas_aesthetics_pakistan",
     igUrl: "https://www.instagram.com/ellas_aesthetics_pakistan",
-    photo: null,
+    photo: "/media/clinic-multan-reception.webp",
   },
   karachi: {
     slug: "karachi",
@@ -43,7 +43,7 @@ export const branches: Record<BranchSlug, Branch> = {
     dir: "https://www.google.com/maps/dir/?api=1&destination=Ella%27s+Aesthetics+Karachi%2C+100-C%2C+11th+Commercial+Street%2C+Khayaban-e-Ittehad%2C+DHA+Phase+II+Extension%2C+Karachi+75500",
     ig: "ellas_aesthetics_karachi",
     igUrl: "https://www.instagram.com/ellas_aesthetics_karachi",
-    photo: null,
+    photo: "/media/clinic-karachi-reception.webp",
   },
   bahawalpur: {
     slug: "bahawalpur",
@@ -63,8 +63,8 @@ export const branches: Record<BranchSlug, Branch> = {
     dir: "https://www.google.com/maps/dir/?api=1&destination=Ella%27s+Aesthetics+Bahawalpur%2C+Dubai+Chowk%2C+beside+14+Street+Pizza%2C+Sadiq+Colony%2C+Bahawalpur+63100",
     ig: "ellas_aesthetics_bahawalpur",
     igUrl: "https://www.instagram.com/ellas_aesthetics_bahawalpur",
-    // The source site shows a placeholder here — no Bahawalpur photo was supplied.
-    photo: null,
+    photo: "/media/clinic-multan-reception.webp",
+    photoCity: "Multan",
   },
 };
 

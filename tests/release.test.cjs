@@ -197,3 +197,17 @@ test('hero wraps navigation, distinguishes deliberate swipe from vertical scroll
   assert.match(locations, /instagram\.com\/ellas_aesthetics_karachi/);
   assert.match(locations, /wa\.me\/923000557102\?text=/);
 });
+
+test('branch photos use the original locations and disclose the Bahawalpur fallback', () => {
+  const { branches } = load('src/data/branches.ts');
+  for (const city of ['multan', 'karachi']) {
+    const src = `/media/clinic-${city}-reception.webp`;
+    assert.equal(branches[city].photo, src);
+    for (const route of ['locations', 'gallery', 'branches/'+city]) {
+      assert.ok(built(route).includes(src), route);
+    }
+  }
+  assert.equal(branches.bahawalpur.photo, branches.multan.photo);
+  assert.equal(branches.bahawalpur.photoCity, 'Multan');
+  assert.match(built('branches/bahawalpur'), /Photo: (?:<!-- -->)?Multan(?:<!-- -->)? clinic/);
+});

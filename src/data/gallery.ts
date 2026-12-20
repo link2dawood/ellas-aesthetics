@@ -17,6 +17,8 @@ export interface GalleryReel {
 }
 
 export const galleryPhotos: readonly GalleryPhoto[] = [
+  { id: "multan-clinic-reception", title: "Multan clinic reception", alt: "Ella’s Aesthetics reception desk and arched doorway in Multan.", src: "/media/clinic-multan-reception.webp", width: 1420, height: 900 },
+  { id: "karachi-clinic-reception", title: "Karachi clinic reception", alt: "Ella’s Aesthetics reception below the illuminated clinic logo in Karachi.", src: "/media/clinic-karachi-reception.webp", width: 640, height: 800 },
   {
     id: "carbon-laser-hands-photo",
     title: "Carbon laser for hands — from the clinic video",
