@@ -178,3 +178,21 @@ test('reel cards route to the immersive viewer with a return path and controls',
     assert.ok(viewer.includes(text), text);
   }
 });
+
+test('hero wraps navigation, distinguishes deliberate swipe from vertical scrolling, and links to real actions', () => {
+  const { slideIndex, swipeDirection } = load('src/lib/carousel.ts');
+  assert.equal(slideIndex(-1, 10), 9);
+  assert.equal(slideIndex(10, 10), 0);
+  assert.equal(swipeDirection(-70, 10), 1);
+  assert.equal(swipeDirection(70, 10), -1);
+  assert.equal(swipeDirection(20, 3), 0);
+  assert.equal(swipeDirection(85, 90), 0);
+  assert.match(built('index'), /aria-roledescription="carousel"/);
+  assert.match(built('index'), /Previous slide/);
+  assert.match(built('index'), /Next slide/);
+  assert.match(built('index'), /Book Consultation/);
+  const locations = built('locations');
+  for (const branch of branches) assert.match(locations, new RegExp(`href="/branches/${branch}#book"`));
+  assert.match(locations, /instagram\.com\/ellas_aesthetics_karachi/);
+  assert.match(locations, /wa\.me\/923000557102\?text=/);
+});

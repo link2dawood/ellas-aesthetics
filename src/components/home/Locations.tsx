@@ -47,22 +47,6 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
                   <li className={styles.rating}>
                     <Icon name="star" size={16} /> {b.rating}
                   </li>
-                  <li>
-                    <Icon name="whatsapp" size={16} />
-                    <a
-                      href={whatsAppLink()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      WhatsApp booking
-                    </a>
-                  </li>
-                  <li>
-                    <Icon name="instagram" size={16} />
-                    <a href={b.igUrl} target="_blank" rel="noopener noreferrer">
-                      @{b.ig}
-                    </a>
-                  </li>
                   <li><Icon name="grid" size={16} /> Plus code {b.plus}</li>
                 </ul>
 
@@ -75,9 +59,16 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
                   >
                     Get directions
                   </a>
-                  <Link href={`/branches/${b.slug}`} className="btn btn--ghost">
-                    Branch page
+                  <Link href={`/branches/${b.slug}#book`} className="btn btn--ghost">
+                    Book Consultation
                   </Link>
+                  <a href={b.igUrl} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+                    <Icon name="instagram" size={16} /> Instagram
+                  </a>
+                  <a href={whatsAppLink(`Hi, I’d like to ask about Ella’s Aesthetics ${b.city}.`)} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+                    <Icon name="whatsapp" size={16} /> WhatsApp
+                  </a>
+                  <Link href={`/branches/${b.slug}`} className={styles.branchLink}>View {b.city} clinic</Link>
                 </div>
               </div>
             </li>

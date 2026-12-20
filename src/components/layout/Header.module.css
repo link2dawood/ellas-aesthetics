@@ -299,3 +299,15 @@
     display: none;
   }
 }
+
+.social { display: flex; gap: .1rem; }
+.social a { display: grid; place-items: center; min-width: 34px; min-height: 36px; }
+.social a:hover { color: var(--ash-white); }
+.topbarPhone { white-space: nowrap; }
+.topbarMeta { gap: var(--space-3); }
+@media (max-width: 560px) {
+  .topbarInner { flex-wrap: wrap; column-gap: .6rem; row-gap: 0; justify-content: space-between; padding-block: 2px; }
+  .branchTab { padding-inline: 4px; }
+  .topbarMeta { gap: .3rem; }
+  .social a { min-width: 28px; }
+}

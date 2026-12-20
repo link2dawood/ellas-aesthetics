@@ -105,3 +105,5 @@
 }
 
 .allLink { margin-top: var(--space-6); }
+
+.branchLink { flex: 1 0 100%; padding-top: .35rem; font: var(--text-caption); text-decoration: underline; text-underline-offset: .2em; }

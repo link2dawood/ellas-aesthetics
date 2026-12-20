@@ -10,6 +10,7 @@ import Icon from "@/components/ui/Icon";
 import { branchList, branches, DEFAULT_BRANCH } from "@/data/branches";
 import { treatmentList } from "@/data/treatments";
 import { site } from "@/data/site";
+import { whatsAppLink } from "@/lib/whatsapp";
 import type { BranchSlug } from "@/types";
 import styles from "./Header.module.css";
 
@@ -73,6 +74,10 @@ export default function Header() {
             <a href={branch.tel} className={styles.topbarPhone}>
               <Icon name="phone" size={14} /> {branch.phone}
             </a>
+            <div className={styles.social}>
+              <a href={branch.igUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ella’s ${branch.city} Instagram`}><Icon name="instagram" size={17} /></a>
+              <a href={whatsAppLink(`Hi, I’d like to ask about Ella’s Aesthetics ${branch.city}.`)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp about Ella’s ${branch.city}`}><Icon name="whatsapp" size={17} /></a>
+            </div>
           </div>
         </div>
       </div>

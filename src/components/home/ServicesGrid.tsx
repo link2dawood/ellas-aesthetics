@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { treatmentList } from "@/data/treatments";
@@ -25,14 +26,10 @@ export default function ServicesGrid() {
           {treatmentList.map((t) => (
             <li key={t.slug}>
               <Link href={`/treatments/${t.slug}`} className={styles.card}>
-                <span className={styles.top}>
-                  <span className={styles.icon}>
-                    <Icon name={t.icon} size={22} />
-                  </span>
-                  <span className={styles.count}>
-                    {t.items.length} treatment{t.items.length === 1 ? "" : "s"}
-                  </span>
-                </span>
+                {t.approvedImage && <span className={styles.photo}>
+                  <Image src={t.approvedImage.src} alt={t.approvedImage.alt} fill sizes="(max-width: 720px) 100vw, (max-width: 960px) 50vw, 33vw" style={{ objectPosition: t.approvedImage.position }} />
+                </span>}
+                <span className={styles.count}>{t.items.length} treatment{t.items.length === 1 ? "" : "s"}</span>
 
                 <h3>{t.name}</h3>
                 <p>{t.lead}</p>
