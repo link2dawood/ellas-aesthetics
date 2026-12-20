@@ -1,11 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import Icon from "@/components/ui/Icon";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="home-title">
+      <Image
+        src="/media/carbon-laser-hands.jpg"
+        alt="A gloved clinician holds a laser handpiece above hands prepared for treatment."
+        fill
+        priority
+        sizes="100vw"
+        className={styles.photo}
+      />
+      <div className={styles.scrim} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>Ella’s Aesthetics</p>
@@ -15,23 +23,8 @@ export default function Hero() {
             <Link href="/book" className="btn btn--light">Book an appointment</Link>
             <Link href="/services" className="btn btn--onDark">Explore treatments</Link>
           </div>
+          <Link href="/reels#carbon-laser-hands" className={styles.reelLink}>Watch the Carbon Laser reel</Link>
         </div>
-
-        <Link href="/gallery#carbon-laser-hands" className={styles.feature}>
-          <Image
-            src="/media/carbon-laser-hands.jpg"
-            alt="A gloved clinician holds a laser handpiece above hands prepared for treatment."
-            width={540}
-            height={696}
-            priority
-            sizes="(max-width: 720px) 84vw, (max-width: 1100px) 40vw, 350px"
-            className={styles.photo}
-          />
-          <span className={styles.caption}>
-            <span className={styles.play} aria-hidden="true"><Icon name="play" size={18} /></span>
-            <span><strong>Carbon laser for hands</strong><small>Watch the clinic demonstration</small></span>
-          </span>
-        </Link>
       </div>
     </section>
   );

@@ -20,3 +20,12 @@
   .screen video { max-height: 60svh; }
 }
 @media (prefers-reduced-motion: reduce) { .feed { scroll-snap-type: none; } }
+
+.feed .reel { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); }
+.feed .screen { outline: 1px solid var(--slate); }
+.feed .info p { color: var(--mist); }
+.feed .info small { color: var(--silver); }
+.feed .controls button:hover:not(:disabled), .feed .controls button[aria-pressed="true"] { background: var(--mist); color: var(--charcoal); border-color: var(--mist); }
+@media (max-width: 700px) {
+  .feed .reel { grid-template-columns: minmax(0, 1fr); }
+}

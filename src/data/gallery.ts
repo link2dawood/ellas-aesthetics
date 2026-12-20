@@ -31,7 +31,7 @@ export const galleryReels: readonly GalleryReel[] = [
   {
     id: "carbon-laser-hands",
     title: "Carbon laser for hands",
-    description: "A short, silent demonstration of the treatment on hands.",
+    description: "A gloved clinician passes a laser handpiece over hands prepared with a carbon layer. This is a silent treatment demonstration.",
     src: "/media/carbon-laser-hands.mp4",
     poster: "/media/carbon-laser-hands.jpg",
   },

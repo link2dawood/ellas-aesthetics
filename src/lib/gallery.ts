@@ -4,7 +4,7 @@ export function seekTime(current: number, delta: number, duration: number): numb
 }
 
 export function reelShareUrl(origin: string, id: string): string {
-  const url = new URL("/gallery", origin);
+  const url = new URL("/reels", origin);
   url.hash = id;
   return url.href;
 }

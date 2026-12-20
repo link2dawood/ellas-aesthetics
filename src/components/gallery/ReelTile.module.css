@@ -1,0 +1,7 @@
+.tile{display:grid;min-width:0;max-width:20rem;scroll-margin-top:8rem;color:var(--ink);text-decoration:none;}
+.poster{aspect-ratio:4/4.7;display:block;position:relative;overflow:hidden;border-radius:var(--radius-md);background:var(--charcoal);}
+.poster img{height:100%;width:100%;object-fit:cover;object-position:center 42%;}
+.play{display:grid;place-items:center;width:46px;height:46px;position:absolute;right:.75rem;bottom:.75rem;border-radius:50%;background:var(--charcoal);color:var(--ash-white);}
+.copy{display:grid;gap:.2rem;padding-block:.65rem;}
+.copy span{color:var(--ink-muted);}
+.tile:hover .copy strong{text-decoration:underline;}

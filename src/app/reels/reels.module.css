@@ -1,0 +1,6 @@
+.viewer { background:var(--charcoal); color:var(--ash-white); padding-block:2rem 3rem; }
+.inner { max-width:65rem; }
+.heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; padding-bottom:.75rem; }
+.heading h1 { font:var(--text-heading-1); }
+.heading p,.note { color:var(--mist); }
+.note { margin-bottom:1.5rem; }

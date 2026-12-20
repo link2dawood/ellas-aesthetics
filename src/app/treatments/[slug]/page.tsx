@@ -75,13 +75,11 @@ export default async function TreatmentPage({ params }: Props) {
           </div>
           <TreatmentOptions items={t.items} />
           {t.slug === "carbon" && (
-            <figure className={styles.demo}>
-              <video controls playsInline preload="none" poster="/media/carbon-laser-hands.jpg" aria-label="Carbon laser treatment demonstration on hands">
-                <source src="/media/carbon-laser-hands.mp4" type="video/mp4" />
-                Your browser does not support embedded video.
-              </video>
-              <figcaption>Carbon laser treatment demonstration on hands. The clip has no audio.</figcaption>
-            </figure>
+            <p className={styles.demo}>
+              <Link href="/reels#carbon-laser-hands" className="btn btn--ghost">
+                Watch the Carbon Laser demonstration
+              </Link>
+            </p>
           )}
 
         </div>

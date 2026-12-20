@@ -91,7 +91,7 @@ function Reel({ reel }: { reel: GalleryReel }) {
         <video
           ref={videoRef} src={reel.src} poster={reel.poster}
           controls playsInline muted={muted} preload="none"
-          aria-label={reel.title}
+          aria-labelledby={`${reel.id}-title`} aria-describedby={`${reel.id}-description`}
           onLoadedMetadata={() => setReady(true)}
           onPlay={played} onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
@@ -103,7 +103,7 @@ function Reel({ reel }: { reel: GalleryReel }) {
       </div>
       <div className={styles.info}>
         <h3 id={`${reel.id}-title`}>{reel.title}</h3>
-        <p>{reel.description}</p>
+        <p id={`${reel.id}-description`}>{reel.description}</p>
         {viewed && <small>Viewed on this device</small>}
         <div className={styles.controls} role="group" aria-label={`Playback controls: ${reel.title}`}>
           <button type="button" onClick={() => {

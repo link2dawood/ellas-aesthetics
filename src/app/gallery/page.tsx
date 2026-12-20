@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ReelFeed from "@/components/gallery/ReelFeed";
+import ReelTile from "@/components/gallery/ReelTile";
 import { galleryPhotos, galleryReels } from "@/data/gallery";
 import styles from "./gallery.module.css";
 
@@ -24,9 +24,9 @@ export default function GalleryPage() {
         <div className={`container ${styles.content}`}>
           <div className="section-head">
             <h2 id="reels-title">Reels</h2>
-            <p>Likes and viewing status stay on this device.</p>
+            <p>Open a reel to watch it in the clinic viewer.</p>
           </div>
-          <ReelFeed reels={galleryReels} />
+          <ul className={styles.photos}>{galleryReels.map(reel => <li key={reel.id}><ReelTile reel={reel} legacyAnchor /></li>)}</ul>
         </div>
       </section>
       {galleryPhotos.length > 0 && (
@@ -45,7 +45,7 @@ export default function GalleryPage() {
         </section>
       )}
       <section className="section" aria-label="Appointments">
-        <div className="container"><Link href="/#book" className="btn btn--primary">Book an appointment</Link></div>
+        <div className="container"><Link href="/book" className="btn btn--primary">Book an appointment</Link></div>
       </section>
     </>
   );
