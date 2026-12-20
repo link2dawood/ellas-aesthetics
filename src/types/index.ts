@@ -27,15 +27,8 @@ export type TreatmentSlug =
 export type TreatmentCategory = "Laser" | "Skin" | "Injectables" | "Wellness";
 export type TreatmentIcon = "laser" | "facial" | "skin" | "prp";
 
-export interface PriceItem {
-  /** Treatment name */
+export interface TreatmentOption {
   name: string;
-  /** Regular price */
-  regular: string;
-  /** Offer price */
-  offer: string;
-  /** Percentage saved, e.g. "50%" */
-  save: string;
 }
 
 export interface Treatment {
@@ -43,12 +36,8 @@ export interface Treatment {
   name: string;
   category: TreatmentCategory;
   icon: TreatmentIcon;
-  image: string;
-  /** CSS object-position for the hero crop */
-  position: string;
   lead: string;
-  from: string;
-  items: PriceItem[];
+  items: TreatmentOption[];
 }
 
 export interface BookingFields {

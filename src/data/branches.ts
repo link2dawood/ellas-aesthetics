@@ -22,7 +22,7 @@ export const branches: Record<BranchSlug, Branch> = {
     dir: "https://www.google.com/maps/dir/?api=1&destination=Ella%27s+Aesthetics+Multan%2C+Chungi+No.+6%2C+Bosan+Road%2C+near+Mashallah+Electronics%2C+North+Gulgasht+Colony%2C+Multan+60000",
     ig: "ellas_aesthetics_pakistan",
     igUrl: "https://www.instagram.com/ellas_aesthetics_pakistan",
-    photo: "/images/reception-arch.jpg",
+    photo: null,
   },
   karachi: {
     slug: "karachi",
@@ -43,7 +43,7 @@ export const branches: Record<BranchSlug, Branch> = {
     dir: "https://www.google.com/maps/dir/?api=1&destination=Ella%27s+Aesthetics+Karachi%2C+100-C%2C+11th+Commercial+Street%2C+Khayaban-e-Ittehad%2C+DHA+Phase+II+Extension%2C+Karachi+75500",
     ig: "ellas_aesthetics_karachi",
     igUrl: "https://www.instagram.com/ellas_aesthetics_karachi",
-    photo: "/images/reception-desk.jpg",
+    photo: null,
   },
   bahawalpur: {
     slug: "bahawalpur",

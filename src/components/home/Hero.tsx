@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { heroSlides } from "@/data/site";
@@ -15,20 +14,8 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} aria-roledescription="carousel">
-      {heroSlides.map((s, i) => (
-        <Image
-          key={s.image}
-          src={s.image}
-          alt={s.alt}
-          fill
-          priority={i === 0}
-          sizes="100vw"
-          className={styles.bg}
-          data-active={i === index}
-        />
-      ))}
 
-      <div className={styles.scrim} />
+      <div className={styles.scrim} aria-hidden="true" />
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
@@ -58,7 +45,7 @@ export default function Hero() {
           <div className={styles.dots} role="tablist" aria-label="Slides">
             {heroSlides.map((s, i) => (
               <button
-                key={s.image}
+                key={s.eyebrow}
                 type="button"
                 role="tab"
                 aria-selected={i === index}

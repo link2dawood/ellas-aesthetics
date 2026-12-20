@@ -3,7 +3,7 @@
   min-height: clamp(520px, 72vh, 720px);
   display: flex;
   align-items: flex-end;
-  background: var(--charcoal);
+  background: radial-gradient(ellipse at 86% 28%, var(--slate) 0%, var(--graphite) 37%, var(--charcoal) 76%);
   overflow: hidden;
 }
 

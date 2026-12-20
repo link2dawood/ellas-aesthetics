@@ -10,14 +10,14 @@ export default function ServicesGrid() {
         <div className={styles.head}>
           <div className="section-head">
             <p className="eyebrow">Our services</p>
-            <h2>Every treatment, at offer prices</h2>
+            <h2>Explore our treatments</h2>
             <p>
               Laser, facials, peels, PRP, injectables, drips and more, available
               at Multan, Karachi and Bahawalpur.
             </p>
           </div>
           <Link href="/services" className="btn btn--ghost">
-            All services &amp; prices
+            All treatments
           </Link>
         </div>
 
@@ -38,9 +38,8 @@ export default function ServicesGrid() {
                 <p>{t.lead}</p>
 
                 <span className={styles.foot}>
-                  <span className={styles.from}>From {t.from}</span>
                   <span className={styles.link}>
-                    See prices <Icon name="arrow" size={16} />
+                    View details <Icon name="arrow" size={16} />
                   </span>
                 </span>
               </Link>

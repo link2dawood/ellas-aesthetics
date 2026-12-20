@@ -7,7 +7,7 @@ export default function NotFound() {
         <p className="eyebrow">404</p>
         <h1 style={{ font: "var(--text-heading-1)" }}>Page not found</h1>
         <p style={{ marginTop: "var(--space-4)", color: "var(--ink-soft)" }}>
-          That page doesn&apos;t exist. Try our services and prices, or book an
+          That page doesn&apos;t exist. Try our treatments, or book an
           appointment.
         </p>
         <div
@@ -22,7 +22,7 @@ export default function NotFound() {
             Back to home
           </Link>
           <Link href="/services" className="btn btn--ghost">
-            Services &amp; prices
+            Treatments
           </Link>
         </div>
       </div>

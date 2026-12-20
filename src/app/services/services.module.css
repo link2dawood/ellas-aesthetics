@@ -97,3 +97,5 @@
     order: -1;
   }
 }
+
+.categoryArt{display:grid;place-items:center;min-height:9rem;border-radius:18px;background:var(--mist);color:var(--slate);}

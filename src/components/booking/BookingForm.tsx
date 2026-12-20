@@ -20,7 +20,7 @@ interface BookingFormProps {
 
 export default function BookingForm({
   defaultBranch = "Multan",
-  defaultTreatment = "Free consultation",
+  defaultTreatment = "Consultation",
   heading = "Book your appointment",
   lead = "Choose your branch, treatment and a time that suits you. Send your request and our team will confirm your slot.",
 }: BookingFormProps) {
@@ -97,7 +97,7 @@ export default function BookingForm({
         <p>{lead}</p>
         <ul className={styles.perks}>
           <li>
-            <Icon name="check" size={16} /> Free consultation for new clients
+            <Icon name="check" size={16} /> Consultation for new clients
           </li>
           <li>
             <Icon name="clock" size={16} /> Open {site.hours}

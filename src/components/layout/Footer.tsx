@@ -13,12 +13,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brand}>
-          <Image
-            src="/images/logo-light.svg"
-            alt={site.name}
-            width={160}
-            height={40}
-          />
+          <Image src="/media/ellas-aesthetics-logo-white.svg" alt={site.name} width={160} height={40} />
           <p>{site.tagline}</p>
           <ul className={styles.branchLinks}>
             {branchList.map((b) => (
@@ -41,7 +36,7 @@ export default function Footer() {
             ))}
             <li>
               <Link href="/services" className={styles.strong}>
-                All services &amp; prices
+                All treatments
               </Link>
             </li>
           </ul>
@@ -52,7 +47,6 @@ export default function Footer() {
           <ul>
             <li><Link href="/#about">About us</Link></li>
             <li><Link href="/#locations">Locations</Link></li>
-            <li><Link href="/#reviews">Reviews</Link></li>
             <li><Link href="/#book">Book appointment</Link></li>
           </ul>
         </div>

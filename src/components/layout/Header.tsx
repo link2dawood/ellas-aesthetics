@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
+
+import { useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { branchList, branches, DEFAULT_BRANCH } from "@/data/branches";
@@ -58,13 +59,7 @@ export default function Header() {
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <Link href="/" className={styles.logo} onClick={closeAll}>
-            <Image
-              src="/images/logo.svg"
-              alt={site.name}
-              width={150}
-              height={38}
-              priority
-            />
+            <Image src="/media/ellas-aesthetics-logo.svg" alt={site.name} width={160} height={40} />
           </Link>
 
           <nav
@@ -108,13 +103,12 @@ export default function Header() {
                         </span>
                         <span>
                           <strong>{t.name}</strong>
-                          <small>From {t.from}</small>
                         </span>
                       </Link>
                     ))}
                   </div>
                   <Link href="/services" className={styles.megaFooter} onClick={closeAll}>
-                    All services &amp; prices <Icon name="arrow" size={16} />
+                    All treatments <Icon name="arrow" size={16} />
                   </Link>
                 </div>
               )}
@@ -159,7 +153,7 @@ export default function Header() {
             </div>
 
             <Link href="/services" className={styles.navLink} onClick={closeAll}>
-              Prices
+              Treatments
             </Link>
 
             <Link href="/#book" className={styles.navCta} onClick={closeAll}>

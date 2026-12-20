@@ -69,3 +69,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.demo { max-width: 30rem; margin: 2rem auto 0; }
+.demo video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #171313; border-radius: 12px; }
+.demo figcaption { margin-top: .75rem; text-align: center; }

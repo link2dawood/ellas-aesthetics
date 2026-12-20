@@ -1,7 +1,6 @@
 import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
 import ServicesGrid from "@/components/home/ServicesGrid";
-import Reviews from "@/components/home/Reviews";
 import InstagramReels from "@/components/home/InstagramReels";
 import ConsultCta from "@/components/home/ConsultCta";
 import Locations from "@/components/home/Locations";
@@ -14,7 +13,6 @@ export default function HomePage() {
       <Hero />
       <About />
       <ServicesGrid />
-      <Reviews />
       <InstagramReels />
       <ConsultCta />
 

@@ -11,8 +11,7 @@ export default function InstagramReels() {
             <p className="eyebrow">On Instagram</p>
             <h2>See it in action</h2>
             <p>
-              Treatments and client visits at Ella&apos;s Aesthetics, straight
-              from Instagram.
+              Find clinic updates on the official Ella&apos;s Aesthetics Instagram profiles.
             </p>
           </div>
           <a
@@ -36,11 +35,11 @@ export default function InstagramReels() {
               >
                 <span className={styles.thumb}>
                   <Icon name="play" size={28} />
-                  <span className={styles.tag}>Reel</span>
+                  <span className={styles.tag}>Instagram</span>
                 </span>
                 <span className={styles.meta}>
                   <strong>{r.handle}</strong>
-                  <small>{r.caption} · Watch on Instagram</small>
+                  <small>{r.caption} · View on Instagram</small>
                 </span>
               </a>
             </li>

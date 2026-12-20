@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
-import PriceTable from "@/components/treatment/PriceTable";
+import TreatmentOptions from "@/components/treatment/TreatmentOptions";
 import ProcessSteps from "@/components/treatment/ProcessSteps";
 import Faq from "@/components/treatment/Faq";
 import BookingForm from "@/components/booking/BookingForm";
@@ -15,6 +15,18 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+const procedureOverview = {
+  laser: "Laser hair removal targets hair follicles in the selected area. The team will discuss your skin and hair type, the expected course of sessions, potential side effects and any precautions.",
+  carbon: "A topical carbon layer is applied to the selected area before a clinician passes a laser over it. Options include face, hands, feet, neck, knuckles, lips and arms. Ask what is suitable for the area you want treated.",
+  hydrafacial: "Compare the Signature and multi-step facials. A session may include cleansing, exfoliation and hydration; ask which steps and products are included in your chosen facial.",
+  peels: "A chemical peel applies a solution to a selected area. The type and depth are chosen for your skin and goals; ask about sensitivity, downtime and aftercare before deciding.",
+  prp: "PRP uses platelets prepared from a small sample of your own blood. The clinic lists separate face and scalp options, some combined with other procedures. Ask which treatment is appropriate and what evidence supports it.",
+  fillers: "The brochure lists distinct options including fillers, lip tinting, PDO threads and botulinum toxin. These are different procedures; a clinician should explain the product, expected effects, alternatives and risks before you decide.",
+  drips: "These are intravenous treatments, not routine skincare. Discuss ingredients, evidence, alternatives and risks with a qualified clinician before deciding whether a treatment is appropriate.",
+  fat: "A consultation should distinguish body contouring from weight management and explain the proposed product, known risks, and alternatives. No result is guaranteed.",
+  other: "A clinician should assess your concern before recommending a procedure. For a mole or new skin change, ask about medical evaluation before considering cosmetic removal.",
+} as const;
+
 export function generateStaticParams() {
   return treatmentSlugs.map((slug) => ({ slug }));
 }
@@ -24,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTreatment(slug);
   if (!t) return { title: "Treatment not found" };
   return {
-    title: `${t.name} — from ${t.from}`,
+    title: t.name,
     description: t.lead,
   };
 }
@@ -42,12 +54,8 @@ export default async function TreatmentPage({ params }: Props) {
         eyebrow={t.category}
         title={t.name}
         lead={t.lead}
-        image={t.image}
-        imageAlt={`${t.name} treatment at ${site.name}`}
-        position={t.position}
       >
         <div className={styles.heroMeta}>
-          <span className={styles.from}>From {t.from}</span>
           <Link href="#book" className="btn btn--light">
             Book {t.name}
           </Link>
@@ -57,13 +65,23 @@ export default async function TreatmentPage({ params }: Props) {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>{t.name} prices</h2>
+            <h2>Treatment options</h2>
+            <p>{procedureOverview[t.slug]}</p>
             <p>
-              Offer prices apply at Multan, Karachi and Bahawalpur. Your final
-              plan is agreed at your consultation.
+              Your clinician can help you choose an option and explain the procedure, risks and aftercare.
             </p>
           </div>
-          <PriceTable items={t.items} caption={`${t.name} prices`} />
+          <TreatmentOptions items={t.items} />
+          {t.slug === "carbon" && (
+            <figure className={styles.demo}>
+              <video controls playsInline preload="none" poster="/media/carbon-laser-hands.jpg" aria-label="Carbon laser treatment demonstration on hands">
+                <source src="/media/carbon-laser-hands.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+              <figcaption>Carbon laser treatment demonstration on hands. The clip has no audio.</figcaption>
+            </figure>
+          )}
+
         </div>
       </section>
 
@@ -92,7 +110,7 @@ export default async function TreatmentPage({ params }: Props) {
           <p className="eyebrow">Appointment</p>
           <BookingForm
             defaultTreatment={
-              t.items[0] ? `${t.items[0].name} (${t.items[0].offer})` : "Free consultation"
+              t.items[0] ? `${t.items[0].name}` : "Consultation"
             }
             heading={`Book your ${t.name} appointment`}
           />
@@ -113,7 +131,6 @@ export default async function TreatmentPage({ params }: Props) {
                     <Icon name={o.icon} size={20} />
                   </span>
                   <strong>{o.name}</strong>
-                  <small>From {o.from}</small>
                 </Link>
               </li>
             ))}

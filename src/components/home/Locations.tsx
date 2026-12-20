@@ -18,8 +18,8 @@ export default function Locations() {
         <ul className={styles.grid}>
           {branchList.map((b) => (
             <li key={b.slug} className={styles.card}>
+              {b.photo && (
               <div className={styles.photo}>
-                {b.photo ? (
                   <Image
                     src={b.photo}
                     alt={`${site.name} ${b.city} reception`}
@@ -27,14 +27,11 @@ export default function Locations() {
                     sizes="(max-width: 960px) 100vw, 33vw"
                     className={styles.img}
                   />
-                ) : (
-                  <span className={styles.placeholder}>
-                    [Photo: {b.city} clinic]
-                  </span>
-                )}
               </div>
+              )}
 
               <div className={styles.bodyWrap}>
+                <Image src={`/media/branch-${b.slug}.svg`} alt="" width={160} height={46} />
                 <h3>
                   {b.city}
                   {b.main && <span className={styles.badge}>Main branch</span>}
@@ -57,7 +54,7 @@ export default function Locations() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      WhatsApp {b.phone}
+                      WhatsApp booking
                     </a>
                   </li>
                   <li>

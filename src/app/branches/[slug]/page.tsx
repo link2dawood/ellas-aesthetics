@@ -118,8 +118,7 @@ export default async function BranchPage({ params }: Props) {
             <p className="eyebrow">Treatments</p>
             <h2>Treatments in {b.city}</h2>
             <p>
-              Every treatment and offer price below is available at our {b.city}{" "}
-              clinic.
+              Explore the treatment range and ask our {b.city} team about availability.
             </p>
           </div>
 
@@ -132,7 +131,6 @@ export default async function BranchPage({ params }: Props) {
                   </span>
                   <span>
                     <strong>{t.name}</strong>
-                    <small>From {t.from}</small>
                   </span>
                   <Icon name="arrow" size={16} />
                 </Link>

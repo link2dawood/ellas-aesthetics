@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
-import PriceTable from "@/components/treatment/PriceTable";
+import TreatmentOptions from "@/components/treatment/TreatmentOptions";
 import BookingForm from "@/components/booking/BookingForm";
 import Icon from "@/components/ui/Icon";
 import { treatmentList } from "@/data/treatments";
 import styles from "./services.module.css";
 
 export const metadata: Metadata = {
-  title: "Services & prices",
+  title: "Treatments",
   description:
-    "Every treatment at Ella's Aesthetics with regular and offer prices: laser, carbon, HydraFacial, peels, PRP, injectables, drips and more.",
+    "Explore treatments at Ella's Aesthetics: laser, carbon, HydraFacial, peels, PRP, injectables, drips and more.",
 };
 
 export default function ServicesPage() {
@@ -19,8 +19,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Our services"
-        title="Services & prices"
-        lead="Laser, facials, peels, PRP, injectables, drips and more, available at Multan, Karachi and Bahawalpur. All offer prices apply at every branch."
+        title="Treatments"
+        lead="Laser, facials, peels, PRP, injectables, drips and more, available at Multan, Karachi and Bahawalpur."
       />
 
       <nav className={styles.jump} aria-label="Jump to a service">
@@ -46,7 +46,6 @@ export default function ServicesPage() {
                 <h2>{t.name}</h2>
                 <p className={styles.lead}>{t.lead}</p>
                 <div className={styles.meta}>
-                  <span className={styles.from}>From {t.from}</span>
                   <span className={styles.count}>
                     {t.items.length} treatment{t.items.length === 1 ? "" : "s"}
                   </span>
@@ -56,19 +55,10 @@ export default function ServicesPage() {
                 </Link>
               </div>
 
-              <div className={styles.photo}>
-                <Image
-                  src={t.image}
-                  alt={`${t.name} at Ella's Aesthetics`}
-                  fill
-                  sizes="(max-width: 960px) 100vw, 40vw"
-                  className={styles.img}
-                  style={{ objectPosition: t.position }}
-                />
-              </div>
+              <div className={styles.categoryArt} aria-hidden="true"><Image src={`/media/icon-${t.icon === "skin" ? "skin-care" : t.icon === "prp" ? "hair" : t.icon}.svg`} alt="" width={56} height={56} /></div>
             </div>
 
-            <PriceTable items={t.items} caption={`${t.name} prices`} />
+            <TreatmentOptions items={t.items} />
           </div>
         </section>
       ))}
