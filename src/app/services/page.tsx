@@ -47,6 +47,7 @@ export default function ServicesPage() {
                 <p className="eyebrow">{t.category}</p>
                 <h2>{t.name}</h2>
                 <p className={styles.lead}>{t.lead}</p>
+                {t.approvedImage?.illustrative && <small>Illustrative photo</small>}
                 <div className={styles.meta}>
                   <span className={styles.count}>
                     {t.items.length} treatment{t.items.length === 1 ? "" : "s"}

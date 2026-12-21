@@ -58,6 +58,7 @@ export default async function TreatmentPage({ params }: Props) {
         image={t.approvedImage?.src}
         imageAlt={t.approvedImage?.alt}
         position={t.approvedImage?.position}
+        imageCaption={t.approvedImage?.illustrative ? "Illustrative photo" : undefined}
       >
         <div className={styles.heroMeta}>
           <Link href="#book" className="btn btn--light">

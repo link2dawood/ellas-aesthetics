@@ -9,6 +9,7 @@ interface PageHeroProps {
   imageAlt?: string;
   /** CSS object-position for the image crop. */
   position?: string;
+  imageCaption?: string;
   children?: React.ReactNode;
 }
 
@@ -19,6 +20,7 @@ export default function PageHero({
   image,
   imageAlt = "",
   position = "center",
+  imageCaption,
   children,
 }: PageHeroProps) {
   return (
@@ -42,6 +44,7 @@ export default function PageHero({
         <p className={styles.eyebrow}>{eyebrow}</p>
         <h1>{title}</h1>
         {lead && <p className={styles.lead}>{lead}</p>}
+        {imageCaption && <p className={styles.imageCaption}>{imageCaption}</p>}
         {children && <div className={styles.extra}>{children}</div>}
       </div>
     </section>

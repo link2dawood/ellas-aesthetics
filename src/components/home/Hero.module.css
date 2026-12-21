@@ -29,6 +29,7 @@
 }
 .copy h1 { max-width: 14ch; font: var(--text-display-xl); letter-spacing: -.03em; }
 .body { margin-top: var(--space-4); font: var(--text-body-lg); color: var(--mist); max-width: 38ch; }
+.photoNote { margin-top: .5rem; font-size: .8125rem; color: var(--mist); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 .actions a { min-height: 44px; }
 @media (max-width: 720px) {

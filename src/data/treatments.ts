@@ -3,6 +3,12 @@ import type { Treatment, TreatmentSlug } from "@/types";
 export const treatments: Record<TreatmentSlug, Treatment> = {
   laser: {
     slug: "laser",
+    approvedImage: {
+      src: "/media/treatments/laser.webp",
+      alt: "A laser handpiece held by a gloved hand during hair removal.",
+      position: "center 52%",
+      illustrative: true,
+    },
     name: "Laser Hair Removal",
     category: "Laser",
     icon: "laser",
@@ -37,6 +43,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   hydrafacial: {
     slug: "hydrafacial",
+    approvedImage: {
+      src: "/media/treatments/hydrafacial.webp",
+      alt: "A masked aesthetician using a handheld tool during a facial.",
+      position: "center 45%",
+      illustrative: true,
+    },
     name: "HydraFacial",
     category: "Skin",
     icon: "facial",
@@ -52,6 +64,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   peels: {
     slug: "peels",
+    approvedImage: {
+      src: "/media/treatments/peels.webp",
+      alt: "A dropper and bowl during skincare preparation.",
+      position: "center 59%",
+      illustrative: true,
+    },
     name: "Chemical Peels",
     category: "Skin",
     icon: "skin",
@@ -68,6 +86,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   prp: {
     slug: "prp",
+    approvedImage: {
+      src: "/media/treatments/prp.webp",
+      alt: "Close-up of a clinician holding a microneedling handpiece.",
+      position: "center 39%",
+      illustrative: true,
+    },
     name: "PRP & Regeneration",
     category: "Skin",
     icon: "prp",
@@ -87,6 +111,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   fillers: {
     slug: "fillers",
+    approvedImage: {
+      src: "/media/treatments/fillers.webp",
+      alt: "Gloved hands holding cosmetic-treatment vials.",
+      position: "center 66%",
+      illustrative: true,
+    },
     name: "Fillers, Botox & Threads",
     category: "Injectables",
     icon: "prp",
@@ -102,6 +132,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   drips: {
     slug: "drips",
+    approvedImage: {
+      src: "/media/treatments/drips.webp",
+      alt: "An IV fluid bag hanging from a pole.",
+      position: "center 56%",
+      illustrative: true,
+    },
     name: "Drips",
     category: "Wellness",
     icon: "skin",
@@ -115,6 +151,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   fat: {
     slug: "fat",
+    approvedImage: {
+      src: "/media/treatments/fat.webp",
+      alt: "Hands holding a measuring tape around a clothed waist.",
+      position: "center 50%",
+      illustrative: true,
+    },
     name: "Fat Dissolving",
     category: "Wellness",
     icon: "skin",
@@ -126,6 +168,12 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   },
   other: {
     slug: "other",
+    approvedImage: {
+      src: "/media/treatments/other.webp",
+      alt: "A clinician using a handheld skin-imaging tool.",
+      position: "center 48%",
+      illustrative: true,
+    },
     name: "Other Treatments",
     category: "Injectables",
     icon: "prp",

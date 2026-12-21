@@ -155,9 +155,20 @@ test('services and treatment pages use only approved matching treatment photogra
   assert.match(carbon, /carbon-laser-hands\.jpg/);
   assert.doesNotMatch(catalogue.replace(carbon, ''), /carbon-laser-hands\.jpg|\/media\/icon-/);
   assert.match(built('treatments/carbon'), /data-has-image="true"/);
-  for (const slug of treatments.filter(s => s !== 'carbon')) {
-    const page = built('treatments/'+slug);
-    assert.match(page, /data-has-image="false"/);
+  const { treatmentList } = load('src/data/treatments.ts');
+  for (const item of treatmentList.filter(t => t.slug !== 'carbon')) {
+    const { slug, approvedImage } = item;
+    const page = built('treatments/'+slug).replace(/<script[\s\S]*?<\/script>/g, '');
+    const service = catalogue.match(new RegExp('<section[^>]*id="'+slug+'"[\\s\\S]*?<\\/section>'))?.[0];
+    assert.equal(approvedImage.src, '/media/treatments/'+slug+'.webp');
+    assert.equal(approvedImage.illustrative, true);
+    assert.ok(fs.statSync('public'+approvedImage.src).size < 350_000, slug);
+    const optimized = encodeURIComponent(approvedImage.src);
+    assert.ok(service?.includes(optimized), slug);
+    assert.ok(built("index").includes(optimized), slug);
+    assert.match(page, /data-has-image="true"/);
+    assert.match(page, /Illustrative photo/);
+    assert.ok(page.includes(optimized), slug);
     assert.doesNotMatch(page, /carbon-laser-hands\.jpg|\/media\/icon-/);
   }
 });

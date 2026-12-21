@@ -12,7 +12,7 @@ const slides = [
     slug: "intro",
     name: "Aesthetic care, close to home.",
     lead: "Explore treatments in Multan, Karachi and Bahawalpur.",
-    approvedImage: { src: "/media/clinic-multan-reception.webp", position: "54% 19%" },
+    approvedImage: { src: "/media/clinic-multan-reception.webp", position: "54% 19%", illustrative: false },
   },
   ...treatmentList,
 ];
@@ -98,6 +98,7 @@ export default function Hero() {
           <p className={styles.eyebrow}>Ella’s Aesthetics</p>
           <h1 id="home-title" aria-live={playing && !reduced ? "off" : "polite"}>{slide.name}</h1>
           <p className={styles.body}>{slide.lead}</p>
+          {slide.approvedImage?.illustrative && <p className={styles.photoNote}>Illustrative photo</p>}
           <div className={styles.actions}>
             <Link href="/book" className="btn btn--light">Book Consultation</Link>
             <Link href={index === 0 ? "/services" : `/treatments/${slide.slug}`} className="btn btn--onDark">

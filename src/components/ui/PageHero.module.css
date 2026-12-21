@@ -67,3 +67,9 @@
 .hero[data-has-image="true"] .lead {
   color: rgba(243, 242, 239, 0.85);
 }
+
+.imageCaption {
+  margin-top: .5rem;
+  font-size: .8125rem;
+  color: var(--ash-white);
+}

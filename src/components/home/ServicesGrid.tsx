@@ -29,6 +29,7 @@ export default function ServicesGrid() {
                 {t.approvedImage && <span className={styles.photo}>
                   <Image src={t.approvedImage.src} alt={t.approvedImage.alt} fill sizes="(max-width: 720px) 100vw, (max-width: 960px) 50vw, 33vw" style={{ objectPosition: t.approvedImage.position }} />
                 </span>}
+                {t.approvedImage?.illustrative && <small>Illustrative photo</small>}
                 <span className={styles.count}>{t.items.length} treatment{t.items.length === 1 ? "" : "s"}</span>
 
                 <h3>{t.name}</h3>
