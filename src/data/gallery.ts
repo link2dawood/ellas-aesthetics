@@ -37,4 +37,25 @@ export const galleryReels: readonly GalleryReel[] = [
     src: "/media/carbon-laser-hands.mp4",
     poster: "/media/carbon-laser-hands.jpg",
   },
+  {
+    id: "laser-hair-removal-arm",
+    title: "Laser hair removal for the arm",
+    description: "A gloved clinician holds a laser hair-removal handpiece against the forearm in this silent clinic clip.",
+    src: "/media/laser-hair-removal-arm.mp4",
+    poster: "/media/laser-hair-removal-arm.jpg",
+  },
+  {
+    id: "carbon-laser-neck",
+    title: "Carbon laser for the neck",
+    description: "A close-up shows a laser handpiece beside the back of the neck, where a carbon layer has been applied. This clip is silent.",
+    src: "/media/carbon-laser-neck.mp4",
+    poster: "/media/carbon-laser-neck.jpg",
+  },
+  {
+    id: "hair-mesotherapy",
+    title: "Hair mesotherapy",
+    description: "This silent clinic clip shows a close-up of the scalp and the treatment instrument.",
+    src: "/media/hair-mesotherapy.mp4",
+    poster: "/media/hair-mesotherapy.jpg",
+  },
 ];

@@ -15,14 +15,22 @@ test('all public pages render without prices, placeholder reviews or old photos'
     assert.doesNotMatch(html, /(?:\b(?:Rs\.?|PKR)\s*\d|[0-9]+\s*%\s*off|offer prices|Paste a real Google review here|\[Photo:|\/images\/)/i, route);
   }
 });
-test('only the dedicated viewer embeds the approved reel', () => {
+test('all four approved reels have local posters and videos, and only Reels embeds the videos', () => {
+  const { galleryReels } = load('src/data/gallery.ts');
   const viewer = built('reels');
-  for (const file of ['carbon-laser-hands.mp4','carbon-laser-hands.jpg']) {
-    assert.ok(fs.statSync('public/media/'+file).size > 0);
-    assert.ok(viewer.includes('/media/'+file));
-  }
-  for (const route of routes.filter(r => r !== 'reels')) {
-    assert.doesNotMatch(built(route), /carbon-laser-hands\.mp4/, route);
+  assert.deepEqual(galleryReels.map(r => r.id), [
+    'carbon-laser-hands', 'laser-hair-removal-arm', 'carbon-laser-neck', 'hair-mesotherapy',
+  ]);
+  for (const reel of galleryReels) {
+    assert.match(reel.src, /^\/media\/[a-z0-9-]+\.mp4$/);
+    assert.ok(fs.statSync('public'+reel.src).size < 4_000_000);
+    assert.ok(fs.statSync('public'+reel.poster).size > 0);
+    assert.ok(viewer.includes(reel.src));
+    assert.ok(viewer.includes(reel.poster));
+    assert.ok(built('gallery').includes('/reels#'+reel.id));
+    for (const route of routes.filter(r => r !== 'reels')) {
+      assert.ok(!built(route).replace(/<script[\s\S]*?<\/script>/g, '').includes(reel.src), route);
+    }
   }
   assert.match(viewer, /<video[^>]*plays(?:I|i)nline[^>]*preload="none"/i);
   assert.doesNotMatch(viewer, /<video[^>]*\bcontrols\b/i);

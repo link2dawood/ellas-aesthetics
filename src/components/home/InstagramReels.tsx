@@ -14,7 +14,7 @@ export default function InstagramReels() {
             <p className="eyebrow">Clinic reels</p>
             <h2>See it in action</h2>
             <p>
-              Watch a short treatment demonstration without leaving our site.
+              Watch short treatment demonstrations without leaving our site.
             </p>
           </div>
           <a
@@ -28,7 +28,7 @@ export default function InstagramReels() {
         </div>
 
         <ul className={styles.grid}>
-          {galleryReels.map(reel => <li key={reel.id}><ReelTile reel={reel} destination="gallery" /></li>)}
+          {galleryReels.slice(0, 3).map(reel => <li key={reel.id}><ReelTile reel={reel} destination="gallery" /></li>)}
         </ul>
         <div className={styles.links}><Link href="/gallery" className="btn btn--ghost">Explore the clinic gallery</Link></div>
         <p>More clinic updates on Instagram:{" "}
