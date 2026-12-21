@@ -122,16 +122,17 @@ test('gallery media are unique named assets on this site', () => {
   }
 });
 
-test('homepage hero uses only the clean still and booking and treatment links', () => {
+test('homepage hero opens with the original Multan clinic photo and preserves booking and treatment links', () => {
   const home = built('index');
   const hero = home.match(/<section[^>]+aria-labelledby="home-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
-  assert.match(hero, /clinic-hero-hands\.jpg/);
-  assert.ok(fs.statSync("public/media/clinic-hero-hands.jpg").size > 0);
+  assert.match(hero, /clinic-multan-reception\.webp/);
+  assert.ok(fs.statSync("public/media/clinic-multan-reception.webp").size > 0);
   assert.match(hero, /href="\/services"/);
   assert.match(hero, /href="\/book"/);
   assert.doesNotMatch(hero, /<video|\.mp4|Pause background|Play background|Pause slides|Play slides|Watch the Carbon Laser reel|href="\/reels|Hero_motionLayer/);
   assert.match(hero, /Hero_scrim/);
+  assert.doesNotMatch(hero, /clinic-hero-hands\.jpg/);
 });
 
 test('dedicated clinic pages have navigation, phone, maps and a booking form', () => {

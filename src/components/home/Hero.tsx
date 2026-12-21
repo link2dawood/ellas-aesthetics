@@ -12,7 +12,7 @@ const slides = [
     slug: "intro",
     name: "Aesthetic care, close to home.",
     lead: "Explore treatments in Multan, Karachi and Bahawalpur.",
-    approvedImage: { src: "/media/clinic-hero-hands.jpg", position: "center 48%" },
+    approvedImage: { src: "/media/clinic-multan-reception.webp", position: "54% 19%" },
   },
   ...treatmentList,
 ];
