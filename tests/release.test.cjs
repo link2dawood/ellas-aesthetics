@@ -249,3 +249,26 @@ test('all branch pages show the shared WhatsApp booking number and retain local 
     assert.match(html, new RegExp('href="tel:\\+92300055'+suffix+'"'), branch);
   }
 });
+
+test('branch structured data matches the right address, phone, and map', () => {
+  const expected = {
+    multan: ['Multan', '60000', '+923000557102', 'nSa7XMANdWzP9YbY7', true],
+    karachi: ['Karachi', '75500', '+923000557101', 'yHE7YxaCiZFfnyxc6', true],
+    bahawalpur: ['Bahawalpur', '63100', '+923000557103', 'MoLGJeGCy2ToqH6G6', false],
+  };
+  for (const [slug, [city, postalCode, phone, mapsId, hasPhoto]] of Object.entries(expected)) {
+    const block = built('branches/' + slug).match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+    assert.ok(block, slug);
+    const data = JSON.parse(block);
+    assert.equal(data['@type'], 'LocalBusiness');
+    assert.equal(data.url, 'https://www.ellasaesthetics.pk/branches/' + slug);
+    assert.equal(data.address.addressLocality, city);
+    assert.equal(data.address.postalCode, postalCode);
+    assert.equal(data.address.addressCountry, 'PK');
+    assert.equal(data.telephone, phone);
+    assert.equal(data.hasMap, 'https://maps.app.goo.gl/' + mapsId);
+    assert.equal(Object.hasOwn(data, 'image'), hasPhoto, 'No borrowed photo in branch schema');
+    assert.equal(Object.hasOwn(data, 'review'), false);
+    assert.equal(Object.hasOwn(data, 'aggregateRating'), false);
+  }
+});

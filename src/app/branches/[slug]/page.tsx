@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { branchStructuredData, pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -40,6 +40,12 @@ export default async function BranchPage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(branchStructuredData(b)).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         eyebrow={b.main ? "Main branch" : "Our clinic"}
         title={b.city}
