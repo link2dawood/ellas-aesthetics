@@ -240,3 +240,12 @@ test('home links to authentic Google reviews for all branches without self-revie
   }
   assert.doesNotMatch(home, /"@type"\s*:\s*"(Review|AggregateRating)"/);
 });
+
+test('all branch pages show the shared WhatsApp booking number and retain local call links', () => {
+  const local = { multan: '7102', karachi: '7101', bahawalpur: '7103' };
+  for (const [branch, suffix] of Object.entries(local)) {
+    const html = built('branches/'+branch).replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.match(html, /href="https:\/\/wa\.me\/923000557102"[^>]*>WhatsApp booking: (?:<!-- -->)?0300 0557102<\/a>/, branch);
+    assert.match(html, new RegExp('href="tel:\\+92300055'+suffix+'"'), branch);
+  }
+});

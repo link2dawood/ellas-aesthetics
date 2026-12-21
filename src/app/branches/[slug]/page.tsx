@@ -94,7 +94,7 @@ export default async function BranchPage({ params }: Props) {
               <li>
                 <Icon name="whatsapp" size={18} />
                 <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer">
-                  WhatsApp {b.phone}
+                  WhatsApp booking: {site.mainPhone}
                 </a>
               </li>
               <li>
