@@ -12,6 +12,7 @@ test('all public pages render without prices, placeholder reviews or old photos'
   for (const route of routes) {
     const html = built(route);
     assert.match(html, /Ella.s Aesthetics/i, route);
+    assert.doesNotMatch(html, /vercel/i, route);
     assert.doesNotMatch(html, /(?:\b(?:Rs\.?|PKR)\s*\d|[0-9]+\s*%\s*off|offer prices|Paste a real Google review here|\[Photo:|\/images\/)/i, route);
   }
 });
