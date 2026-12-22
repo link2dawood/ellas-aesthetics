@@ -1,0 +1,4 @@
+
+[functions.booking-mail-bridge]
+# Gateway JWT disabled ONLY for this endpoint; request HMAC is mandatory here.
+verify_jwt = false

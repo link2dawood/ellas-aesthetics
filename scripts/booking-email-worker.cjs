@@ -1,14 +1,16 @@
 // Standalone private worker. Never import from the public website. No sending by default.
 const { createHmac } = require('node:crypto');
+const {httpsConfig,httpsClient} = require('./booking-mail-https-client.cjs');
 const validAddress = s => typeof s === 'string' && s.length <= 254 && /^[^\s@<>,;]+@[^\s@.<>;,]+(?:\.[^\s@.<>;,]+)+$/.test(s);
 function config(env) {
   if (env.BOOKING_EMAIL_ENABLED !== '1') return null;
-  const db = new URL(env.BOOKING_DATABASE_URL || '');
-  if (!['postgres:','postgresql:'].includes(db.protocol) || !/\.(supabase\.co|pooler\.supabase\.com)$/.test(db.hostname) || !/^ellas_booking_mail(?:\.[a-z0-9]+)?$/.test(decodeURIComponent(db.username)) || !db.password || db.search || db.hash) throw Error('Restricted database worker connection required');
+  const bridge=env.BOOKING_BRIDGE_URL ? httpsConfig(env.BOOKING_BRIDGE_URL,env.BOOKING_BRIDGE_HMAC_SECRET) : null;
+  const db = bridge ? null : new URL(env.BOOKING_DATABASE_URL || '');
+  if (db && (!['postgres:','postgresql:'].includes(db.protocol) || !/\.(supabase\.co|pooler\.supabase\.com)$/.test(db.hostname) || !/^ellas_booking_mail(?:\.[a-z0-9]+)?$/.test(decodeURIComponent(db.username)) || !db.password || db.search || db.hash)) throw Error('Restricted database worker connection required');
   const sender=env.BOOKING_SMTP_USER;
   const admin=[...new Set((env.BOOKING_EMAIL_ADMIN_TO||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean))];
-  if(!validAddress(sender) || !sender.endsWith('@ellasaesthetics.pk') || !env.BOOKING_SMTP_PASSWORD || !admin.length || admin.length>5 || admin.some(x=>!validAddress(x)||!x.endsWith('@ellasaesthetics.pk')) || !env.BOOKING_DELIVERY_SECRET || env.BOOKING_DELIVERY_SECRET.length<32 || !env.BOOKING_DATABASE_CA_PEM) throw Error('Secure mail settings and approved clinic recipients required');
-  return {db:db.href, ca:env.BOOKING_DATABASE_CA_PEM.replace(/\\n/g,'\n'),sender, password:env.BOOKING_SMTP_PASSWORD,admin,key:env.BOOKING_DELIVERY_SECRET};
+  if(!validAddress(sender) || !sender.endsWith('@ellasaesthetics.pk') || !env.BOOKING_SMTP_PASSWORD || !admin.length || admin.length>5 || admin.some(x=>!validAddress(x)||!x.endsWith('@ellasaesthetics.pk')) || !env.BOOKING_DELIVERY_SECRET || env.BOOKING_DELIVERY_SECRET.length<32 || (!bridge && !env.BOOKING_DATABASE_CA_PEM)) throw Error('Secure mail settings and approved clinic recipients required');
+  return {bridge, db:db?.href, ca:env.BOOKING_DATABASE_CA_PEM?.replace(/\\n/g,'\n'),sender, password:env.BOOKING_SMTP_PASSWORD,admin,key:env.BOOKING_DELIVERY_SECRET};
 }
 function messages(booking, admin) {
   if (!/^[a-f0-9-]{36}$/i.test(booking.booking_id)) throw Error('Invalid reference');
@@ -38,7 +40,7 @@ async function runOnce(client,transport,cfg) {
 async function main() {
   const cfg=config(process.env);if(!cfg){console.log('Booking mail disabled.');return;}
   const {Client}=require('pg');const nodemailer=require('nodemailer');
-  const client=new Client({connectionString:cfg.db,ssl:{ca:cfg.ca,rejectUnauthorized:true},connectionTimeoutMillis:5000,query_timeout:10000});
+  const client=cfg.bridge ? httpsClient(cfg.bridge) : new Client({connectionString:cfg.db,ssl:{ca:cfg.ca,rejectUnauthorized:true},connectionTimeoutMillis:5000,query_timeout:10000});
   const transport=nodemailer.createTransport({host:'mail.ellasaesthetics.pk',port:465,secure:true,auth:{user:cfg.sender,pass:cfg.password},tls:{rejectUnauthorized:true},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000});
   await client.connect();try {await transport.verify();for(let i=0;i<10;i++){const state=await runOnce(client,transport,cfg);console.log('Booking mail:',state);if(state==='empty')break;}}finally{transport.close();await client.end();}
 }
