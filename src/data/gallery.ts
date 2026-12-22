@@ -58,4 +58,32 @@ export const galleryReels: readonly GalleryReel[] = [
     src: "/media/hair-mesotherapy.mp4",
     poster: "/media/hair-mesotherapy.jpg",
   },
+  {
+    id: "facial-laser-handpiece",
+    title: "Facial laser hair removal",
+    description: "A gloved clinician holds a white laser handpiece against the side of the face. The close-up highlights the equipment rather than the patient.",
+    src: "/media/facial-laser-handpiece.mp4",
+    poster: "/media/facial-laser-handpiece.jpg",
+  },
+  {
+    id: "facial-laser-closeup",
+    title: "Laser hair removal device close-up",
+    description: "A second short clinic demonstration shows a laser handpiece at the side of the face. This clip is silent.",
+    src: "/media/facial-laser-closeup.mp4",
+    poster: "/media/facial-laser-closeup.jpg",
+  },
+  {
+    id: "microneedling-device",
+    title: "Microneedling treatment close-up",
+    description: "A gloved clinician holds a microneedling pen beside the skin in this silent device-focused demonstration.",
+    src: "/media/microneedling-device.mp4",
+    poster: "/media/microneedling-device.jpg",
+  },
+  {
+    id: "hifu-treatment-device",
+    title: "HIFU treatment close-up",
+    description: "A gloved clinician holds a HIFU handpiece against the skin. This silent clip focuses on the instrument.",
+    src: "/media/hifu-treatment-device.mp4",
+    poster: "/media/hifu-treatment-device.jpg",
+  },
 ];
