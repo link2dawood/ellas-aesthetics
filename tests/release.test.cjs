@@ -259,6 +259,9 @@ test('home links to authentic Google reviews for all branches without self-revie
   for(const uri of ['nSa7XMANdWzP9YbY7','yHE7YxaCiZFfnyxc6','MoLGJeGCy2ToqH6G6']) {
     assert.ok(home.includes('https://maps.app.goo.gl/'+uri));
   }
+  for (const count of [779, 533, 412]) assert.match(home, new RegExp(count + '(?:<!-- -->)? Google Maps reviews'));
+  assert.ok(home.includes('22 December 2026'));
+  assert.ok(home.includes('Feedback summaries are not direct quotations.'));
   assert.doesNotMatch(home, /"@type"\s*:\s*"(Review|AggregateRating)"/);
 });
 

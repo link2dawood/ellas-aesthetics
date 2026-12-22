@@ -1,10 +1,17 @@
 .section { background: var(--surface-soft); padding-block: clamp(2.75rem, 7vw, 5rem); }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-.layout h2 { font: var(--text-heading-2); margin-block: .5rem; }
-.intro { color: var(--ink-soft); max-width: 36ch; }
-.branches { list-style: none; border-top: 1px solid var(--line); margin: 0; padding: 0; }
-.branches li { border-bottom: 1px solid var(--line); }
-.branches a { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem .25rem; outline-offset: 3px; }
-.branches a > span { color: var(--ink-soft); font: var(--text-caption); text-align: right; }
-.branches a:hover > span { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+.heading { max-width: 54ch; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.heading h2 { font: var(--text-heading-2); margin-block: .5rem; }
+.intro { color: var(--ink-soft); }
+.branches { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: 0; }
+.card { display: flex; flex-direction: column; gap: .6rem; min-width: 0; padding: clamp(1rem, 2.5vw, 1.75rem); border: 1px solid var(--line); background: white; border-radius: 1rem; }
+.cardTop { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.cardTop strong { font-size: 1.15rem; }
+.rating { white-space: nowrap; font-weight: 600; }
+.rating > span { color: #91661d; }
+.count, .label, .source { font: var(--text-caption); color: var(--ink-soft); }
+.count, .feedback { margin: 0; }
+.feedback { line-height: 1.65; flex: 1; margin-top: .4rem; }
+.card a { min-height: 44px; display: flex; align-items: center; gap: .4rem; border-top: 1px solid var(--line); padding-top: .5rem; font-weight: 600; outline-offset: 3px; }
+.card a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.source { margin: 1rem 0 0; }
+@media (max-width: 860px) { .branches { grid-template-columns: 1fr; } }
