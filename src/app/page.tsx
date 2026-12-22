@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { homeStructuredData, pageCanonical } from "@/lib/seo";
 import GoogleReviews from "@/components/home/GoogleReviews";
 import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
@@ -14,6 +14,9 @@ export const metadata = pageCanonical("/");
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(homeStructuredData()).replace(/</g, "\\u003c"),
+      }} />
       <Hero />
       <About />
       <ServicesGrid />

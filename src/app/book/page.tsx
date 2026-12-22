@@ -16,7 +16,7 @@ export default function BookingPage() {
     <section className="section" aria-label="Appointment request">
       <div className="container">
         <BookingForm heading="Your appointment details" />
-        <p>Need help choosing a clinic? <Link className="btn btn--ghost" href="/locations">View locations</Link></p>
+        <p>Need help planning your visit? <Link className="btn btn--ghost" href="/locations">View locations</Link>{" "}<Link className="btn btn--ghost" href="/faq">Appointment FAQ</Link></p>
       </div>
     </section>
   </>;

@@ -7,7 +7,7 @@ const ts = require('typescript');
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
 const cityTreatmentRoutes = ['laser', 'hydrafacial'].flatMap(treatment => branches.map(city => `treatments/${treatment}/${city}`));
-const routes = ['site-map', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const routes = ['site-map', 'faq', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -363,5 +363,35 @@ test('city treatment guides link to the correct clinic and both sitemaps include
     assert.ok(xmlSitemap.includes(`<loc>https://www.ellasaesthetics.pk/${route}</loc>`));
     assert.ok(built(`branches/${city}`).includes(`href="/${route}"`));
     assert.ok(built(`treatments/${treatment}`).includes(`href="/${route}"`));
+  }
+});
+
+test('FAQ is accessible in appointment navigation and connects to authentic existing feedback', () => {
+  const faq = built('faq');
+  assert.match(faq, /Your selected time is a request/);
+  assert.match(faq, /href="\/#google-reviews-title"/);
+  assert.match(faq, /href="\/book"/);
+  for (const city of branches) assert.ok(faq.includes(`href="/branches/${city}"`));
+  assert.match(built('book'), /href="\/faq"/);
+  assert.match(built('site-map'), /href="\/faq"/);
+  assert.match(fs.readFileSync('.next/server/app/sitemap.xml.body','utf8'), /<loc>https:\/\/www\.ellasaesthetics\.pk\/faq<\/loc>/);
+  assert.doesNotMatch(faq, /FAQPage|AggregateRating/);
+});
+
+test('homepage and branches identify the organization without inferred local hours or ratings', () => {
+  const blocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const graph = blocks(built('index')).find((block) => block['@graph'])['@graph'];
+  const org = graph.find((entry) => entry['@type'] === 'Organization');
+  assert.equal(graph.find((entry) => entry['@type'] === 'WebSite').publisher['@id'], org['@id']);
+  for (const city of branches) {
+    const entity = blocks(built(`branches/${city}`)).find((block) => block['@type'] === 'LocalBusiness');
+    assert.equal(entity.parentOrganization['@id'], org['@id']);
+    assert.ok(entity.sameAs.length > 0);
+    assert.equal('aggregateRating' in entity, false);
+    if (city === 'multan') {
+      assert.equal(entity.openingHoursSpecification.dayOfWeek.length, 7);
+      assert.equal(entity.openingHoursSpecification.opens, '11:00');
+      assert.equal(entity.openingHoursSpecification.closes, '22:00');
+    } else assert.equal('openingHoursSpecification' in entity, false);
   }
 });

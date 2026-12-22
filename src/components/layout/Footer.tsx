@@ -43,6 +43,8 @@ export default function Footer() {
               <li><Link href="/locations">Locations</Link></li>
               <li><Link href="/gallery">Gallery</Link></li>
               <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/faq">Clinic FAQ</Link></li>
+              <li><Link href="/#google-reviews-title">Client feedback</Link></li>
               <li><Link href="/site-map">Site map</Link></li>
               <li><Link href="/book">Book appointment</Link></li>
             </ul>

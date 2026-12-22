@@ -5,13 +5,44 @@ import type { Metadata } from "next";
 export const siteOrigin = "https://www.ellasaesthetics.pk";
 
 export const publicRoutes = [
-  "/", "/about", "/book", "/contact", "/gallery",
+  "/", "/about", "/book", "/contact", "/faq", "/gallery",
   "/locations", "/reels", "/site-map", "/services", "/privacy-policy", "/terms-and-conditions",
 ] as const;
 
 export function pageCanonical(path: string): Pick<Metadata, "alternates"> {
   return { alternates: { canonical: new URL(path, siteOrigin) } };
 }
+
+const organizationId = `${siteOrigin}/#organization`;
+
+export function homeStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: site.name,
+        url: `${siteOrigin}/`,
+        logo: `${siteOrigin}/media/ellas-aesthetics-logo-square.svg`,
+        sameAs: [site.instagramUrl],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteOrigin}/#website`,
+        url: `${siteOrigin}/`,
+        name: site.name,
+        publisher: { "@id": organizationId },
+      },
+    ],
+  };
+}
+
+const multanSocialProfiles = [
+  "https://www.instagram.com/ellas_aesthetics_multan/",
+  "https://www.facebook.com/p/Ellas-Aesthetics-61572349804503/",
+  "https://www.youtube.com/@EllasAestheticsclinic",
+];
 
 export function branchStructuredData(branch: Branch) {
   const url = new URL(`/branches/${branch.slug}`, siteOrigin).href;
@@ -34,6 +65,16 @@ export function branchStructuredData(branch: Branch) {
       addressCountry: "PK",
     },
     hasMap: branch.map,
+    parentOrganization: { "@id": organizationId },
+    sameAs: branch.slug === "multan" ? multanSocialProfiles : [branch.igUrl],
+    ...(branch.slug === "multan" ? {
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "11:00",
+        closes: "22:00",
+      },
+    } : {}),
     ...(branch.photo && (!branch.photoCity || branch.photoCity === branch.city)
       ? { image: new URL(branch.photo, siteOrigin).href }
       : {}),

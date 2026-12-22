@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const links = [
   ["/", "Home"], ["/about", "About us"], ["/locations", "All locations"],
-  ["/contact", "Contact"], ["/book", "Appointment information"],
+  ["/contact", "Contact"], ["/faq", "Appointment and clinic FAQ"], ["/book", "Appointment information"],
   ["/gallery", "Gallery"], ["/reels", "Treatment reels"],
   ["/privacy-policy", "Privacy policy"], ["/terms-and-conditions", "Terms and conditions"],
 ] as const;
