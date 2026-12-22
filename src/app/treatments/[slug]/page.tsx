@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { breadcrumbStructuredData, pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -51,6 +51,12 @@ export default async function TreatmentPage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbStructuredData({ label: "Treatments", path: "/services" }, { label: t.name, path: `/treatments/${t.slug}` })).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         eyebrow={t.category}
         title={t.name}

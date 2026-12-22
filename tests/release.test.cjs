@@ -286,9 +286,10 @@ test('branch structured data matches the right address, phone, and map', () => {
     bahawalpur: ['Bahawalpur', '63100', '+923000557103', 'MoLGJeGCy2ToqH6G6', false],
   };
   for (const [slug, [city, postalCode, phone, mapsId, hasPhoto]] of Object.entries(expected)) {
-    const block = built('branches/' + slug).match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
-    assert.ok(block, slug);
-    const data = JSON.parse(block);
+    const data = [...built('branches/' + slug).matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((entry) => entry['@type'] === 'LocalBusiness');
+    assert.ok(data, slug);
     assert.equal(data['@type'], 'LocalBusiness');
     assert.equal(data.url, 'https://www.ellasaesthetics.pk/branches/' + slug);
     assert.equal(data.address.addressLocality, city);
@@ -322,4 +323,21 @@ test('policy pages explain the existing booking flow and link to one another', (
   for(const route of routes.filter(r=>r!=='reels')) {const footer=built(route).match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];assert.ok(footer.includes('href="/privacy-policy"')); assert.ok(footer.includes('href="/terms-and-conditions"'));}
   assert.ok(built('contact').includes('mailto:support@ellasaesthetics.pk'));
   assert.ok(built('book').includes('No booking is stored by the website'));
+});
+
+test('location and treatment pages expose accurate breadcrumb paths', () => {
+  for (const [path, parent] of [
+    ['/branches/multan', '/locations'],
+    ['/branches/karachi', '/locations'],
+    ['/branches/bahawalpur', '/locations'],
+    ['/treatments/laser', '/services'],
+  ]) {
+    const html = built(path);
+    const data = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((entry) => entry['@type'] === 'BreadcrumbList');
+    assert.ok(data, path);
+    assert.deepEqual(data.itemListElement.map((entry) => new URL(entry.item).pathname), ['/', parent, path]);
+    assert.deepEqual(data.itemListElement.map((entry) => entry.position), [1, 2, 3]);
+  }
 });

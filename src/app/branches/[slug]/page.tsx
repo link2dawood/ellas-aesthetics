@@ -1,4 +1,4 @@
-import { branchStructuredData, pageCanonical } from "@/lib/seo";
+import { breadcrumbStructuredData, branchStructuredData, pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!b) return { title: "Branch not found" };
   return {
     ...pageCanonical(`/branches/${slug}`),
-    title: `${b.city} clinic`,
+    title: `Aesthetic & Skin Care Clinic in ${b.city}`,
     description: `${site.name} in ${b.city} — ${b.addr}. Open ${site.hours}. Call ${b.phone}.`,
   };
 }
@@ -43,12 +43,18 @@ export default async function BranchPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbStructuredData({ label: "Locations", path: "/locations" }, { label: b.city, path: `/branches/${b.slug}` })).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
           __html: JSON.stringify(branchStructuredData(b)).replace(/</g, "\\u003c"),
         }}
       />
       <PageHero
         eyebrow={b.main ? "Main branch" : "Our clinic"}
-        title={b.city}
+        title={`Aesthetic & skin care clinic in ${b.city}`}
         lead={b.addr}
         image={b.photo ?? undefined}
         imageAlt={`${site.name} ${b.photoCity ?? b.city} reception`}
@@ -127,7 +133,7 @@ export default async function BranchPage({ params }: Props) {
             <p className="eyebrow">Treatments</p>
             <h2>Treatments in {b.city}</h2>
             <p>
-              Explore the treatment range and ask our {b.city} team about availability.
+              Explore laser hair removal, HydraFacial and PRP. Ask our {b.city} team which treatments are available at this branch.
             </p>
           </div>
 

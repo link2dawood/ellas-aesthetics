@@ -39,3 +39,23 @@ export function branchStructuredData(branch: Branch) {
       : {}),
   };
 }
+
+export function breadcrumbStructuredData(
+  section: { label: string; path: string },
+  page: { label: string; path: string },
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { label: "Home", path: "/" },
+      section,
+      page,
+    ].map(({ label, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: label,
+      item: new URL(path, siteOrigin).href,
+    })),
+  };
+}
