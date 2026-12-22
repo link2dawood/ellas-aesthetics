@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { branchList } from "@/data/branches";
 import { treatmentList } from "@/data/treatments";
 import { site } from "@/data/site";
+import { whatsAppLink } from "@/lib/whatsapp";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -11,78 +12,63 @@ export default function Footer() {
 
   return (
     <footer data-site-chrome className={styles.footer}>
-      <div className={`container ${styles.grid}`}>
-        <div className={styles.brand}>
-          <Image src="/media/ellas-aesthetics-logo-white.svg" alt={site.name} width={160} height={40} />
-          <p>{site.tagline}</p>
-          <ul className={styles.branchLinks}>
-            {branchList.map((b) => (
+      <div className="container">
+        <div className={styles.grid}>
+          <div className={styles.brand}>
+            <Link href="/" aria-label="Ella's Aesthetics home" className={styles.logo}>
+              <Image src="/media/ellas-aesthetics-logo-white.svg" alt={site.name} width={192} height={52} />
+            </Link>
+            <p>{site.tagline}</p>
+            <p className={styles.hours}>Open daily · {site.hours}</p>
+            <div className={styles.actions}>
+              <Link href="/book" className={styles.booking}>Book consultation</Link>
+              <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer" className={styles.whatsapp} aria-label={`WhatsApp Ella's Aesthetics on ${site.mainPhone}`}>
+                <Icon name="whatsapp" size={18} /> WhatsApp
+              </a>
+            </div>
+          </div>
+          <nav className={styles.col} aria-label="Footer treatments">
+            <h3>Our services</h3>
+            <ul>
+              {treatmentList.slice(0, 6).map((t) => (
+                <li key={t.slug}><Link href={`/treatments/${t.slug}`}>{t.name}</Link></li>
+              ))}
+              <li><Link href="/services" className={styles.strong}>All treatments</Link></li>
+            </ul>
+          </nav>
+          <nav className={styles.col} aria-label="Footer clinic pages">
+            <h3>Explore Ella’s</h3>
+            <ul>
+              <li><Link href="/about">About us</Link></li>
+              <li><Link href="/locations">Locations</Link></li>
+              <li><Link href="/gallery">Gallery</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/book">Book appointment</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <section className={styles.locations} aria-labelledby="footer-locations-title">
+          <h3 id="footer-locations-title">Our clinics</h3>
+          <ul className={styles.branches}>
+            {branchList.map(b => (
               <li key={b.slug}>
-                <Link href={`/branches/${b.slug}`}>
-                  <Icon name="pin" size={14} /> {b.city}
-                </Link>
+                <Link href={`/branches/${b.slug}`} className={styles.city}><Icon name="pin" size={16} /> {b.city}{b.main && " (main)"}</Link>
+                <p className={styles.addr}>{b.addr}</p>
+                <div className={styles.locationActions}>
+                  <a href={b.tel}>{b.phone}</a>
+                  <a href={b.dir} target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+                </div>
               </li>
             ))}
           </ul>
+        </section>
+        <div className={styles.bottom}>
+          <p>© {year} {site.name}. All rights reserved.</p>
+          <div className={styles.socials}>
+            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={styles.social}><Icon name="instagram" size={17} /> Instagram</a>
+            <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer" className={styles.social}><Icon name="whatsapp" size={17} /> WhatsApp</a>
+          </div>
         </div>
-
-        <div className={styles.col}>
-          <h3>Our services</h3>
-          <ul>
-            {treatmentList.slice(0, 6).map((t) => (
-              <li key={t.slug}>
-                <Link href={`/treatments/${t.slug}`}>{t.name}</Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/services" className={styles.strong}>
-                All treatments
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className={styles.col}>
-          <h3>Clinic</h3>
-          <ul>
-            <li><Link href="/about">About us</Link></li>
-            <li><Link href="/locations">Locations</Link></li>
-            <li><Link href="/gallery">Gallery</Link></li>
-            <li><Link href="/contact">Contact</Link></li>
-            <li><Link href="/book">Book appointment</Link></li>
-          </ul>
-        </div>
-
-        <div className={styles.col}>
-          <h3>Contact</h3>
-          <ul className={styles.contact}>
-            {branchList.map((b) => (
-              <li key={b.slug}>
-                <span className={styles.city}>
-                  {b.city}
-                  {b.main && " (main)"}:
-                </span>
-                <span className={styles.addr}>{b.addr}</span>
-                <a href={b.tel}>{b.phone}</a>
-              </li>
-            ))}
-            <li className={styles.hours}>Open {site.hours}</li>
-          </ul>
-        </div>
-      </div>
-
-      <div className={`container ${styles.bottom}`}>
-        <p>
-          © {year} {site.name}. All rights reserved.
-        </p>
-        <a
-          href={site.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.social}
-        >
-          <Icon name="instagram" size={16} /> @{site.instagram}
-        </a>
       </div>
     </footer>
   );

@@ -297,3 +297,12 @@ test('branch structured data matches the right address, phone, and map', () => {
     assert.equal(Object.hasOwn(data, 'aggregateRating'), false);
   }
 });
+
+test('shared footer includes all three branch contacts, navigation and booking links', () => {
+  for (const route of routes.filter(r => r !== 'reels')) {
+    const footer = built(route).match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, route);
+    for (const href of ['/','/services','/about','/locations','/gallery','/contact','/book','/branches/multan','/branches/karachi','/branches/bahawalpur','tel:+923000557102','tel:+923000557101','tel:+923000557103','https://wa.me/923000557102']) assert.ok(footer.includes(`href="${href}"`), `${route}: ${href}`);
+    assert.equal((footer.match(/Get directions/g)||[]).length,3,route);
+  }
+});
