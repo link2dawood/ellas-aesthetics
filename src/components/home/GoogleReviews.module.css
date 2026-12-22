@@ -15,3 +15,18 @@
 .card a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .source { margin: 1rem 0 0; }
 @media (max-width: 860px) { .branches { grid-template-columns: 1fr; } }
+.carousel { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: .75rem; padding: clamp(1rem, 4vw, 2.5rem); background: white; border: 1px solid var(--line); border-radius: 1rem; margin-bottom: clamp(1rem, 3vw, 2rem); }
+.slides { display: grid; min-width: 0; touch-action: pan-y; }
+.testimonial { margin: 0; text-align: center; min-height: 12rem; padding: 1rem .25rem; align-content: center; }
+.testimonial[hidden] { display: none; }
+.stars { display: block; color: #91661d; font-size: 1.15rem; letter-spacing: .15em; }
+.testimonial blockquote { margin: 1rem auto; max-width: 36ch; font-size: clamp(1.12rem, 2.5vw, 1.85rem); font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.testimonial figcaption { display: flex; flex-direction: column; gap: .4rem; font: var(--text-caption); color: var(--ink-soft); }
+.testimonial figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.arrow { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-soft); cursor: pointer; color: inherit; font-size: 1.8rem; line-height: 1; }
+.arrow:hover { border-color: currentColor; }
+.dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: .15rem; }
+.dots button { border: 0; background: transparent; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.dots button span { width: .55rem; height: .55rem; border-radius: 50%; background: #aaa; }
+.dots button[aria-pressed="true"] span { background: #51483f; transform: scale(1.25); }
+@media (max-width: 600px) { .carousel { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: .2rem; padding: .75rem .3rem; } .arrow { width: 44px; height: 44px; } .testimonial { min-height: 13rem; padding: .5rem 0; } .stars { font-size: 1rem; letter-spacing: .08em; } }
