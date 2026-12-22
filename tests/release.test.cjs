@@ -352,6 +352,9 @@ test('city treatment guides link to the correct clinic and both sitemaps include
     const [, treatment, city] = route.split('/');
     const html = built(route);
     assert.ok(html.includes(`href="tel:+${phones[city]}"`));
+    assert.match(html, /class="btn btn--primary" href="tel:\+/);
+    assert.match(html, /class="btn btn--ghost" href="https:\/\/www\.google\.com\/maps\/dir\//);
+    assert.doesNotMatch(html, /btn--onDark/);
     assert.ok(html.includes(`href="/branches/${city}"`));
     assert.ok(html.includes('Before your visit') && html.includes('Aftercare questions'));
     assert.ok(html.includes(`rel="canonical" href="https://www.ellasaesthetics.pk/${route}"`));

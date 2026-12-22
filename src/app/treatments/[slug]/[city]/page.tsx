@@ -41,8 +41,8 @@ export default async function CityTreatment({ params }: Props) {
         )).replace(/</g, "\\u003c"),
       }} />
       <PageHero eyebrow={`${branch.city} clinic`} title={title} lead={`Plan your visit to ${site.name}. Call the ${branch.city} clinic to confirm the treatment option and appointment availability before travelling.`}>
-        <a className="btn btn--light" href={branch.tel}>Call {branch.city}: {branch.phone}</a>
-        <a className="btn btn--onDark" href={branch.dir} target="_blank" rel="noopener noreferrer">Get directions</a>
+        <a className="btn btn--primary" href={branch.tel}>Call {branch.city}: {branch.phone}</a>
+        <a className="btn btn--ghost" href={branch.dir} target="_blank" rel="noopener noreferrer">Get directions</a>
       </PageHero>
       <section className="section">
         <div className={`container ${styles.layout}`}>
