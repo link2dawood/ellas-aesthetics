@@ -30,3 +30,15 @@
 .dots button span { width: .55rem; height: .55rem; border-radius: 50%; background: #aaa; }
 .dots button[aria-pressed="true"] span { background: #51483f; transform: scale(1.25); }
 @media (max-width: 600px) { .carousel { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: .2rem; padding: .75rem .3rem; } .arrow { width: 44px; height: 44px; } .testimonial { min-height: 13rem; padding: .5rem 0; } .stars { font-size: 1rem; letter-spacing: .08em; } }
+
+/* Seven sets of three, with one focused testimonial on smaller screens. */
+.carousel { padding: clamp(.5rem, 1.5vw, 1.25rem); background: transparent; border: 0; border-radius: 0; gap: .65rem; }
+.slides { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.5rem, 1.2vw, 1rem); align-items: stretch; }
+.testimonial { padding: clamp(1rem, 2vw, 1.6rem); background: white; border: 1px solid var(--line); border-radius: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 17rem; }
+.testimonial blockquote { font-size: clamp(1rem, 1.25vw, 1.19rem); flex: 1; align-content: center; }
+.testimonial figcaption { margin-top: auto; }
+.dots { flex-wrap: wrap; align-items: center; }
+.dots button { width: 36px; }
+.counter { flex-basis: 100%; text-align: center; color: var(--ink-soft); font: var(--text-caption); }
+@media (max-width: 820px) { .slides { grid-template-columns: minmax(0,1fr); } .testimonial[data-slot="1"], .testimonial[data-slot="2"] { display: none; } .carousel { gap: .25rem; padding: .4rem 0; } .testimonial { padding: .85rem .5rem; min-height: 15rem; } }
+@media (max-width: 360px) { .dots button { width: 33px; } }

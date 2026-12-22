@@ -261,7 +261,9 @@ test('home links to authentic Google reviews for all branches without self-revie
   }
   for (const count of [779, 533, 412]) assert.match(home, new RegExp(count + '(?:<!-- -->)? Google Maps reviews'));
   assert.ok(home.includes('22 December 2026'));
-  assert.ok(home.includes('Selected review excerpts'));
+  assert.ok(home.includes('Selected review excerpts and summaries'));
+  assert.equal((home.match(/data-review-index="\d+"/g)||[]).length,21);
+  assert.equal((home.match(/Show testimonial group \d/g)||[]).length >= 7,true);
   for (const phrase of ['The staff was very cooperative, friendly, and professional.', 'The service was excellent, and the staff was highly professional.', 'The clinic itself was clean, well-maintained, and had a comfortable environment.', 'Previous testimonial', 'Next testimonial']) assert.ok(home.includes(phrase), phrase);
   assert.doesNotMatch(home, /"@type"\s*:\s*"(Review|AggregateRating)"/);
 });
