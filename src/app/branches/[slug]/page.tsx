@@ -1,3 +1,4 @@
+import { isLocalTreatment } from "@/data/local-treatments";
 import { breadcrumbStructuredData, branchStructuredData, pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -140,7 +141,7 @@ export default async function BranchPage({ params }: Props) {
           <ul className={styles.treatments}>
             {treatmentList.map((t) => (
               <li key={t.slug}>
-                <Link href={`/treatments/${t.slug}`} className={styles.tCard}>
+                <Link href={`/treatments/${t.slug}${isLocalTreatment(t.slug) ? `/${b.slug}` : ""}`} className={styles.tCard}>
                   <span className={styles.tIcon}>
                     <Icon name={t.icon} size={20} />
                   </span>

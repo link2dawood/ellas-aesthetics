@@ -1,3 +1,5 @@
+import { branchList } from "@/data/branches";
+import { isLocalTreatment } from "@/data/local-treatments";
 import { breadcrumbStructuredData, pageCanonical } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -83,6 +85,17 @@ export default async function TreatmentPage({ params }: Props) {
             </p>
           </div>
           <TreatmentOptions items={t.items} />
+          {isLocalTreatment(t.slug) && (
+            <div className="section-head" style={{ marginTop: "2rem" }}>
+              <h2>Plan a clinic visit</h2>
+              <p>Check the local address, phone number and questions to ask before your visit.</p>
+              <ul>
+                {branchList.map((branch) => (
+                  <li key={branch.slug}><Link href={`/treatments/${t.slug}/${branch.slug}`}>{t.name} in {branch.city}</Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
           {t.slug === "carbon" && (
             <p className={styles.demo}>
               <Link href="/gallery#carbon-laser-hands" className="btn btn--ghost">

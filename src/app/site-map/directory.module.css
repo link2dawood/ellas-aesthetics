@@ -1,0 +1,13 @@
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.group { border-top: 1px solid currentColor; padding-top: 1.25rem; }
+.group h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); margin-bottom: .6rem; }
+.group h2:not(:first-child) { margin-top: 1.75rem; }
+.group p + p, .group li + li { margin-top: .6rem; }
+.group a { text-decoration: underline; text-underline-offset: .18em; }
+.group ul { padding-inline-start: 1.3rem; list-style: disc; }
+@media (max-width: 650px) { .layout { grid-template-columns: minmax(0, 1fr); } }

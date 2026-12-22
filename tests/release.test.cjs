@@ -6,7 +6,8 @@ const ts = require('typescript');
 
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
-const routes = ['index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const cityTreatmentRoutes = ['laser', 'hydrafacial'].flatMap(treatment => branches.map(city => `treatments/${treatment}/${city}`));
+const routes = ['site-map', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -339,5 +340,25 @@ test('location and treatment pages expose accurate breadcrumb paths', () => {
     assert.ok(data, path);
     assert.deepEqual(data.itemListElement.map((entry) => new URL(entry.item).pathname), ['/', parent, path]);
     assert.deepEqual(data.itemListElement.map((entry) => entry.position), [1, 2, 3]);
+  }
+});
+
+test('city treatment guides link to the correct clinic and both sitemaps include them', () => {
+  const phones = { multan: '923000557102', karachi: '923000557101', bahawalpur: '923000557103' };
+  const htmlSitemap = built('site-map');
+  const xmlSitemap = fs.readFileSync(path.join('.next/server/app', 'sitemap.xml.body'), 'utf8');
+  assert.ok(built('index').includes('href="/site-map"'));
+  for (const route of cityTreatmentRoutes) {
+    const [, treatment, city] = route.split('/');
+    const html = built(route);
+    assert.ok(html.includes(`href="tel:+${phones[city]}"`));
+    assert.ok(html.includes(`href="/branches/${city}"`));
+    assert.ok(html.includes('Before your visit') && html.includes('Aftercare questions'));
+    assert.ok(html.includes(`rel="canonical" href="https://www.ellasaesthetics.pk/${route}"`));
+    assert.ok(html.includes('BreadcrumbList'));
+    assert.ok(htmlSitemap.includes(`href="/${route}"`));
+    assert.ok(xmlSitemap.includes(`<loc>https://www.ellasaesthetics.pk/${route}</loc>`));
+    assert.ok(built(`branches/${city}`).includes(`href="/${route}"`));
+    assert.ok(built(`treatments/${treatment}`).includes(`href="/${route}"`));
   }
 });
