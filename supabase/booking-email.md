@@ -29,3 +29,14 @@ frontend demo. The existing site booking path is unchanged.
 
 See [cPanel's mail-client settings](https://docs.cpanel.net/cpanel/email/set-up-mail-client/)
 and [Supabase Auth's SMTP documentation](https://supabase.com/docs/guides/auth/auth-smtp).
+
+## Worker implementation (disabled by default)
+
+`node scripts/booking-email-worker.cjs` is a stand-alone server job, not a public route.
+Apply the migration in staging, provision only the restricted `ellas_booking_mail` role
+using a private credential, and set the TLS certificate and SMTP credentials in the job's
+secret settings. The role is created NOLOGIN until explicitly provisioned. The worker
+claims one request at a time and sends separate reference-only messages. A delivery
+with unknown SMTP outcome goes to manual review; it is not retried blindly. Stuck claims
+must be checked before any manual retry. Run a staging account and dummy data first,
+confirm the actual approved admin role addresses and sender, then schedule the worker.

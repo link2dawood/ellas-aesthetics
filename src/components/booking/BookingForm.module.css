@@ -154,3 +154,9 @@
 }
 
 .fineprint a { text-decoration: underline; text-underline-offset: 3px; }
+
+.intake { display:grid;gap:1rem;min-width:0;padding:1rem;border:1px solid var(--line);border-radius:.75rem; }
+.consent { display:flex;gap:.65rem;align-items:flex-start;font:var(--text-caption); }
+.consent input { flex-shrink:0; margin-top:.25rem; }
+.consent a {text-decoration:underline;}
+.intake button:disabled{opacity:.55;cursor:not-allowed;}

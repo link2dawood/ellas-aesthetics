@@ -38,6 +38,35 @@ export default function BookingForm({
   const [error, setError] = useState(false);
 
   const branchLocked = useRef(false);
+  const intakeId = useRef<string | null>(null);
+  const [intakeEnabled, setIntakeEnabled] = useState(false);
+  const [draftsEnabled, setDraftsEnabled] = useState(false);
+  const [intakeEmail, setIntakeEmail] = useState("");
+  const [intakeConsent, setIntakeConsent] = useState(false);
+  const [intakeStatus, setIntakeStatus] = useState("");
+  const [savingIntake, setSavingIntake] = useState(false);
+  const [savedRequest, setSavedRequest] = useState(false);
+  useEffect(() => {
+    const controller=new AbortController();
+    fetch("/api/booking",{cache:"no-store",signal:controller.signal}).then(r=>r.ok?r.json():null).then(data=>{if(data?.enabled){setIntakeEnabled(true);setDraftsEnabled(data.drafts===true);}}).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
+  async function saveIntake(state: "draft" | "submitted") {
+    if (!intakeConsent || savingIntake || savedRequest) return;
+    if (!fields.name.trim() || (!intakeEmail.trim() && !isValidPhone(fields.phone))) {
+      setIntakeStatus("Enter your name and either an email address or a phone number."); return;
+    }
+    setSavingIntake(true); branchLocked.current=true; setIntakeStatus("");
+    try {
+      intakeId.current ??= crypto.randomUUID();
+      const result=await fetch("/api/booking",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:intakeId.current,state,consent:true,name:fields.name,phone:fields.phone,email:intakeEmail,branch:fields.branch,date:fields.date,time:fields.time,treatment:fields.treatment})});
+      if(!result.ok) throw new Error("Unavailable");
+      if(state==="submitted") setSavedRequest(true);
+      setIntakeStatus(state==="draft"?"Contact draft saved for up to 24 hours. No appointment requested.":"Appointment request received. Our team will contact you to confirm availability.");
+    } catch { setIntakeStatus("The request could not be saved. Please use WhatsApp or try again later."); }
+    finally {setSavingIntake(false);}
+  }
+
 
   useEffect(() => {
     if (defaultBranch || branchLocked.current) return;
@@ -78,6 +107,7 @@ export default function BookingForm({
     setError(false);
   };
 
+  if (savedRequest) return <div className={styles.sent} role="status"><span className={styles.sentIcon}><Icon name="check" size={28}/></span><h3>Appointment request received</h3><p>{intakeStatus}</p><p>Reference: {intakeId.current}</p><a className="btn btn--primary" href={bookingWhatsAppLink(fields)} target="_blank" rel="noopener noreferrer">Contact clinic on WhatsApp</a></div>;
   if (sent) {
     return (
       <div className={styles.sent}>
@@ -221,6 +251,13 @@ export default function BookingForm({
         />
       </label>
 
+      {intakeEnabled && <div className={styles.intake}>
+        <p><strong>Request an appointment online</strong></p>
+        <label className={styles.field}><span>Email (optional)</span><input type="email" autoComplete="email" value={intakeEmail} onChange={e=>setIntakeEmail(e.target.value)} maxLength={254}/></label>
+        <label className={styles.consent}><input type="checkbox" checked={intakeConsent} onChange={e=>setIntakeConsent(e.target.checked)}/><span>I agree that the clinic may store my contact and selected appointment details for this request and may send a receipt to my provided email. See <a href="/privacy-policy">Privacy Policy</a>. No promotional consent is included.</span></label>
+        <div className={styles.sentActions}>{draftsEnabled && <button type="button" disabled={!intakeConsent||savingIntake} className="btn btn--ghost" onClick={()=>void saveIntake("draft")}>Save contact draft</button>}<button type="button" disabled={!intakeConsent||savingIntake} className="btn btn--primary" onClick={()=>void saveIntake("submitted")}>Submit online request</button></div>
+        {intakeStatus && <p role="status">{intakeStatus}</p>}
+      </div>}
       {error && (
         <p className={styles.error} role="alert">
           Please enter your name and a phone number with at least 10 digits.
@@ -228,11 +265,11 @@ export default function BookingForm({
       )}
 
       <button type="submit" className={`btn btn--primary ${styles.submit}`}>
-        Request appointment
+        {intakeEnabled ? "Prepare WhatsApp request" : "Request appointment"}
       </button>
 
       <p className={styles.fineprint}>
-        This form prepares a WhatsApp message. No booking is stored by the website. Your appointment is confirmed by our team after you send the message. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>.
+        This form prepares a WhatsApp message. {intakeEnabled ? "Online requests are stored only when you explicitly choose to save or submit." : "No booking is stored by the website."} Your appointment is confirmed by our team after you send the message. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>.
       </p>
     </form>
   );
