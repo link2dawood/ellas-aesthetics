@@ -6,7 +6,7 @@ const ts = require('typescript');
 
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
-const routes = ['index','services','gallery','reels','about','contact','locations','book', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const routes = ['index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -307,4 +307,17 @@ test('shared footer includes all three branch contacts, navigation and booking l
     for (const href of ['/','/services','/about','/locations','/gallery','/contact','/book','/branches/multan','/branches/karachi','/branches/bahawalpur','tel:+923000557102','tel:+923000557101','tel:+923000557103','https://wa.me/923000557102']) assert.ok(footer.includes(`href="${href}"`), `${route}: ${href}`);
     assert.equal((footer.match(/Get directions/g)||[]).length,3,route);
   }
+});
+
+
+test('policy pages explain the existing booking flow and link to one another', () => {
+  const privacy=built('privacy-policy'), terms=built('terms-and-conditions');
+  assert.ok(privacy.includes('does not save these form details'));
+  assert.ok(privacy.includes('local storage'));
+  assert.ok(privacy.includes('/terms-and-conditions'));
+  assert.ok(terms.includes('not a confirmed appointment'));
+  assert.ok(terms.includes('/privacy-policy'));
+  for(const route of routes.filter(r=>r!=='reels')) {const footer=built(route).match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];assert.ok(footer.includes('href="/privacy-policy"')); assert.ok(footer.includes('href="/terms-and-conditions"'));}
+  assert.ok(built('contact').includes('mailto:support@ellasaesthetics.pk'));
+  assert.ok(built('book').includes('No booking is stored by the website'));
 });

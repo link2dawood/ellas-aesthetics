@@ -217,7 +217,7 @@ export default function BookingForm({
           rows={3}
           value={fields.notes}
           onChange={set("notes")}
-          placeholder="Anything we should know before your visit?"
+          placeholder="General appointment notes (no sensitive medical details)"
         />
       </label>
 
@@ -232,8 +232,7 @@ export default function BookingForm({
       </button>
 
       <p className={styles.fineprint}>
-        Sending this form prepares a WhatsApp message — your slot is confirmed by
-        our team.
+        This form prepares a WhatsApp message. No booking is stored by the website. Your appointment is confirmed by our team after you send the message. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>.
       </p>
     </form>
   );

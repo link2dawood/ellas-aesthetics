@@ -65,6 +65,8 @@ export default function Footer() {
         <div className={styles.bottom}>
           <p>© {year} {site.name}. All rights reserved.</p>
           <div className={styles.socials}>
+            <Link href="/privacy-policy" className={styles.social}>Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className={styles.social}>Terms &amp; Conditions</Link>
             <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={styles.social}><Icon name="instagram" size={17} /> Instagram</a>
             <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer" className={styles.social}><Icon name="whatsapp" size={17} /> WhatsApp</a>
           </div>
