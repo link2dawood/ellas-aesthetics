@@ -86,4 +86,18 @@ export const galleryReels: readonly GalleryReel[] = [
     src: "/media/hifu-treatment-device.mp4",
     poster: "/media/hifu-treatment-device.jpg",
   },
+  {
+    id: "hydrafacial-device-detail",
+    title: "HydraFacial session: device detail",
+    description: "A short, silent close-up of a facial handpiece from Ella’s HydraFacial session footage. The crop focuses on the instrument and does not show the patient's face.",
+    src: "/media/hydrafacial-device-detail.mp4",
+    poster: "/media/hydrafacial-device-detail.jpg",
+  },
+  {
+    id: "clinic-equipment-detail",
+    title: "Clinic equipment: PRP and Carbon Laser",
+    description: "Two brief equipment close-ups from Ella’s PRP and Carbon Laser footage, slowed for visibility. This is an equipment montage, not a full procedure demonstration.",
+    src: "/media/clinic-equipment-detail.mp4",
+    poster: "/media/clinic-equipment-detail.jpg",
+  },
 ];

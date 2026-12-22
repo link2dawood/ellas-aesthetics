@@ -16,12 +16,13 @@ test('all public pages render without prices, placeholder reviews or old photos'
     assert.doesNotMatch(html, /(?:\b(?:Rs\.?|PKR)\s*\d|[0-9]+\s*%\s*off|offer prices|Paste a real Google review here|\[Photo:|\/images\/)/i, route);
   }
 });
-test('all eight approved reels have local posters and videos, and only Reels embeds the videos', () => {
+test('all ten approved reels have local posters and videos, and only Reels embeds the videos', () => {
   const { galleryReels } = load('src/data/gallery.ts');
   const viewer = built('reels');
   assert.deepEqual(galleryReels.map(r => r.id), [
     'carbon-laser-hands', 'laser-hair-removal-arm', 'carbon-laser-neck', 'hair-mesotherapy',
     'facial-laser-handpiece', 'facial-laser-closeup', 'microneedling-device', 'hifu-treatment-device',
+    'hydrafacial-device-detail', 'clinic-equipment-detail',
   ]);
   for (const reel of galleryReels) {
     assert.match(reel.src, /^\/media\/[a-z0-9-]+\.mp4$/);
