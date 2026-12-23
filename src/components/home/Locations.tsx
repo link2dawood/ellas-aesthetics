@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { branchList } from "@/data/branches";
+import { localTreatmentContent, localTreatmentRoutes } from "@/data/local-treatments";
 import { site } from "@/data/site";
 import { whatsAppLink } from "@/lib/whatsapp";
 import styles from "./Locations.module.css";
@@ -69,6 +70,12 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
                     <Icon name="whatsapp" size={16} /> WhatsApp
                   </a>
                   <Link href={`/branches/${b.slug}`} className={styles.branchLink}>View {b.city} clinic</Link>
+                </div>
+                <div className={styles.guides}>
+                  <h4>Explore treatments in {b.city}</h4>
+                  <ul>{localTreatmentRoutes.filter(route => route.city === b.slug).map(route => (
+                    <li key={route.path}><Link href={route.path}>{localTreatmentContent[route.slug].name} in {b.city} <span aria-hidden="true">↗</span></Link></li>
+                  ))}</ul>
                 </div>
               </div>
             </li>

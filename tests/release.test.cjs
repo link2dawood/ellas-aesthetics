@@ -189,7 +189,10 @@ test('services and treatment pages use only approved matching treatment photogra
 test('reel cards route to the immersive viewer with a return path and controls', () => {
   for (const route of ['index','treatments/carbon']) {
     assert.match(built(route), /href="\/gallery#carbon-laser-hands"/, route);
-    assert.doesNotMatch(built(route), /href="\/reels/, route);
+    const main = built(route).match(/<main[^>]*>[\s\S]*?<\/main>/)?.[0];
+    assert.ok(main, route);
+    assert.doesNotMatch(main, /href="\/reels/, route);
+    assert.match(built(route), /<footer[^>]*>[\s\S]*?href="\/reels"/, route);
   }
   assert.match(built('gallery'), /href="\/reels#carbon-laser-hands"/);
   const viewer = built('reels');
@@ -417,4 +420,14 @@ test('homepage and branches identify the organization without inferred local hou
       assert.equal(entity.openingHoursSpecification.closes, '22:00');
     } else assert.equal('openingHoursSpecification' in entity, false);
   }
+});
+
+
+test('every canonical public URL in the sitemap has a direct homepage anchor', () => {
+  const html = built('index').replace(/<script[\s\S]*?<\/script>/g, '');
+  const xml = fs.readFileSync('.next/server/app/sitemap.xml.body','utf8');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
+  assert.ok(urls.length >= 30);
+  const links = new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]));
+  for (const url of urls) assert.ok(links.has(url.pathname), `Missing direct link: ${url.pathname}`);
 });

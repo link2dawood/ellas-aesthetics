@@ -107,3 +107,9 @@
 .allLink { margin-top: var(--space-6); }
 
 .branchLink { flex: 1 0 100%; padding-top: .35rem; font: var(--text-caption); text-decoration: underline; text-underline-offset: .2em; }
+
+.guides { padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.guides h4 { font: var(--text-label); margin-bottom: var(--space-2); }
+.guides ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.guides a { display: inline-block; padding-block: 4px; color: var(--ink-soft); font: var(--text-body); text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.guides a:hover { color: var(--ink); }
