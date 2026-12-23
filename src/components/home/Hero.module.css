@@ -59,3 +59,9 @@
   .dots { inset: auto 48px .78rem; }
   .controls .dots button { min-width: 0; }
 }
+
+/* The supplied banner’s photo is separated from its printed copy and button; the live hero provides both. */
+@media (min-width: 721px) {
+  .introPhoto { width: 66% !important; left: auto !important; right: 0 !important; }
+  .introPhoto + .scrim { background: linear-gradient(90deg, var(--charcoal) 0%, var(--charcoal) 34%, rgba(18,16,15,.86) 40%, rgba(18,16,15,.18) 78%), linear-gradient(0deg, rgba(18,16,15,.35), transparent 52%); }
+}

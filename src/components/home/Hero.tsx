@@ -10,9 +10,9 @@ import styles from "./Hero.module.css";
 const slides = [
   {
     slug: "intro",
-    name: "Aesthetic care, close to home.",
-    lead: "Explore treatments in Multan, Karachi and Bahawalpur.",
-    approvedImage: { src: "/media/clinic-multan-reception.webp", position: "54% 19%", illustrative: false },
+    name: "Look good. Feel confident.",
+    lead: "Explore aesthetic treatments for your natural beauty in Multan, Karachi and Bahawalpur.",
+    approvedImage: { src: "/media/ellas-hero-banner-photo.webp", position: "center 45%", illustrative: true },
   },
   ...treatmentList,
 ];
@@ -89,7 +89,7 @@ export default function Hero() {
     >
       {slide.approvedImage && <>
         <Image key={slide.slug} src={slide.approvedImage.src} alt="" fill
-          priority={index === 0} sizes="100vw" className={styles.photo}
+          priority={index === 0} sizes="100vw" className={`${styles.photo} ${index === 0 ? styles.introPhoto : ""}`}
           style={{ objectPosition: slide.approvedImage.position }} />
         <div className={styles.scrim} aria-hidden="true" />
       </>}

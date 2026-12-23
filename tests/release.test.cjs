@@ -134,12 +134,12 @@ test('gallery media are unique named assets on this site', () => {
   }
 });
 
-test('homepage hero opens with the original Multan clinic photo and preserves booking and treatment links', () => {
+test('homepage hero opens with the supplied banner photo and preserves booking and treatment links', () => {
   const home = built('index');
   const hero = home.match(/<section[^>]+aria-labelledby="home-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
-  assert.match(hero, /clinic-multan-reception\.webp/);
-  assert.ok(fs.statSync("public/media/clinic-multan-reception.webp").size > 0);
+  assert.match(hero, /ellas-hero-banner-photo\.webp/);
+  assert.ok(fs.statSync("public/media/ellas-hero-banner-photo.webp").size > 0);
   assert.match(hero, /href="\/services"/);
   assert.match(hero, /href="\/book"/);
   assert.doesNotMatch(hero, /<video|\.mp4|Pause background|Play background|Pause slides|Play slides|Watch the Carbon Laser reel|href="\/reels|Hero_motionLayer/);
@@ -164,15 +164,16 @@ test('services and treatment pages use only approved matching treatment photogra
   const catalogue = built('services').replace(/<script[\s\S]*?<\/script>/g, '');
   const carbon = catalogue.match(/<section[^>]*id="carbon"[\s\S]*?<\/section>/)?.[0];
   assert.ok(carbon);
-  assert.match(carbon, /carbon-laser-hands\.jpg/);
+  assert.match(carbon, /ellas-carbon\.webp/);
   assert.doesNotMatch(catalogue.replace(carbon, ''), /carbon-laser-hands\.jpg|\/media\/icon-/);
   assert.match(built('treatments/carbon'), /data-has-image="true"/);
   const { treatmentList } = load('src/data/treatments.ts');
-  for (const item of treatmentList.filter(t => t.slug !== 'carbon')) {
+  const newArt = new Set(['laser', 'carbon', 'hydrafacial', 'prp', 'drips', 'other']);
+  for (const item of treatmentList) {
     const { slug, approvedImage } = item;
     const page = built('treatments/'+slug).replace(/<script[\s\S]*?<\/script>/g, '');
     const service = catalogue.match(new RegExp('<section[^>]*id="'+slug+'"[\\s\\S]*?<\\/section>'))?.[0];
-    assert.equal(approvedImage.src, '/media/treatments/'+slug+'.webp');
+    assert.equal(approvedImage.src, '/media/treatments/'+(newArt.has(slug) ? 'ellas-' : '')+slug+'.webp');
     assert.equal(approvedImage.illustrative, true);
     assert.ok(fs.statSync('public'+approvedImage.src).size < 350_000, slug);
     const optimized = encodeURIComponent(approvedImage.src);

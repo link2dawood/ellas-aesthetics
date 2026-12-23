@@ -4,9 +4,9 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   laser: {
     slug: "laser",
     approvedImage: {
-      src: "/media/treatments/laser.webp",
-      alt: "A laser handpiece held by a gloved hand during hair removal.",
-      position: "center 52%",
+      src: "/media/treatments/ellas-laser.webp",
+      alt: "A gloved hand holding a laser hair removal handpiece beside a model wearing protective glasses.",
+      position: "center 50%",
       illustrative: true,
     },
     name: "Laser Hair Removal",
@@ -23,9 +23,10 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   carbon: {
     slug: "carbon",
     approvedImage: {
-      src: "/media/carbon-laser-hands.jpg",
-      alt: "A gloved clinician holds a laser handpiece above hands prepared for treatment.",
-      position: "center 42%",
+      src: "/media/treatments/ellas-carbon.webp",
+      alt: "Carbon laser treatment illustration with protective goggles and carbon applied to the face.",
+      position: "center 50%",
+      illustrative: true,
     },
     name: "Carbon Laser",
     category: "Laser",
@@ -44,9 +45,9 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   hydrafacial: {
     slug: "hydrafacial",
     approvedImage: {
-      src: "/media/treatments/hydrafacial.webp",
-      alt: "A masked aesthetician using a handheld tool during a facial.",
-      position: "center 45%",
+      src: "/media/treatments/ellas-hydrafacial.webp",
+      alt: "A facial treatment handpiece above a model’s forehead.",
+      position: "center 50%",
       illustrative: true,
     },
     name: "HydraFacial",
@@ -87,9 +88,9 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   prp: {
     slug: "prp",
     approvedImage: {
-      src: "/media/treatments/prp.webp",
-      alt: "Close-up of a clinician holding a microneedling handpiece.",
-      position: "center 39%",
+      src: "/media/treatments/ellas-prp.webp",
+      alt: "A microneedling handpiece held beside a model’s cheek.",
+      position: "center 50%",
       illustrative: true,
     },
     name: "PRP & Regeneration",
@@ -133,9 +134,9 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   drips: {
     slug: "drips",
     approvedImage: {
-      src: "/media/treatments/drips.webp",
-      alt: "An IV fluid bag hanging from a pole.",
-      position: "center 56%",
+      src: "/media/treatments/ellas-drips.webp",
+      alt: "An arm with a secured IV cannula.",
+      position: "center 50%",
       illustrative: true,
     },
     name: "Drips",
@@ -169,9 +170,9 @@ export const treatments: Record<TreatmentSlug, Treatment> = {
   other: {
     slug: "other",
     approvedImage: {
-      src: "/media/treatments/other.webp",
-      alt: "A clinician using a handheld skin-imaging tool.",
-      position: "center 48%",
+      src: "/media/treatments/ellas-other.webp",
+      alt: "A skin treatment handpiece beside a model’s mole.",
+      position: "center 50%",
       illustrative: true,
     },
     name: "Other Treatments",
