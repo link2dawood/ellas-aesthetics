@@ -16,7 +16,7 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brand}>
             <Link href="/" aria-label="Ella's Aesthetics home" className={styles.logo}>
-              <Image src="/media/ellas-aesthetics-logo-white.svg" alt={site.name} width={192} height={51} />
+              <Image src="/media/ellas-logo-white.png" alt={site.name} width={192} height={46} unoptimized />
             </Link>
             <p>{site.tagline}</p>
             <p className={styles.hours}>Open daily · {site.hours}</p>

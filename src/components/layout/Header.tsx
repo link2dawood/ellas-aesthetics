@@ -85,7 +85,7 @@ export default function Header() {
       <header data-site-chrome className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <Link href="/" className={styles.logo} onClick={closeAll}>
-            <Image src="/media/ellas-aesthetics-logo.svg" alt={site.name} width={160} height={42} />
+            <Image src="/media/ellas-logo-ink.png" alt={site.name} width={168} height={40} unoptimized />
           </Link>
 
           <nav

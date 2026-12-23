@@ -24,7 +24,7 @@ export function homeStructuredData() {
         "@id": organizationId,
         name: site.name,
         url: `${siteOrigin}/`,
-        logo: `${siteOrigin}/media/ellas-aesthetics-logo-square.svg`,
+        logo: `${siteOrigin}/media/ellas-logo-square.png`,
         sameAs: [site.instagramUrl],
       },
       {

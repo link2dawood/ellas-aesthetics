@@ -431,3 +431,17 @@ test('every canonical public URL in the sitemap has a direct homepage anchor', (
   const links = new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]));
   for (const url of urls) assert.ok(links.has(url.pathname), `Missing direct link: ${url.pathname}`);
 });
+
+
+test('owner-supplied dark and white logo variants appear in shared header and footer', () => {
+  for (const route of routes) {
+    const html = built(route).replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.match(html, /<header[^>]*>[\s\S]*?src="\/media\/ellas-logo-ink\.png"/, route);
+    assert.match(html, /<footer[^>]*>[\s\S]*?src="\/media\/ellas-logo-white\.png"/, route);
+    assert.doesNotMatch(html, /src="\/media\/ellas-aesthetics-logo(?:-white)?\.svg"/, route);
+  }
+  assert.ok(built('index').includes('https://www.ellasaesthetics.pk/media/ellas-logo-square.png'));
+  for (const [file, width, height] of [['public/media/ellas-logo-ink.png',840,202], ['public/media/ellas-logo-white.png',840,201], ['public/media/ellas-logo-square.png',512,512], ['src/app/icon.png',64,64]]) {
+    const data = fs.readFileSync(file); assert.equal(data.readUInt32BE(16),width,file); assert.equal(data.readUInt32BE(20),height,file);
+  }
+});
