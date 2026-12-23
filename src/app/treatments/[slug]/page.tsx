@@ -29,6 +29,8 @@ const procedureOverview = {
   other: "A clinician should assess your concern before recommending a procedure. For a mole or new skin change, ask about medical evaluation before considering cosmetic removal.",
 } as const;
 
+const faqTopics = { laser: "laser-hair-removal", carbon: "facials-carbon", hydrafacial: "facials-carbon", peels: "chemical-peels", prp: "prp-microneedling-hair", fillers: "injectables-threads", drips: "wellness-other", fat: "wellness-other", other: "wellness-other" } as const;
+
 export function generateStaticParams() {
   return treatmentSlugs.map((slug) => ({ slug }));
 }
@@ -124,6 +126,7 @@ export default async function TreatmentPage({ params }: Props) {
             <h2>Common questions</h2>
           </div>
           <Faq />
+          <p className={styles.demo}><Link className="btn btn--ghost" href={`/faq#${faqTopics[t.slug]}`}>Read more questions about {t.name}</Link></p>
         </div>
       </section>
 

@@ -1,47 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHero from "@/components/ui/PageHero";
-import { branchList } from "@/data/branches";
-import { pageCanonical } from "@/lib/seo";
-import styles from "@/app/site-map/directory.module.css";
+import { faqCount } from "@/data/faqs";
+import { pageCanonical, siteOrigin } from "@/lib/seo";
+import FaqDirectory from "./FaqDirectory";
+import styles from "./faq.module.css";
 
 export const metadata: Metadata = {
   ...pageCanonical("/faq"),
-  title: "Appointment & Clinic FAQ",
-  description: "Find out how to request an appointment, what to ask at a consultation, and how to reach Ella’s Aesthetics in Multan, Karachi or Bahawalpur.",
+  title: "Clinic & Treatment FAQs | Laser, HydraFacial, PRP & Booking",
+  description: "Answers to common questions about Ella’s Aesthetics in Multan, Karachi and Bahawalpur: booking, laser hair removal, HydraFacial, PRP, skin care and aftercare.",
 };
 
 export default function FAQ() {
-  return (
-    <>
-      <PageHero eyebrow="Plan your visit" title="Appointments and clinic FAQ" lead="What to know before you contact us or visit a clinic." />
-      <section className="section">
-        <div className={`container ${styles.layout}`}>
-          <div className={styles.group}>
-            <h2>How do I request an appointment?</h2>
-            <p>On the <Link href="/book">appointment page</Link>, choose your clinic, treatment and preferred time. The form can prepare a WhatsApp message. Open WhatsApp and send the message to the clinic, or call the branch directly.</p>
-            <h2>Is my preferred time confirmed?</h2>
-            <p>No. Your selected time is a request. Wait for the clinic to confirm your appointment before travelling. If you need to change your request, contact the branch or reply in your WhatsApp conversation.</p>
-            <h2>What should I ask at a consultation?</h2>
-            <p>Explain the treatment you are considering and what you hope to achieve. Ask what the procedure involves, how the clinic checks suitability, what risks or alternatives to consider, and what aftercare to expect. Our <Link href="/services">treatment guides</Link> can help you prepare questions.</p>
-          </div>
-          <div className={styles.group}>
-            <h2>Which clinic should I contact?</h2>
-            <p>Choose the branch you can visit and ask whether it offers the treatment you want. Each clinic page gives the local number, street address and directions.</p>
-            <ul>
-              {branchList.map((branch) => (
-                <li key={branch.slug}>
-                  <Link href={`/branches/${branch.slug}`}>{branch.city} clinic</Link>: <a href={branch.tel}>{branch.phone}</a>
-                </li>
-              ))}
-            </ul>
-            <h2>Where can I read client feedback?</h2>
-            <p>Our <Link href="/#google-reviews-title">client feedback section</Link> has selected feedback and links to each clinic’s original Google Maps reviews.</p>
-            <h2>Where can I read about my booking details?</h2>
-            <p>See our <Link href="/privacy-policy">privacy policy</Link> for how appointment information is handled. For other questions, visit <Link href="/contact">Contact</Link>.</p>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteOrigin+"/"},{"@type":"ListItem",position:2,name:"FAQs",item:siteOrigin+"/faq"}]};
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumb)}} />
+    <section className={styles.hero}>
+      <div className="container">
+        <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">FAQs</span></nav>
+        <p className="eyebrow">Ella’s Aesthetics · Help centre</p>
+        <h1>Clinic & treatment FAQs</h1>
+        <p className={styles.lead}>{faqCount} answers to help you explore skin care, laser hair removal, HydraFacial and other services, and plan your visit to Multan, Karachi or Bahawalpur.</p>
+        <p className={styles.disclaimer}>General educational information, not medical advice. Your practitioner can assess your individual needs and explain appropriate treatment, risks and aftercare. Confirm availability with your branch.</p>
+      </div>
+    </section>
+    <section className="section"><div className="container"><FaqDirectory /></div></section>
+    <section className={styles.cta}><div className="container"><h2>Still have a question?</h2><p>Speak to the team at your nearest Ella’s Aesthetics clinic.</p><div className={styles.actions}><Link className="btn btn--light" href="/book">Book a consultation</Link><Link className="btn btn--onDark" href="/locations">Find your clinic</Link></div></div></section>
+  </>;
 }

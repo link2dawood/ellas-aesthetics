@@ -379,6 +379,28 @@ test('FAQ is accessible in appointment navigation and connects to authentic exis
   assert.doesNotMatch(faq, /FAQPage|AggregateRating/);
 });
 
+
+test('FAQ has searchable, unique, server-rendered topic answers and relevant local links', () => {
+  const { faqCount, faqSections, faqMatches } = load('src/data/faqs.ts');
+  const html = built('faq');
+  assert.ok(faqCount >= 70 && faqCount <= 100);
+  const questions = faqSections.flatMap(s => s.items.map(([q]) => q));
+  assert.equal(new Set(questions).size, faqCount);
+  assert.equal((html.match(/<details\b/g) || []).length, faqCount);
+  assert.match(html, /type="search"/);
+  assert.match(html, /BreadcrumbList/);
+  assert.match(built("services"), /href="\/faq"/);
+  for (const slug of treatments) assert.match(built(`treatments/${slug}`), /href="\/faq#[a-z-]+"/);
+  assert.ok(faqMatches('hydra facial', 'What is HydraFacial?', 'Facial care', 'Facials'));
+  assert.ok(!faqMatches('nonexistent xyz', 'What is HydraFacial?', 'Facial care', 'Facials'));
+  for(const city of branches) for(const service of ['laser','hydrafacial']) assert.ok(html.includes(`href="/treatments/${service}/${city}"`));
+  for(const section of faqSections) {
+    assert.ok(html.includes(`id="${section.id}"`));
+    assert.ok(html.includes(`href="#${section.id}"`));
+    for(const link of [...(section.links || []), ...(section.sources || [])]) assert.ok(html.includes(`href="${link.href}"`));
+  }
+});
+
 test('homepage and branches identify the organization without inferred local hours or ratings', () => {
   const blocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const graph = blocks(built('index')).find((block) => block['@graph'])['@graph'];

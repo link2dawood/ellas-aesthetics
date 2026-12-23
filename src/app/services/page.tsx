@@ -23,7 +23,9 @@ export default function ServicesPage() {
         eyebrow="Our services"
         title="Treatments"
         lead="Laser, facials, peels, PRP, injectables, drips and more, available at Multan, Karachi and Bahawalpur."
-      />
+      >
+        <Link href="/faq" className="btn btn--light">Treatment FAQs</Link>
+      </PageHero>
 
       <nav className={styles.jump} aria-label="Jump to a service">
         <div className={`container ${styles.jumpInner}`}>
