@@ -17,7 +17,7 @@ export const metadata: Metadata = pageSeo("/contact");
 export default function ContactPage() {
   return <>
     <PageHero eyebrow="Contact Ella’s Aesthetics" title="How can we help?" lead="Connect with your preferred clinic, ask about treatments or arrange a consultation." image="/media/clinic-karachi-reception.webp" imageAlt="Ella’s Aesthetics Karachi reception" imageCaption="Our Karachi clinic">
-      <div className={styles.actions}><a className="btn btn--light" href={whatsAppLink()} target="_blank" rel="noopener noreferrer">WhatsApp booking</a><Link href="/book" className={styles.heroLink}>Book appointment ↗</Link></div>
+      <div className={styles.actions}><a className="btn btn--whatsapp" href={whatsAppLink()} target="_blank" rel="noopener noreferrer">WhatsApp booking</a><Link href="/book" className={styles.heroLink}>Book appointment ↗</Link></div>
     </PageHero>
     <section className="section" aria-labelledby="contact-options"><div className="container">
       <div className="section-head"><p className="eyebrow">Get in touch</p><h2 id="contact-options">Choose your preferred way to contact us</h2><p>For appointment requests, use our booking form or WhatsApp. Your appointment is confirmed only after our team responds.</p></div>

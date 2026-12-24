@@ -8,8 +8,8 @@
   gap: var(--space-2);
   padding: 14px 20px;
   border-radius: var(--radius-pill);
-  background: var(--primary);
-  color: var(--on-primary);
+  background: #087a45;
+  color: #fff;
   font: var(--text-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -18,7 +18,7 @@
 }
 
 .float:hover {
-  background: var(--charcoal);
+  background: #056039;
   transform: translateY(-2px);
 }
 

@@ -23,7 +23,7 @@ export default function DoctorsPage() {
     <PageHero eyebrow="Our clinic team" title="Meet your care team" lead="Find the right contact for skin, hair and aesthetic consultations at Ella’s Aesthetics in Multan, Karachi and Bahawalpur.">
       <div className={styles.actions}>
         <Link href="/book" className="btn btn--primary">Book consultation</Link>
-        <a href={`https://wa.me/${site.mainWhatsApp}`} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <a href={`https://wa.me/${site.mainWhatsApp}`} className="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       </div>
     </PageHero>
 

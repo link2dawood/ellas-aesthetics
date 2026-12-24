@@ -8,7 +8,8 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.3rem; }
 .actions a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 100px; min-height: 44px; padding: .6rem 1rem; font-size: .8rem; font-weight: 600; }
 .booking { background: var(--ash-white); color: var(--charcoal); }
-.whatsapp { border: 1px solid #78736d; color: var(--ash-white); }
+.whatsapp { background: #087a45; border: 1px solid #087a45; color: #fff; }
+.footer .whatsapp:hover { background: #056039; border-color: #056039; color: #fff; }
 .col h3, .locations h3 { color: var(--ash-white); text-transform: uppercase; letter-spacing: .12em; font: var(--text-label); letter-spacing: .12em; margin-bottom: 1.1rem; }
 .col ul, .branches { list-style: none; margin: 0; padding: 0; }
 .col ul { display: grid; gap: .65rem; font-size: .93rem; }

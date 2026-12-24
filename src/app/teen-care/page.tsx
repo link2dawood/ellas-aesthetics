@@ -39,7 +39,7 @@ export default function TeenCarePage() {
     <PageHero eyebrow="Teen Care · Multan" title="Teen skin and hair care in Multan" lead="Questions about breakouts, oily skin, marks or hair shedding? Start with a calm, respectful conversation.">
       <div className={styles.actions}>
         <a href={branch.tel} className="btn btn--primary">Call for a private consultation</a>
-        <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">Chat on WhatsApp</a>
+        <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer" className="btn btn--whatsapp">Chat on WhatsApp</a>
       </div>
       <p className={styles.heroNote}>Ask about clinician availability and any parent or guardian consent requirements before your visit.</p>
     </PageHero>
@@ -64,6 +64,6 @@ export default function TeenCarePage() {
       <div className={styles.faqs}>{faqs.map(faq => <details key={faq.q}><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div>
       <div className={styles.sources}><h3>Further reading</h3><ul><li><a href="https://www.aad.org/news/dermatologist-guide-skincare" target="_blank" rel="noopener noreferrer">American Academy of Dermatology: skin care for growing children and teens</a></li><li><a href="https://www.aad.org/public/diseases/acne/really-acne/symptoms" target="_blank" rel="noopener noreferrer">American Academy of Dermatology: signs of acne</a></li><li><a href="https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Hair-Loss-Alopecia.aspx" target="_blank" rel="noopener noreferrer">American Academy of Pediatrics: hair loss in children</a></li></ul><Link href="/faq" className={styles.textLink}>View all clinic FAQs →</Link></div>
     </div></section>
-    <section className="section" aria-labelledby="plan-teen"><div className={`container ${styles.final}`}><h2 id="plan-teen">Ready to ask a question?</h2><p>Arrange a consultation at our Multan branch. Availability and suitability are confirmed by the clinic.</p><div className={styles.actions}><a className="btn btn--primary" href={branch.tel}>Call {branch.phone}</a><a className="btn btn--ghost" href={whatsAppLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><Link href={bookingHref} className={styles.textLink}>Booking options →</Link></div></div></section>
+    <section className="section" aria-labelledby="plan-teen"><div className={`container ${styles.final}`}><h2 id="plan-teen">Ready to ask a question?</h2><p>Arrange a consultation at our Multan branch. Availability and suitability are confirmed by the clinic.</p><div className={styles.actions}><a className="btn btn--primary" href={branch.tel}>Call {branch.phone}</a><a className="btn btn--whatsapp" href={whatsAppLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><Link href={bookingHref} className={styles.textLink}>Booking options →</Link></div></div></section>
   </>;
 }

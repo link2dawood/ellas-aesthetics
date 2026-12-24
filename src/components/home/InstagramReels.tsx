@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import ReelTile from "@/components/gallery/ReelTile";
+import GalleryReelPreview from "@/components/gallery/GalleryReelPreview";
 import { galleryReels } from "@/data/gallery";
 import { instagramReels, site } from "@/data/site";
 import styles from "./InstagramReels.module.css";
@@ -28,7 +28,7 @@ export default function InstagramReels() {
         </div>
 
         <ul className={styles.grid}>
-          {galleryReels.slice(0, 3).map(reel => <li key={reel.id}><ReelTile reel={reel} destination="gallery" /></li>)}
+          {galleryReels.slice(0, 3).map(reel => <li key={reel.id}><GalleryReelPreview reel={reel} destination="gallery" /></li>)}
         </ul>
         <div className={styles.links}><Link href="/gallery" className="btn btn--ghost">Explore the clinic gallery</Link></div>
         <p>More clinic updates on Instagram:{" "}

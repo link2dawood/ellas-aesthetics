@@ -80,7 +80,7 @@ export default function Header() {
             </a>
             <div className={styles.social}>
               <a href={branch.igUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ella’s ${branch.city} Instagram`}><Icon name="instagram" size={17} /></a>
-              <a href={whatsAppLink(`Hi, I’d like to ask about Ella’s Aesthetics ${branch.city}.`)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp about Ella’s ${branch.city}`}><Icon name="whatsapp" size={17} /></a>
+              <a href={whatsAppLink(`Hi, I’d like to ask about Ella’s Aesthetics ${branch.city}.`)} target="_blank" rel="noopener noreferrer" className={styles.whatsappIcon} aria-label={`WhatsApp about Ella’s ${branch.city}`}><Icon name="whatsapp" size={17} /></a>
             </div>
           </div>
         </div>

@@ -7,7 +7,8 @@ import type { GalleryReel } from "@/data/gallery";
 import { shouldAutoplayReel } from "@/lib/reel-playback";
 import styles from "./GalleryReelPreview.module.css";
 
-export default function GalleryReelPreview({ reel }: { reel: GalleryReel }) {
+export default function GalleryReelPreview({ reel, destination = "viewer" }: { reel: GalleryReel; destination?: "gallery" | "viewer" }) {
+  const href = `/${destination === "gallery" ? "gallery" : "reels"}#${reel.id}`;
   const videoRef = useRef<HTMLVideoElement>(null);
   const manualPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -59,7 +60,7 @@ export default function GalleryReelPreview({ reel }: { reel: GalleryReel }) {
   return (
     <article id={reel.id} className={styles.tile}>
       <div className={styles.media}>
-        <Link href={`/reels#${reel.id}`} aria-label={`Open ${reel.title} in reel viewer`} className={styles.videoLink}>
+        <Link href={href} aria-label={`Open ${reel.title} in ${destination === "gallery" ? "gallery" : "reel viewer"}`} className={styles.videoLink}>
           <video ref={videoRef} src={reel.src} poster={reel.poster}
             muted playsInline loop preload="none"
             aria-label={reel.title}
@@ -73,9 +74,9 @@ export default function GalleryReelPreview({ reel }: { reel: GalleryReel }) {
           <Icon name={playing ? "pause" : "play"} size={19} />
         </button>
       </div>
-      <Link href={`/reels#${reel.id}`} className={styles.copy}>
+      <Link href={href} className={styles.copy}>
         <strong>{reel.title}</strong>
-        <span>Open reel</span>
+        <span>{destination === "gallery" ? "View in gallery" : "Open reel"}</span>
       </Link>
     </article>
   );

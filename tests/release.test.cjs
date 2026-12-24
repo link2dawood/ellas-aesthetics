@@ -34,7 +34,8 @@ test('all ten approved reels have local posters and videos, and Gallery and Reel
     assert.ok(built('gallery').includes('/reels#'+reel.id));
     assert.ok(built('gallery').includes(reel.src));
     for (const route of routes.filter(r => r !== 'reels' && r !== 'gallery')) {
-      assert.ok(!built(route).replace(/<script[\s\S]*?<\/script>/g, '').includes(reel.src), route);
+      const isHomePreview = route === 'index' && galleryReels.slice(0, 3).some(item => item.id === reel.id);
+      assert.equal(built(route).replace(/<script[\s\S]*?<\/script>/g, '').includes(reel.src), isHomePreview, route);
     }
   }
   assert.match(viewer, /<video[^>]*plays(?:I|i)nline[^>]*preload="none"/i);
@@ -661,4 +662,22 @@ test('verified trust metrics and confirmed establishment date populate all publi
   }
   for(const route of routes){const html=built(route);assert.match(html,/data-clinic-trust/);assert.match(html,/February 2025/);assert.match(html,/1,730/);assert.match(html,/1,481/);assert.doesNotMatch(html,/5\+ years of experience|five.plus years of experience|five years of experience/i,route);assert.doesNotMatch(html,/"aggregateRating"/);}
   const guide=fs.readFileSync('.next/server/app/llms.txt.body','utf8');assert.match(guide,/February 2025/);assert.match(guide,/1730 reviews and 1481 five-star reviews/);assert.doesNotMatch(guide,/5\+ years of experience/);
+});
+
+
+test('home reel previews reuse visible muted playback and keep the gallery entry path', () => {
+  const main = built('index').match(/<main[^>]*>[\s\S]*?<\/main>/)[0];
+  const { galleryReels } = load('src/data/gallery.ts');
+  for (const reel of galleryReels.slice(0, 3)) {
+    assert.ok(main.includes(`href="/gallery#${reel.id}"`), reel.id);
+    assert.ok(main.includes(`src="${reel.src}"`), reel.id);
+  }
+  assert.equal((main.match(/<video\b/g)||[]).length,3);
+  assert.match(main, /muted=""[^>]*playsInline=""|playsInline=""[^>]*muted=""/i);
+  assert.match(fs.readFileSync('src/components/home/InstagramReels.tsx','utf8'), /<GalleryReelPreview/);
+});
+test('WhatsApp calls to action use the accessible green brand variant', () => {
+  assert.match(built('index'), /href="https:\/\/wa\.me\/923000557102[^"]*"[^>]*class="btn btn--whatsapp"/);
+  assert.match(fs.readFileSync('src/app/globals.css','utf8'), /\.btn--whatsapp\s*\{[^}]*background: #087a45;[^}]*color: #fff;/);
+  assert.match(fs.readFileSync('src/components/layout/FloatingWhatsApp.module.css','utf8'), /background: #087a45;[^}]*color: #fff;/);
 });

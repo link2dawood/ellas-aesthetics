@@ -210,6 +210,22 @@ button {
   background: rgba(243, 242, 239, 0.1);
 }
 
+/* Accessible WhatsApp brand green for contact actions. */
+.btn--whatsapp {
+  background: #087a45;
+  color: #fff;
+  border-color: #087a45;
+}
+.btn--whatsapp:hover {
+  background: #056039;
+  border-color: #056039;
+  color: #fff;
+}
+.btn--whatsapp:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
 /* ===== Cards ===== */
 
 .card {

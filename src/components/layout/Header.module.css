@@ -303,6 +303,8 @@
 .social { display: flex; gap: .1rem; }
 .social a { display: grid; place-items: center; min-width: 34px; min-height: 36px; }
 .social a:hover { color: var(--ash-white); }
+.social .whatsappIcon { background:#087a45; color:#fff; border-radius:var(--radius-pill); }
+.social .whatsappIcon:hover { background:#056039; color:#fff; }
 .topbarPhone { white-space: nowrap; }
 .topbarMeta { gap: var(--space-3); }
 @media (max-width: 560px) {

@@ -117,7 +117,7 @@ export default function BookingForm({
     } else prepareWhatsApp();
   };
 
-  if (savedRequest) return <div className={styles.sent} role="status"><span className={styles.sentIcon}><Icon name="check" size={28}/></span><h3>Appointment request received</h3><p>{intakeStatus}</p><p>Reference: {intakeId.current}</p><a className="btn btn--primary" href={whatsAppLink("Assalam o Alaikum, I would like to follow up on appointment request "+intakeId.current+".")} target="_blank" rel="noopener noreferrer">Optional: follow up on WhatsApp</a><p>No additional message is required to submit your request.</p></div>;
+  if (savedRequest) return <div className={styles.sent} role="status"><span className={styles.sentIcon}><Icon name="check" size={28}/></span><h3>Appointment request received</h3><p>{intakeStatus}</p><p>Reference: {intakeId.current}</p><a className="btn btn--whatsapp" href={whatsAppLink("Assalam o Alaikum, I would like to follow up on appointment request "+intakeId.current+".")} target="_blank" rel="noopener noreferrer">Optional: follow up on WhatsApp</a><p>No additional message is required to submit your request.</p></div>;
   if (sent) {
     return (
       <div className={styles.sent}>
@@ -132,7 +132,7 @@ export default function BookingForm({
         </p>
         <div className={styles.sentActions}>
           <a
-            className="btn btn--primary"
+            className="btn btn--whatsapp"
             href={bookingWhatsAppLink(fields)}
             target="_blank"
             rel="noopener noreferrer"
@@ -274,10 +274,10 @@ export default function BookingForm({
         </p>
       )}
 
-      <button type="submit" disabled={savingIntake} className={`btn btn--primary ${styles.submit}`}>
+      <button type="submit" disabled={savingIntake} className={`btn ${intakeEnabled ? "btn--primary" : "btn--whatsapp"} ${styles.submit}`}>
         {intakeEnabled ? (savingIntake ? "Saving request…" : "Submit online request") : "Continue to WhatsApp"}
       </button>
-      {intakeEnabled && <button type="button" className="btn btn--ghost" onClick={prepareWhatsApp}>Prefer WhatsApp? Prepare a message instead</button>}
+      {intakeEnabled && <button type="button" className="btn btn--whatsapp" onClick={prepareWhatsApp}>Prefer WhatsApp? Prepare a message instead</button>}
 
       <p className={styles.fineprint}>
         {intakeEnabled ? "Your online request is stored only when you explicitly choose to save or submit. A receipt is not a confirmed appointment." : "This form prepares a WhatsApp message. No booking is stored by the website. Send the message to the clinic; our team will confirm availability."} Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>.

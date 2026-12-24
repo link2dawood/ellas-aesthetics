@@ -22,7 +22,7 @@ export default function ConsultCta() {
             href={whatsAppLink(
               `Assalam o Alaikum, I'd like to book a consultation at ${site.name}.`,
             )}
-            className="btn btn--light"
+            className="btn btn--whatsapp"
             target="_blank"
             rel="noopener noreferrer"
           >
