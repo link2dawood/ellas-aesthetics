@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { type GalleryReel } from "@/data/gallery";
 import Icon from "@/components/ui/Icon";
 import { reelShareUrl } from "@/lib/gallery";
+import { activeReelIndex, shouldAutoplayReel } from "@/lib/reel-playback";
 import styles from "./ReelFeed.module.css";
 
 function readFlag(key: string) {
@@ -17,7 +18,7 @@ function saveFlag(key: string, value: boolean) {
   } catch { /* Playback still works if device storage is unavailable. */ }
 }
 
-function Reel({ reel }: { reel: GalleryReel }) {
+function Reel({ reel, active }: { reel: GalleryReel; active: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reelRef = useRef<HTMLElement>(null);
   const keys = { like: `ellas-gallery:${reel.id}:like`, viewed: `ellas-gallery:${reel.id}:viewed` };
@@ -32,35 +33,43 @@ function Reel({ reel }: { reel: GalleryReel }) {
   useEffect(() => {
     setLiked(readFlag(keys.like));
     setViewed(readFlag(keys.viewed));
+  }, [keys.like, keys.viewed]);
+
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
+    let live = true;
+    if (!active) {
+      video.pause();
+      video.muted = true;
+      setMuted(true);
+      userPaused.current = false;
+      return;
+    }
+    // Set the media property, not just the React attribute, before requesting play.
+    video.defaultMuted = true;
+    video.muted = true;
+    setMuted(true);
     const syncPlayback = () => {
-      if (!inView || document.hidden || reducedMotion.matches || userPaused.current) {
+      if (!shouldAutoplayReel(active, document.hidden, reducedMotion.matches, userPaused.current)) {
         video.pause();
         return;
       }
-      if (video.paused && video.muted) {
-        void video.play().catch(() => { /* The focused play target remains available. */ });
-      }
+      if (video.paused) void video.play().then(() => {
+        if (!live || document.hidden || userPaused.current || reducedMotion.matches) video.pause();
+      }).catch(() => { /* A visible play control remains available if blocked. */ });
     };
-    const feed = video.closest("[data-reel-feed]");
-    const observer = "IntersectionObserver" in window
-      ? new IntersectionObserver(([entry]) => {
-          inView = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.72);
-          syncPlayback();
-        }, { root: feed, threshold: 0.72 })
-      : null;
-    observer?.observe(video);
+    syncPlayback();
     document.addEventListener("visibilitychange", syncPlayback);
     reducedMotion.addEventListener("change", syncPlayback);
     return () => {
-      observer?.disconnect();
+      live = false;
+      video.pause();
       document.removeEventListener("visibilitychange", syncPlayback);
       reducedMotion.removeEventListener("change", syncPlayback);
     };
-  }, [keys.like, keys.viewed]);
+  }, [active]);
 
   function played() {
     setPlaying(true);
@@ -101,7 +110,7 @@ function Reel({ reel }: { reel: GalleryReel }) {
   }
 
   return (
-    <article id={reel.id} ref={reelRef} className={styles.reel} aria-labelledby={`${reel.id}-title`}>
+    <article id={reel.id} ref={reelRef} className={styles.reel} data-active-reel={active} aria-labelledby={`${reel.id}-title`}>
       <video
         ref={videoRef} src={reel.src} poster={reel.poster}
         playsInline muted={muted} loop preload="none"
@@ -151,7 +160,34 @@ function Reel({ reel }: { reel: GalleryReel }) {
 }
 
 export default function ReelFeed({ reels }: { reels: readonly GalleryReel[] }) {
-  return <div className={styles.feed} data-reel-feed>
-    {reels.map(reel => <Reel reel={reel} key={reel.id} />)}
+  const feedRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  useEffect(() => {
+    const feed = feedRef.current;
+    if (!feed) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      setActive(activeReelIndex(feed.clientHeight, feed.scrollTop, reels.length));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    // Gallery deep links open directly on their reel before autoplay begins.
+    const hash = window.location.hash.slice(1);
+    const index = reels.findIndex(reel => reel.id === hash);
+    if (index >= 0) feed.scrollTo({ top: feed.clientHeight * index, behavior: "auto" });
+    measure();
+    feed.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    resize?.observe(feed);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      feed.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      resize?.disconnect();
+    };
+  }, [reels]);
+  return <div ref={feedRef} className={styles.feed} data-reel-feed>
+    {reels.map((reel, index) => <Reel reel={reel} active={index === active} key={reel.id} />)}
   </div>;
 }

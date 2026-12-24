@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { faqCount } from "@/data/faqs";
-import { pageCanonical, siteOrigin } from "@/lib/seo";
+import { pageSeo, siteOrigin } from "@/lib/seo";
 import FaqDirectory from "./FaqDirectory";
 import styles from "./faq.module.css";
 
-export const metadata: Metadata = {
-  ...pageCanonical("/faq"),
-  title: "Clinic & Treatment FAQs | Laser, HydraFacial, PRP & Booking",
-  description: "Answers to common questions about Ella’s Aesthetics in Multan, Karachi and Bahawalpur: booking, laser hair removal, HydraFacial, PRP, skin care and aftercare.",
-};
+export const metadata: Metadata = pageSeo("/faq");
 
 export default function FAQ() {
   const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteOrigin+"/"},{"@type":"ListItem",position:2,name:"FAQs",item:siteOrigin+"/faq"}]};

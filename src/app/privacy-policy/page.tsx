@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata:Metadata={...pageCanonical("/privacy-policy"),title:"Privacy Policy",description:"How the Ella’s Aesthetics website handles booking information, location suggestions, local storage, third-party services and privacy enquiries."};
+export const metadata: Metadata = pageSeo("/privacy-policy");
 
 export default function PrivacyPolicy(){return <LegalPage title="Privacy Policy" lead="How this website handles your information when you browse, contact us or prepare an appointment request." sections={[
   {id:"scope",title:"Scope and contact",body:<p>This notice describes the Ella’s Aesthetics website at ellasaesthetics.pk, including its Multan, Karachi and Bahawalpur clinic information. It is about website use, not clinical records or the separate information and consent process used during treatment. For questions, contact <a href="mailto:support@ellasaesthetics.pk">support@ellasaesthetics.pk</a>.</p>},

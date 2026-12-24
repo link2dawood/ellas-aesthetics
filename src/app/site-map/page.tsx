@@ -5,14 +5,10 @@ import { articles } from "@/data/articles";
 import { branchList } from "@/data/branches";
 import { localTreatmentContent, localTreatmentRoutes } from "@/data/local-treatments";
 import { treatmentList } from "@/data/treatments";
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import styles from "./directory.module.css";
 
-export const metadata: Metadata = {
-  ...pageCanonical("/site-map"),
-  title: "Site Map",
-  description: "Find Ella’s Aesthetics clinic locations, treatment guides, contact details and website policies.",
-};
+export const metadata: Metadata = pageSeo("/site-map");
 
 const links = [
   ["/", "Home"], ["/about", "About us"], ["/locations", "All locations"],

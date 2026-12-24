@@ -14,7 +14,7 @@ export default function About() {
         <div className={styles.layout}>
           <div className="section-head">
             <p className="eyebrow">Welcome to Ella&apos;s Aesthetics</p>
-            <h2>Advanced aesthetic and skin care, close to home</h2>
+            <h2>Advanced aesthetic and skin care in Multan</h2>
             <p>
               Ella&apos;s Aesthetics offers laser, PRP, facials and skin care at
               three clinics: Multan (our main branch), Karachi and Bahawalpur.

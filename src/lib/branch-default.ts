@@ -27,3 +27,15 @@ export function explicitBranchSlug(pathname: string): "karachi" | "multan" | "ba
   const slug = match?.[1];
   return slug === "karachi" || slug === "multan" || slug === "bahawalpur" ? slug : null;
 }
+
+/** A deliberate branch choice follows generic pages; explicit branch destinations
+ * keep their own identity until the visitor manually changes the top bar there. */
+export function activeBranchPreference<T extends string>(
+  pathname: string,
+  explicit: T | null,
+  manual: { path: string; slug: T } | null,
+  geo: T | null,
+  fallback: T,
+): T {
+  return manual?.path === pathname ? manual.slug : explicit ?? manual?.slug ?? geo ?? fallback;
+}

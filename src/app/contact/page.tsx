@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,11 +10,7 @@ import { whatsAppLink } from "@/lib/whatsapp";
 import MapSection from "@/components/home/MapSection";
 import styles from "./contact.module.css";
 
-export const metadata: Metadata = {
-  ...pageCanonical("/contact"),
-  title: "Contact us | Ella’s Aesthetics locations and booking",
-  description: "Contact Ella’s Aesthetics in Multan, Karachi and Bahawalpur. Find branch phone numbers, directions, clinic hours, email and WhatsApp booking.",
-};
+export const metadata: Metadata = pageSeo("/contact");
 
 export default function ContactPage() {
   return <>

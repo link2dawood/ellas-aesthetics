@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata:Metadata={...pageCanonical("/terms-and-conditions"),title:"Terms & Conditions",description:"Website terms for Ella’s Aesthetics, including appointment requests, treatment information, online content and contact details."};
+export const metadata: Metadata = pageSeo("/terms-and-conditions");
 
 export default function Terms(){return <LegalPage title="Terms & Conditions" lead="Information about using the Ella’s Aesthetics website and arranging a consultation." sections={[
   {id:"scope",title:"Using this website",body:<p>These terms describe use of the Ella’s Aesthetics website at ellasaesthetics.pk. The website provides clinic information, treatment overviews, locations and contact options. These website terms do not replace the separate consultation and consent process for any clinical treatment.</p>},

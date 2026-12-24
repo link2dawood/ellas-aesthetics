@@ -1,6 +1,7 @@
 import { site } from "@/data/site";
 import type { Branch } from "@/types";
 import type { Metadata } from "next";
+import { pageSearchCopy } from "./search-copy";
 
 export const siteOrigin = "https://www.ellasaesthetics.pk";
 
@@ -11,6 +12,23 @@ export const publicRoutes = [
 
 export function pageCanonical(path: string): Pick<Metadata, "alternates"> {
   return { alternates: { canonical: new URL(path, siteOrigin) } };
+}
+
+/** Match the actual page topic in search, social previews and canonical links. */
+export function pageSeo(path: string): Metadata {
+  const copy = pageSearchCopy[path];
+  if (!copy) throw new Error(`Search metadata missing for ${path}`);
+  const url = new URL(path, siteOrigin).href;
+  const title = copy.title.includes("Ella’s Aesthetics")
+    ? copy.title
+    : `${copy.title} | ${site.name}`;
+  return {
+    ...pageCanonical(path),
+    title: { absolute: title },
+    description: copy.description,
+    openGraph: { title, description: copy.description, url, siteName: site.name, type: path.startsWith("/blog/") ? "article" : "website" },
+    twitter: { card: "summary", title, description: copy.description },
+  };
 }
 
 const organizationId = `${siteOrigin}/#organization`;

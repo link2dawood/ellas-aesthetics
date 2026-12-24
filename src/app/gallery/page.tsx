@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,11 +6,7 @@ import ReelTile from "@/components/gallery/ReelTile";
 import { galleryPhotos, galleryReels } from "@/data/gallery";
 import styles from "./gallery.module.css";
 
-export const metadata: Metadata = {
-  ...pageCanonical("/gallery"),
-  title: "Clinic gallery",
-  description: "See Ella's Aesthetics clinic media and treatment demonstrations.",
-};
+export const metadata: Metadata = pageSeo("/gallery");
 
 export default function GalleryPage() {
   return (

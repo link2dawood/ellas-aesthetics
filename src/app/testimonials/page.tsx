@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
-import { branchList } from "@/data/branches";
-import { testimonials, reviewSnapshot } from "@/data/testimonials";
-import { pageCanonical } from "@/lib/seo";
-import styles from "../blog/editorial.module.css";
-export const metadata: Metadata={...pageCanonical("/testimonials"),title:"Client testimonials and Google reviews",description:"Explore selected client testimonials and authentic Google Maps reviews for Ella’s Aesthetics in Multan, Karachi and Bahawalpur."};
-export default function Testimonials(){return <><PageHero eyebrow="Client feedback" title="What clients say about Ella’s Aesthetics" lead="Selected feedback from our three clinics, with links to the original branch reviews." image="/media/clinic-multan-reception.webp" imageAlt="Ella’s Aesthetics reception in Multan"/><section className="section"><div className="container">{branchList.map(b=><section className={styles.group} key={b.slug} aria-labelledby={`reviews-${b.slug}`}><div><h2 id={`reviews-${b.slug}`}>{b.city} clinic</h2><p>{reviewSnapshot[b.slug].rating}/5 · {reviewSnapshot[b.slug].count} Google Maps reviews (checked 22 December 2026)</p><a href={b.map} target="_blank" rel="noopener noreferrer">Read all {b.city} Google Maps reviews ↗</a></div><div className={styles.reviewGrid}>{testimonials.filter(t=>t.branch===b.slug).map((t,i)=><figure className={styles.review} key={i}><blockquote>{t.quote?`“${t.text}”`:t.text}</blockquote><figcaption>{t.quote?"Review excerpt":"Review summary"} · Google Maps reviewer<a href={b.map} target="_blank" rel="noopener noreferrer">Original branch reviews ↗</a></figcaption></figure>)}</div><Link href={`/branches/${b.slug}`} className="btn btn--ghost">Visit the {b.city} clinic page</Link></section>)}<p>Source: Google Maps. Review excerpts and individually paraphrased summaries selected on 22 December 2026; check the listings for current ratings and all reviews. Experiences vary and do not guarantee clinical outcomes.</p><div className={styles.actions} style={{marginTop:"1.5rem"}}><Link href="/book" className="btn btn--primary">Book consultation</Link><Link href="/locations" className="btn btn--ghost">Explore all locations</Link></div></div></section></>}
+import GoogleReviews from "@/components/home/GoogleReviews";
+import { pageSeo } from "@/lib/seo";
+
+export const metadata: Metadata = pageSeo("/testimonials");
+
+export default function Testimonials() {
+  return <>
+    <PageHero
+      eyebrow="Client feedback"
+      title="What clients say about Ella’s Aesthetics"
+      lead="Explore genuine feedback from your selected clinic, with links to the original Google Maps reviews."
+      image="/media/clinic-multan-reception.webp"
+      imageAlt="Ella’s Aesthetics reception in Multan"
+    />
+    <GoogleReviews dedicated />
+  </>;
+}

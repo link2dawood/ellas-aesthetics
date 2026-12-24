@@ -270,7 +270,7 @@ test('home links to authentic Google reviews for all branches without self-revie
   assert.ok(home.includes('22 December 2026'));
   assert.ok(home.includes('Selected review excerpts and summaries'));
   assert.equal((home.match(/data-review-index="\d+"/g)||[]).length,21);
-  assert.equal((home.match(/Show testimonial group \d/g)||[]).length >= 7,true);
+  assert.equal((home.match(/Show testimonial group \d/g)||[]).length,3);
   for (const phrase of ['The staff was very cooperative, friendly, and professional.', 'The service was excellent, and the staff was highly professional.', 'The clinic itself was clean, well-maintained, and had a comfortable environment.', 'Previous testimonial', 'Next testimonial']) assert.ok(home.includes(phrase), phrase);
   assert.doesNotMatch(home, /"@type"\s*:\s*"(Review|AggregateRating)"/);
 });
@@ -459,4 +459,57 @@ test('dedicated testimonial archive and educational blog preserve attribution an
     assert.ok(html.includes('https://www.aad.org/public/'));
     assert.ok(html.includes('general information, not individual medical advice'));
   }
+});
+
+test('all canonical pages have distinct search titles, descriptions and matching social metadata', () => {
+  const { pageSearchCopy } = load('src/lib/search-copy.ts');
+  const titles = new Set(), descriptions = new Set();
+  const unescape = text => text.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"');
+  for (const route of routes) {
+    const key = route === 'index' ? '/' : '/'+route;
+    const html = built(route);
+    const title = unescape(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '');
+    const description = unescape(html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '');
+    const ogTitle = unescape(html.match(/<meta property="og:title" content="([^"]+)"/)?.[1] ?? '');
+    const ogDescription = unescape(html.match(/<meta property="og:description" content="([^"]+)"/)?.[1] ?? '');
+    assert.ok(pageSearchCopy[key], key);
+    assert.ok(title.startsWith(pageSearchCopy[key].title), key+' '+title);
+    assert.equal(description,pageSearchCopy[key].description,key);
+    assert.equal(ogTitle,title,key); assert.equal(ogDescription,description,key);
+    assert.ok(title.length <= 78 && description.length <= 165 && description.length >= 55,key);
+    assert.ok(!titles.has(title),title);assert.ok(!descriptions.has(description),description);
+    titles.add(title);descriptions.add(description);
+  }
+  assert.equal(Object.keys(pageSearchCopy).length,routes.length);
+  assert.match([...titles][routes.indexOf('index')],/Advanced Aesthetics & Skin Care in Multan/);
+  for (const city of ['Multan','Karachi','Bahawalpur']) assert.ok([...titles].some(t=>t.startsWith('Laser Hair Removal in '+city)),city);
+});
+
+test('testimonial carousel uses the selected branch and full three-card windows', () => {
+  const { testimonialWindow, testimonialStarts } = load('src/lib/testimonial-pagination.ts');
+  const { activeBranchPreference } = load('src/lib/branch-default.ts');
+  assert.deepEqual(testimonialStarts(7,3),[0,3,4]);
+  assert.deepEqual(testimonialWindow(7,3,2),{group:2,start:4,end:7,groups:3});
+  assert.deepEqual(testimonialWindow(7,1,6),{group:6,start:6,end:7,groups:7});
+  assert.equal(activeBranchPreference('/testimonials',null,{path:'/',slug:'karachi'},'multan','multan'),'karachi');
+  assert.equal(activeBranchPreference('/branches/bahawalpur','bahawalpur',{path:'/',slug:'karachi'},'multan','multan'),'bahawalpur');
+  for(const route of ['index','testimonials']){
+    const html=built(route);
+    const figures=[...html.matchAll(/<figure\b[^>]*data-review-index="\d+"[^>]*>/g)].map(x=>x[0]);
+    assert.equal(figures.length,21,route);
+    const visible=figures.filter(x=>!x.includes(' hidden'));
+    assert.equal(visible.length,3,route);
+    assert.ok(visible.every(x=>x.includes('data-review-city="multan"')),route);
+  }
+});
+
+test('reels autoplay only the most visible item and respect manual pause and reduced motion', () => {
+  const { activeReelIndex, shouldAutoplayReel } = load('src/lib/reel-playback.ts');
+  assert.equal(activeReelIndex(800,0,10),0);
+  assert.equal(activeReelIndex(800,810,10),1);
+  assert.equal(activeReelIndex(800,7600,10),9);
+  assert.equal(activeReelIndex(0,0,10),null);
+  assert.equal(shouldAutoplayReel(true,false,false,false),true);
+  for(const args of [[false,false,false,false],[true,true,false,false],[true,false,true,false],[true,false,false,true]]) assert.equal(shouldAutoplayReel(...args),false);
+  assert.equal((built('reels').match(/data-active-reel="false"/g)||[]).length,10);
 });

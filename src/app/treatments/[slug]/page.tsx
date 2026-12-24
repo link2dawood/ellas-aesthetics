@@ -1,6 +1,6 @@
 import { branchList } from "@/data/branches";
 import { isLocalTreatment } from "@/data/local-treatments";
-import { breadcrumbStructuredData, pageCanonical } from "@/lib/seo";
+import { breadcrumbStructuredData, pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -39,11 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const t = getTreatment(slug);
   if (!t) return { title: "Treatment not found" };
-  return {
-    ...pageCanonical(`/treatments/${slug}`),
-    title: t.name,
-    description: t.lead,
-  };
+  return pageSeo(`/treatments/${slug}`);
 }
 
 export default async function TreatmentPage({ params }: Props) {

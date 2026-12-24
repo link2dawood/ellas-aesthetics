@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,11 +8,7 @@ import ConsultCta from "@/components/home/ConsultCta";
 import { site, treatmentSteps } from "@/data/site";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = {
-  ...pageCanonical("/about"),
-  title: "About Ella’s Aesthetics | Our clinics and approach",
-  description: "Meet Ella’s Aesthetics: aesthetic and skin care clinics in Multan, Karachi and Bahawalpur. Explore our services, consultation approach and locations.",
-};
+export const metadata: Metadata = pageSeo("/about");
 
 export default function AboutPage() {
   return <>

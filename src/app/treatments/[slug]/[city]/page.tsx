@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/ui/PageHero";
 import { site } from "@/data/site";
 import { getLocalTreatment, localTreatmentRoutes } from "@/data/local-treatments";
-import { breadcrumbStructuredData, pageCanonical } from "@/lib/seo";
+import { breadcrumbStructuredData, pageSeo } from "@/lib/seo";
 import styles from "@/app/site-map/directory.module.css";
 
 type Props = { params: Promise<{ slug: string; city: string }> };
@@ -18,12 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, city } = await params;
   const entry = getLocalTreatment(slug, city);
   if (!entry) notFound();
-  const { branch, content } = entry;
-  return {
-    ...pageCanonical(`/treatments/${slug}/${city}`),
-    title: `${content.name} in ${branch.city}`,
-    description: `Planning ${content.name.toLowerCase()} in ${branch.city}? Find Ella’s Aesthetics, check local availability and learn what to ask before and after your visit.`,
-  };
+  return pageSeo(`/treatments/${slug}/${city}`);
 }
 
 export default async function CityTreatment({ params }: Props) {

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
+import { BranchPreferenceProvider } from "@/components/branch/BranchPreference";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import { site } from "@/data/site";
-import { siteOrigin } from "@/lib/seo";
+import { pageSeo, siteOrigin } from "@/lib/seo";
 import "./globals.css";
 import AnalyticsConsent from "@/components/telemetry/AnalyticsConsent";
 
@@ -17,18 +17,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: {
-    default: `${site.name} — Advanced Aesthetic & Skin Care`,
-    template: `%s — ${site.name}`,
-  },
-  description:
-    "Laser, PRP, facials and skin care at three clinics in Multan, Karachi and Bahawalpur. Open 11 AM – 10 PM.",
-  openGraph: {
-    title: `${site.name} — Advanced Aesthetic & Skin Care`,
-    description:
-      "Laser, PRP, facials and skin care at three clinics in Multan, Karachi and Bahawalpur.",
-    type: "website",
-  },
+  ...pageSeo("/"),
 };
 
 export const viewport: Viewport = {
@@ -46,11 +35,13 @@ export default function RootLayout({
         <a href="#main" className="visually-hidden">
           Skip to content
         </a>
+        <BranchPreferenceProvider>
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <FloatingWhatsApp />
         <AnalyticsConsent />
+        </BranchPreferenceProvider>
       </body>
     </html>
   );

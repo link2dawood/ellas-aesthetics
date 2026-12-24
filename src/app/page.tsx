@@ -1,4 +1,4 @@
-import { homeStructuredData, pageCanonical } from "@/lib/seo";
+import { homeStructuredData, pageSeo } from "@/lib/seo";
 import BlogPreview from "@/components/home/BlogPreview";
 import GoogleReviews from "@/components/home/GoogleReviews";
 import Hero from "@/components/home/Hero";
@@ -10,7 +10,7 @@ import Locations from "@/components/home/Locations";
 import MapSection from "@/components/home/MapSection";
 import BookingForm from "@/components/booking/BookingForm";
 
-export const metadata = pageCanonical("/");
+export const metadata = pageSeo("/");
 
 export default function HomePage() {
   return (

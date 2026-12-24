@@ -1,4 +1,4 @@
-import { pageCanonical } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,12 +9,7 @@ import Icon from "@/components/ui/Icon";
 import { treatmentList } from "@/data/treatments";
 import styles from "./services.module.css";
 
-export const metadata: Metadata = {
-  ...pageCanonical("/services"),
-  title: "Treatments",
-  description:
-    "Explore treatments at Ella's Aesthetics: laser, carbon, HydraFacial, peels, PRP, injectables, drips and more.",
-};
+export const metadata: Metadata = pageSeo("/services");
 
 export default function ServicesPage() {
   return (

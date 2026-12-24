@@ -1,5 +1,5 @@
 import { isLocalTreatment } from "@/data/local-treatments";
-import { breadcrumbStructuredData, branchStructuredData, pageCanonical } from "@/lib/seo";
+import { breadcrumbStructuredData, branchStructuredData, pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -25,11 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = getBranch(slug);
   if (!b) return { title: "Branch not found" };
-  return {
-    ...pageCanonical(`/branches/${slug}`),
-    title: `Aesthetic & Skin Care Clinic in ${b.city}`,
-    description: `${site.name} in ${b.city} — ${b.addr}. Open ${site.hours}. Call ${b.phone}.`,
-  };
+  return pageSeo(`/branches/${slug}`);
 }
 
 export default async function BranchPage({ params }: Props) {
