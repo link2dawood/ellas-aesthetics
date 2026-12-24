@@ -582,3 +582,21 @@ test('reel previews and immersive viewer use 9:16 without stretching while photo
   assert.match(fs.readFileSync('src/components/gallery/GalleryReelPreview.module.css','utf8'), /object-fit:contain/);
   assert.match(fs.readFileSync('src/components/gallery/ClinicPhotoGrid.module.css','utf8'), /aspect-ratio: 4 \/ 3/);
 });
+
+test('photo lightbox navigates in both directions with wrapping and keeps accessible captions', () => {
+  const { nextPhotoIndex } = load('src/lib/photo-viewer.ts');
+  assert.equal(nextPhotoIndex(0, -1, 16), 15);
+  assert.equal(nextPhotoIndex(15, 1, 16), 0);
+  assert.equal(nextPhotoIndex(4, 1, 16), 5);
+  assert.equal(nextPhotoIndex(4, -1, 16), 3);
+  assert.equal(nextPhotoIndex(0, 1, 1), 0);
+  assert.equal(nextPhotoIndex(0, -1, 0), 0);
+  const source = fs.readFileSync('src/components/gallery/ClinicPhotoGrid.tsx','utf8');
+  for (const pattern of [/showModal\(\)/, /aria-haspopup="dialog"/, /ArrowLeft/, /ArrowRight/, /onTouchEnd/, /aria-label="Close photo viewer"/, /\{photo\.alt\}/, /opener\.current\?\.focus/]) assert.match(source, pattern);
+  const css = fs.readFileSync('src/components/gallery/ClinicPhotoGrid.module.css','utf8');
+  assert.match(css, /\.fullImage img\s*\{[^}]*object-fit: contain/);
+  const { galleryPhotos } = load('src/data/gallery.ts');
+  const html = built('gallery');
+  assert.equal((html.match(/aria-haspopup="dialog"/g)||[]).length, galleryPhotos.length);
+  assert.match(html, /<dialog[^>]*aria-label="Clinic photo viewer"/);
+});
