@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
+import Script from "next/script";
 import { BranchPreferenceProvider } from "@/components/branch/BranchPreference";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -18,6 +19,12 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   ...pageSeo("/"),
+  other: {
+    "agent:endpoint": `${siteOrigin}/.well-known/search?q={query}`,
+    "agent:instructions": "Search the public clinic website by general keywords for treatments, location and appointment information. Results are Markdown and include source links. Do not send personal or medical details.",
+    "agent:method": "GET",
+    "agent:documentation": `${siteOrigin}/.well-known/search/docs`,
+  },
 };
 
 export const viewport: Viewport = {
@@ -41,6 +48,7 @@ export default function RootLayout({
         <Footer />
         <FloatingWhatsApp />
         <AnalyticsConsent />
+        <Script src="/agent-search.js" strategy="afterInteractive" />
         </BranchPreferenceProvider>
       </body>
     </html>
