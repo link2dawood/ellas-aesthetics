@@ -47,7 +47,7 @@ export function homeStructuredData() {
         url: `${siteOrigin}/`,
         logo: `${siteOrigin}/media/ellas-logo-square.png`,
         sameAs: [site.instagramUrl],
-        description: "Ella’s Aesthetics offers laser, PRP, facials and skin care at three clinics: Multan (main branch), Karachi and Bahawalpur.",
+        description: "Established in February 2025, Ella’s Aesthetics offers laser, PRP, facials and skin care at three clinics: Multan (main branch), Karachi and Bahawalpur.",
         telephone: `+${site.mainWhatsApp}`,
         subOrganization: branchList.map(branch => ({ "@id": clinicId(branch.slug) })),
       },

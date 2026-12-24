@@ -272,9 +272,9 @@ test('home links to authentic Google reviews for all branches without self-revie
   for(const uri of ['nSa7XMANdWzP9YbY7','yHE7YxaCiZFfnyxc6','MoLGJeGCy2ToqH6G6']) {
     assert.ok(home.includes('https://maps.app.goo.gl/'+uri));
   }
-  for (const count of [779, 533, 412]) assert.match(home, new RegExp(count + '(?:<!-- -->)? Google Maps reviews'));
+  for (const count of [781, 535, 414]) assert.match(home, new RegExp(count + '(?:<!-- -->)? Google Maps reviews'));
   assert.ok(home.includes('22 December 2026'));
-  assert.ok(home.includes('Selected review excerpts and summaries'));
+  assert.ok(home.includes('Selected excerpts and summaries'));
   assert.equal((home.match(/data-review-index="\d+"/g)||[]).length,21);
   assert.equal((home.match(/Show testimonial group \d/g)||[]).length,3);
   for (const phrase of ['The staff was very cooperative, friendly, and professional.', 'The service was excellent, and the staff was highly professional.', 'The clinic itself was clean, well-maintained, and had a comfortable environment.', 'Previous testimonial', 'Next testimonial']) assert.ok(home.includes(phrase), phrase);
@@ -458,7 +458,7 @@ test('dedicated testimonial archive and educational blog preserve attribution an
   assert.equal((reviews.match(/Original branch reviews/g)||[]).filter(Boolean).length >= 21,true);
   assert.doesNotMatch(reviews, /"@type"\s*:\s*"(Review|AggregateRating)"/);
   const home=built('index');
-  assert.match(home,/5\+/);
+  assert.match(home,/February 2025/);
   for(const r of routes.filter(r=>r.startsWith('blog/'))){
     assert.ok(built('blog').includes('/'+r));
     const html=built(r);
@@ -650,4 +650,14 @@ test('all nine treatments have distinct evidence-linked consultation guides in t
     assert.equal(guide.sections.length,3);
     for(const source of guide.sources)assert.ok(html.includes(`href="${source.href}"`),source.href);
   }
+});
+
+test('verified trust metrics and confirmed establishment date populate all public pages',()=>{
+  const {reviewSnapshot,reviewTotals,reviewSnapshotDate}=load('src/data/testimonials.ts');
+  assert.equal(reviewTotals.reviews,1730);assert.equal(reviewTotals.fiveStarReviews,1481);assert.equal(reviewSnapshotDate,'25 December 2026');
+  for(const [city,expected] of Object.entries({multan:[781,676],karachi:[535,460],bahawalpur:[414,345]})) {
+    const r=reviewSnapshot[city];assert.equal(r.count,expected[0]);assert.equal(r.fiveStarCount,expected[1]);assert.equal(r.rating,'4.7');
+  }
+  for(const route of routes){const html=built(route);assert.match(html,/data-clinic-trust/);assert.match(html,/February 2025/);assert.match(html,/1,730/);assert.match(html,/1,481/);assert.doesNotMatch(html,/5\+ years of experience|five.plus years of experience|five years of experience/i,route);assert.doesNotMatch(html,/"aggregateRating"/);}
+  const guide=fs.readFileSync('.next/server/app/llms.txt.body','utf8');assert.match(guide,/February 2025/);assert.match(guide,/1730 reviews and 1481 five-star reviews/);assert.doesNotMatch(guide,/5\+ years of experience/);
 });

@@ -25,8 +25,15 @@ export const testimonials = [
   { branch: "bahawalpur", text: "Felt comfortable, received clear explanations and was delighted with the care.", quote: false },
 ] as const;
 
+// Public branch review summaries checked directly on the three Google Maps listings.
+// Counts are review entries, not unique patients, and are not clinical outcome measures.
+export const reviewSnapshotDate = "25 December 2026";
 export const reviewSnapshot = {
-  multan: { rating: "4.7", count: 779 },
-  karachi: { rating: "4.7", count: 533 },
-  bahawalpur: { rating: "4.7", count: 412 },
+  multan: { rating: "4.7", count: 781, fiveStarCount: 676 },
+  karachi: { rating: "4.7", count: 535, fiveStarCount: 460 },
+  bahawalpur: { rating: "4.7", count: 414, fiveStarCount: 345 },
 } as const;
+export const reviewTotals = Object.values(reviewSnapshot).reduce((total, branch) => ({
+  reviews: total.reviews + branch.count,
+  fiveStarReviews: total.fiveStarReviews + branch.fiveStarCount,
+}), { reviews: 0, fiveStarReviews: 0 });

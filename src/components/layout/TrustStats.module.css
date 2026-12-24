@@ -1,0 +1,20 @@
+.section { padding-block: clamp(2rem,5vw,4.5rem); background: var(--surface-soft); color: var(--ink); border-top: 1px solid var(--line); }
+.heading { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap: 1rem; margin-bottom:1.5rem; }
+.heading h2 { font: var(--text-heading-2); }
+.link { display:inline-flex; align-items:center; gap:.4rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; min-height:44px; }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:0 0 1.25rem; }
+.metrics>div { min-width:0; display:flex; flex-direction:column-reverse; justify-content:center; padding:1.2rem 1rem; background:var(--surface-raised); border-radius:var(--radius-md); border:1px solid var(--line); }
+.metrics dt { margin-top:.4rem; font-size:.78rem; color:var(--ink-soft); line-height:1.45; }
+.metrics dd { margin:0; font-weight:600; font-size:clamp(1.25rem,2.4vw,1.85rem); line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.ratings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; padding:0; margin:0; list-style:none; }
+.ratings a { position:relative; display:grid; gap:.4rem; padding:.8rem 2rem .8rem .9rem; border:1px solid var(--line); border-radius:var(--radius-md); min-height:44px; background:var(--surface); }
+.ratings a:hover { border-color:var(--ink); }
+.ratings a:focus-visible,.link:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+.branch { font-size:.84rem; font-weight:600; }
+.rating { font-size:.91rem; font-weight:600; }
+.rating>span:first-child { color:#91661d; }
+.count { color:var(--ink-soft); font-size:.8rem; font-weight:400; }
+.open { position:absolute; right:.9rem; top:.8rem; font-size:1rem; }
+.source { font-size:.75rem; line-height:1.5; color:var(--ink-muted); margin-top:1rem; }
+@media(max-width:760px) { .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;} .ratings{grid-template-columns:1fr;} .metrics>div{padding:.9rem .75rem;} }
+@media(max-width:350px) { .metrics dd{font-size:1.18rem;} }

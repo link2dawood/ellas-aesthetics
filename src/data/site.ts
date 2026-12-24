@@ -1,5 +1,6 @@
 export const site = {
   name: "Ella's Aesthetics",
+  established: "February 2025",
   tagline: "Advanced Aesthetic & Skin Care Clinic. Laser, PRP and facials.",
   hours: "11:00 AM – 10:00 PM",
   hoursShort: "11am – 10pm",

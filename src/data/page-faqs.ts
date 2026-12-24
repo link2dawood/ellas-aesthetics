@@ -5,11 +5,11 @@ export const pageFaqs = {
   home: [
     ["Where should I start if I am new to aesthetic care?", "Explore the treatment directory to understand the options, then choose a consultation to discuss your personal goals and suitability."],
     ["Can I learn about treatments before speaking to the team?", "Yes. Our treatment guides, clinic gallery and educational blog cover the procedures, considerations and questions to take to your consultation."],
-    ["What experience does Ella’s bring to aesthetic care?", "Ella’s Aesthetics has more than five years of experience and three clinic locations. Ask your chosen branch about the relevant procedure-specific experience of the practitioner who will treat you."]
+    ["When was Ella’s Aesthetics established?", "Ella’s Aesthetics was established in February 2025 and has three clinic locations. Ask your chosen branch about the relevant procedure-specific experience of the practitioner who will treat you."]
   ],
   about: [
     ["How does Ella’s help clients make an informed decision?", "Our consultation approach invites you to discuss your goals, alternatives, likely outcomes and risks before deciding whether to proceed."],
-    ["Does five-plus years of clinic experience guarantee my individual results?", "No. Experience matters when choosing care, but individual outcomes depend on suitability, the procedure and other factors; ask the practitioner what is realistic for you."],
+    ["Does the age of a clinic guarantee my individual results?", "No. Experience matters when choosing care, but individual outcomes depend on suitability, the procedure and other factors; ask the practitioner what is realistic for you."],
   ],
   contact: [
     ["What details should I include in my first enquiry?", "Include your preferred branch, the service you want to discuss, and a way to contact you. Keep the initial message brief and discuss private medical information directly with your clinician."],

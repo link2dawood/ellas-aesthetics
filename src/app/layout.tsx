@@ -4,6 +4,7 @@ import Script from "next/script";
 import { BranchPreferenceProvider } from "@/components/branch/BranchPreference";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import TrustStats from "@/components/layout/TrustStats";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import { pageSeo, siteOrigin } from "@/lib/seo";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({
         <BranchPreferenceProvider>
         <Header />
         <main id="main">{children}</main>
+        <TrustStats />
         <Footer />
         <FloatingWhatsApp />
         <AnalyticsConsent />

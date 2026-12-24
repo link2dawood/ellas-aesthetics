@@ -4,6 +4,7 @@ import { faqSections } from "@/data/faqs";
 import { articles } from "@/data/articles";
 import { treatmentList } from "@/data/treatments";
 import { treatmentGuides } from "@/data/treatment-guides";
+import { reviewSnapshot, reviewSnapshotDate, reviewTotals } from "@/data/testimonials";
 import { site } from "@/data/site";
 
 export type PublicSearchResult = { title: string; url: string; description: string };
@@ -35,6 +36,9 @@ for (const article of articles) {
   const record = records.find(r => r.url === PUBLIC_SEARCH_ORIGIN + "/blog/" + article.slug);
   if (record) record.description += " Topics: " + article.sections.map(section => section.heading).join("; ") + ".";
 }
+
+const trustRecord = records.find(record => record.url === PUBLIC_SEARCH_ORIGIN + "/testimonials");
+if (trustRecord) trustRecord.description += ` Established ${site.established}. Google Maps snapshot (${reviewSnapshotDate}): ${reviewTotals.reviews} reviews, including ${reviewTotals.fiveStarReviews} five-star reviews across the three branch listings. ${branchList.map(branch => `${branch.city}: ${reviewSnapshot[branch.slug].rating}/5 from ${reviewSnapshot[branch.slug].count} reviews`).join("; ")}. These are review entries, not unique patients or clinical outcomes.`;
 
 const faqRecords: PublicSearchResult[] = faqSections.flatMap(section => section.items.map(([question, answer]) => ({
   title: question,

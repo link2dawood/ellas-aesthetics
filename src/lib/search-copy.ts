@@ -1,9 +1,9 @@
 // One curated search title and description per canonical public URL.
 export const pageSearchCopy: Readonly<Record<string, { title: string; description: string }>> = {
-  "/": { title: "Advanced Aesthetics & Skin Care in Multan", description: "Visit Ella’s Aesthetics, a Multan skin care clinic with 5+ years of experience. Explore laser hair removal, HydraFacial, PRP and book a consultation." },
+  "/": { title: "Advanced Aesthetics & Skin Care in Multan", description: "Visit Ella’s Aesthetics, a Multan skin care clinic established in February 2025. Explore laser hair removal, HydraFacial, PRP and book a consultation." },
   "/teen-care": { title: "Teen Skin & Hair Care in Multan", description: "Explore age-appropriate guidance for teen acne, oily skin, blackheads and hair concerns at Ella’s Multan. Ask about a consultation with a guardian." },
   "/doctors": { title: "Our Doctors & Clinical Consultations", description: "Learn about Ella’s clinical consultation process and ask the Multan, Karachi or Bahawalpur clinic to confirm your treating clinician and qualifications." },
-  "/about": { title: "About Ella’s Aesthetics | 5+ Years of Experience", description: "Meet Ella’s Aesthetics, an aesthetic and skin care clinic with 5+ years of experience and branches in Multan, Karachi and Bahawalpur." },
+  "/about": { title: "About Ella’s Aesthetics | Established 2025", description: "Meet Ella’s Aesthetics, an aesthetic and skin care clinic established in February 2025 with branches in Multan, Karachi and Bahawalpur." },
   "/book": { title: "Book an Aesthetic Consultation", description: "Request a consultation at Ella’s Aesthetics in Multan, Karachi or Bahawalpur. Choose a treatment, branch and preferred time; the clinic confirms availability." },
   "/contact": { title: "Contact Ella’s Aesthetics | Clinic Enquiries", description: "Call or message Ella’s Aesthetics in Multan, Karachi or Bahawalpur. Find branch contact numbers, directions, WhatsApp and email." },
   "/faq": { title: "Aesthetic Clinic & Treatment FAQs", description: "Find answers about laser hair removal, HydraFacial, PRP, chemical peels, consultations, preparation and aftercare at Ella’s Aesthetics." },

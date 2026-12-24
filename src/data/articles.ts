@@ -10,7 +10,7 @@ export const articles = [
       { heading: "Start with the person providing your care", body: "Searching for the best aesthetic clinic near me often brings up many local listings. Location matters, but qualifications and procedure-specific experience matter too. Ask who will perform your treatment, what training they have and how often they carry out the procedure for people with similar skin types." },
       { heading: "Compare the consultation, not just the service list", body: "A useful consultation should give you time to describe your goals, discuss health conditions and current medications, and ask about alternatives. Ask about the realistic outcome, number of visits, recovery and possible adverse effects. You should not feel pressured to decide immediately." },
       { heading: "Read feedback in context", body: "Review both positive and negative recent feedback on the clinic’s genuine business listing. Look for recurring details about communication, comfort and follow-up. Customer ratings can tell you about the visit, but do not establish the safety or effectiveness of a medical or cosmetic procedure." },
-      { heading: "Plan a visit in Multan", body: "Ella’s Aesthetics has more than five years of experience and its main branch is in Multan. Compare the service options, location, client feedback and available appointment times before arranging a consultation. Ask the team to confirm who will assess and perform your proposed treatment." }
+      { heading: "Plan a visit in Multan", body: "Ella’s Aesthetics was established in February 2025 and its main branch is in Multan. Compare the service options, location, client feedback and available appointment times before arranging a consultation. Ask the team to confirm who will assess and perform your proposed treatment." }
     ],
     source: { title: "American Academy of Dermatology: questions to ask before cosmetic treatment", href: "https://www.aad.org/public/cosmetic/safety/ask-questions" },
     links: [{ href: "/branches/multan", label: "Multan clinic" }, { href: "/testimonials", label: "Client testimonials" }, { href: "/services", label: "Explore treatments" }]
@@ -50,13 +50,13 @@ export const articles = [
   {
     slug: "multan-aesthetic-clinic-first-visit",
     title: "What to expect at an aesthetic clinic in Multan",
-    summary: "A first-visit guide to Ella’s Aesthetics, our five-plus years of experience, and questions to ask before choosing a treatment.",
+    summary: "A first-visit guide to Ella’s Aesthetics, our clinic locations, and questions to ask before choosing a treatment.",
     category: "Clinic visits",
     image: "/media/clinic-multan-reception.webp",
     imageAlt: "Ella’s Aesthetics Multan clinic interior",
     sections: [
       { heading: "What should a leading aesthetic clinic offer?", body: "When comparing Multan’s leading aesthetic clinic options, prioritise clear information, privacy, comfort and appropriate training. A clinic should explain the proposed treatment, alternatives, realistic outcomes and follow-up. Years in business alone do not guarantee the outcome of an individual procedure." },
-      { heading: "Get to know Ella’s", body: "Ella’s Aesthetics has over five years of experience, with clinics in Multan, Karachi and Bahawalpur. Our service pages cover laser hair removal, facials, Carbon Laser, PRP and other aesthetic treatments. The team can explain available services and arrange an appointment to discuss suitability." },
+      { heading: "Get to know Ella’s", body: "Ella’s Aesthetics was established in February 2025, with clinics in Multan, Karachi and Bahawalpur. Our service pages cover laser hair removal, facials, Carbon Laser, PRP and other aesthetic treatments. The team can explain available services and arrange an appointment to discuss suitability." },
       { heading: "Prepare questions for your first visit", body: "Think about your goals and any treatments you have previously tried. Ask the clinic who will assess you, whether a medical opinion is needed, what risks to consider and how to care for your skin afterward. A consultation should help you decide, including whether not to proceed." },
       { heading: "Make the visit practical", body: "Check the branch address, call the clinic to confirm your appointment, and review travel directions before leaving. The Multan branch page includes contact information, opening hours and links to public Google Maps feedback. Read actual reviews alongside the consultation information." }
     ],

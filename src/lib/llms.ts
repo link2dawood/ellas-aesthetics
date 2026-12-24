@@ -3,6 +3,7 @@ import { branchList } from "@/data/branches";
 import { faqSections, faqCount } from "@/data/faqs";
 import { localTreatmentContent, localTreatmentRoutes } from "@/data/local-treatments";
 import { site } from "@/data/site";
+import { reviewSnapshot, reviewSnapshotDate, reviewTotals } from "@/data/testimonials";
 import { treatmentList } from "@/data/treatments";
 import { siteOrigin } from "@/lib/seo";
 
@@ -12,7 +13,7 @@ export function renderLlmsTxt(): string {
   return [
     `# ${site.name}`,
     "",
-    "> Ella’s Aesthetics is an aesthetic and skin care clinic in Pakistan with 5+ years of experience and branches in Multan (main), Karachi and Bahawalpur. Services include laser hair removal, HydraFacial, Carbon Laser, chemical peels, PRP and other aesthetic consultations.",
+    "> Ella’s Aesthetics is an aesthetic and skin care clinic in Pakistan established in February 2025 with branches in Multan (main), Karachi and Bahawalpur. Services include laser hair removal, HydraFacial, Carbon Laser, chemical peels, PRP and other aesthetic consultations.",
     "",
     `General enquiries and WhatsApp: +${site.mainWhatsApp} (${site.mainPhone}). Multan's listed hours are ${site.hours} daily; confirm hours and procedure availability with the chosen clinic before travelling. Appointment requests are not confirmed appointments. The booking page shows the current request options. Treatment information is educational, not individual medical advice; suitability and risks require a consultation.`,
     "",
@@ -42,6 +43,7 @@ export function renderLlmsTxt(): string {
     ...articles.map(article => link(article.title, `/blog/${article.slug}`, article.summary)),
     "",
     "## Clinic media and client feedback",
+    `Google Maps review snapshot (${reviewSnapshotDate}): ${reviewTotals.reviews} reviews and ${reviewTotals.fiveStarReviews} five-star reviews across three branch listings. ${branchList.map(branch => `${branch.city}: ${reviewSnapshot[branch.slug].rating}/5 from ${reviewSnapshot[branch.slug].count} reviews`).join("; ")}. These figures are reviews, not unique clients or evidence of individual outcomes.`,
     link("Gallery", "/gallery", "Clinic photographs and selected treatment demonstrations."),
     link("Reels", "/reels", "Short treatment and equipment videos, not evidence of individual outcomes."),
     link("Client testimonials", "/testimonials", "Selected public review summaries and links to the original Google Maps profiles."),

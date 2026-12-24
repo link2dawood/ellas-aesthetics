@@ -5,7 +5,7 @@ import { branchList, branches } from "@/data/branches";
 import { useBranchPreference } from "@/components/branch/BranchPreference";
 import { testimonialWindow } from "@/lib/testimonial-pagination";
 import styles from "./GoogleReviews.module.css";
-import { testimonials, reviewSnapshot } from "@/data/testimonials";
+import { testimonials, reviewSnapshot, reviewSnapshotDate } from "@/data/testimonials";
 import Link from "next/link";
 
 export default function GoogleReviews({ dedicated = false }: { dedicated?: boolean }) {
@@ -40,7 +40,7 @@ export default function GoogleReviews({ dedicated = false }: { dedicated?: boole
         <div className={styles.actions}>
           {dedicated ? <><Link href={`/branches/${activeBranch}`} className="btn btn--ghost">Visit the {branch.city} clinic page</Link><Link href="/book" className="btn btn--primary">Book consultation</Link></> : <Link href="/testimonials" className="btn btn--ghost">Explore all client testimonials</Link>}
         </div>
-        <p className={styles.source}>Source: Google Maps · Selected review excerpts and summaries, ratings and counts checked 22 December 2026. Visit each listing for the latest reviews. Experiences vary and do not guarantee clinical outcomes.</p>
+        <p className={styles.source}>Source: Google Maps · Selected excerpts and summaries checked 22 December 2026; ratings and counts checked {reviewSnapshotDate}. Visit each listing for the latest reviews. Experiences vary and do not guarantee clinical outcomes.</p>
       </div>
     </section>
   );
