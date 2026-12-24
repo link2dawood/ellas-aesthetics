@@ -6,6 +6,7 @@ import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import { site } from "@/data/site";
 import { siteOrigin } from "@/lib/seo";
 import "./globals.css";
+import AnalyticsConsent from "@/components/telemetry/AnalyticsConsent";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -49,6 +50,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <AnalyticsConsent />
       </body>
     </html>
   );
