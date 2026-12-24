@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -75,6 +77,7 @@ export default function ServicesPage() {
           <BookingForm />
         </div>
       </section>
+    <PageFaq questions={pageFaqs.services} />
     </>
   );
 }

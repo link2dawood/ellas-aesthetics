@@ -7,7 +7,8 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import TreatmentOptions from "@/components/treatment/TreatmentOptions";
 import ProcessSteps from "@/components/treatment/ProcessSteps";
-import Faq from "@/components/treatment/Faq";
+import PageFaq from "@/components/ui/PageFaq";
+import { treatmentPageFaqs, treatmentSources } from "@/data/page-faqs";
 import BookingForm from "@/components/booking/BookingForm";
 import { getTreatment, treatmentSlugs, treatmentList } from "@/data/treatments";
 import { site } from "@/data/site";
@@ -115,17 +116,6 @@ export default async function TreatmentPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">FAQ</p>
-            <h2>Common questions</h2>
-          </div>
-          <Faq />
-          <p className={styles.demo}><Link className="btn btn--ghost" href={`/faq#${faqTopics[t.slug]}`}>Read more questions about {t.name}</Link></p>
-        </div>
-      </section>
-
       <section className="section section--soft" id="book">
         <div className="container">
           <p className="eyebrow">Appointment</p>
@@ -155,6 +145,8 @@ export default async function TreatmentPage({ params }: Props) {
           </ul>
         </div>
       </section>
+    <PageFaq questions={treatmentPageFaqs[t.slug]} topic={t.name} source={treatmentSources[t.slug]} />
+      <section className="section"><div className="container"><Link className="btn btn--ghost" href={`/faq#${faqTopics[t.slug]}`}>Read more questions about {t.name}</Link></div></section>
     </>
   );
 }

@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { branchPageFaqs } from "@/data/page-faqs";
 import { isLocalTreatment } from "@/data/local-treatments";
 import { breadcrumbStructuredData, branchStructuredData, pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -195,6 +197,7 @@ export default async function BranchPage({ params }: Props) {
           </ul>
         </div>
       </section>
+    <PageFaq questions={branchPageFaqs(b)} topic={b.city+" clinic"} />
     </>
   );
 }

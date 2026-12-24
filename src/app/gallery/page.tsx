@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -45,6 +47,7 @@ export default function GalleryPage() {
       <section className="section" aria-label="Appointments">
         <div className="container"><Link href="/book" className="btn btn--primary">Book an appointment</Link></div>
       </section>
+    <PageFaq questions={pageFaqs.gallery} />
     </>
   );
 }

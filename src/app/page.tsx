@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { homeStructuredData, pageSeo } from "@/lib/seo";
 import BlogPreview from "@/components/home/BlogPreview";
 import GoogleReviews from "@/components/home/GoogleReviews";
@@ -35,6 +37,7 @@ export default function HomePage() {
 
       <Locations showAllLink />
       <MapSection />
+    <PageFaq questions={pageFaqs.home} />
     </>
   );
 }

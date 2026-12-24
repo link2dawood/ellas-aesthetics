@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { cityTreatmentFaqs } from "@/data/page-faqs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,6 +62,7 @@ export default async function CityTreatment({ params }: Props) {
           </aside>
         </div>
       </section>
+    <PageFaq questions={cityTreatmentFaqs(slug,city)} topic={title} source={content.source?{href:content.source,label:content.sourceLabel}:undefined} />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -40,5 +42,6 @@ export default function ContactPage() {
     </div></section>
     <MapSection />
     <section className="section"><div className="container"><div className="section-head"><h2>Before you visit</h2><p>Tell us which branch and service you’re interested in. Please avoid sending sensitive medical details, identity documents or photographs by email or WhatsApp; discuss them directly with your clinician. For a medical emergency, seek immediate local medical assistance instead of using the website.</p><p><Link href="/privacy-policy" className={styles.textLink}>Read our privacy policy</Link> · <Link href="/terms-and-conditions" className={styles.textLink}>Website terms</Link></p></div></div></section>
-  </>;
+  <PageFaq questions={pageFaqs.contact} />
+    </>;
 }

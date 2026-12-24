@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import GoogleReviews from "@/components/home/GoogleReviews";
@@ -15,5 +17,6 @@ export default function Testimonials() {
       imageAlt="Ella’s Aesthetics reception in Multan"
     />
     <GoogleReviews dedicated />
-  </>;
+  <PageFaq questions={pageFaqs.testimonials} />
+    </>;
 }

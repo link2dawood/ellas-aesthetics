@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,5 +36,6 @@ export default function AboutPage() {
     </div></section>
     <Locations />
     <ConsultCta />
-  </>;
+  <PageFaq questions={pageFaqs.about} />
+    </>;
 }

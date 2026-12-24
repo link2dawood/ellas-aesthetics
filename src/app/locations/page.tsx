@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
@@ -11,5 +13,6 @@ export default function LocationsPage() {
     <PageHero eyebrow="Visit Ella’s Aesthetics" title="Clinic locations" lead="Choose a clinic to see contacts, opening hours and directions." />
     <Locations />
     <MapSection />
-  </>;
+  <PageFaq questions={pageFaqs.locations} />
+    </>;
 }

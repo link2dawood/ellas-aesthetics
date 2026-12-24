@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,5 +17,6 @@ export default function BookingPage() {
         <p>Need help planning your visit? <Link className="btn btn--ghost" href="/locations">View locations</Link>{" "}<Link className="btn btn--ghost" href="/faq">Appointment FAQ</Link></p>
       </div>
     </section>
-  </>;
+  <PageFaq questions={pageFaqs.book} />
+    </>;
 }
