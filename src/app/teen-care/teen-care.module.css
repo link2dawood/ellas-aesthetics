@@ -1,0 +1,28 @@
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; min-width:0; }
+.actions a { max-width:100%; white-space:normal; text-align:center; }
+.heroNote { margin-top:1rem; max-width:62ch; color:var(--ink-soft); }
+.concerns, .steps { display:grid; gap:1rem; margin-top:2rem; }
+.concerns { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.concern, .steps li, .address { padding:clamp(1.3rem, 3vw, 2rem); background:white; border:1px solid var(--line); border-radius:var(--radius-lg); min-width:0; }
+.concern { display:flex; flex-direction:column; align-items:flex-start; gap:1rem; }
+.number { display:block; font-size:1rem; font-weight:600; letter-spacing:.12em; color:var(--ink-soft); }
+.concern h3, .steps h3, .address h3 { font-size:clamp(1.15rem,2vw,1.4rem); line-height:1.35; }
+.concern p, .steps p, .clinic p, .final p { color:var(--ink-soft); line-height:1.7; }
+.concern .textLink { margin-top:auto; padding-top:.5rem; }
+.textLink { color:var(--charcoal); font-weight:600; text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+.steps { grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; }
+.steps h3 { margin:.75rem 0 .5rem; }
+.clinic { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1.5rem,5vw,4rem); align-items:center; }
+.clinic h2,.final h2 { font:var(--text-heading-2); }
+.clinic p { margin:1rem 0; }
+.faqs { display:grid; margin-top:1.5rem; gap:.75rem; }
+.faqs details { background:white; border:1px solid var(--line); border-radius:.75rem; }
+.faqs summary { padding:1.1rem 1.25rem; font-weight:600; cursor:pointer; }
+.faqs details p { padding:0 1.25rem 1.25rem; line-height:1.7; color:var(--ink-soft); }
+.sources { margin-top:2rem; color:var(--ink-soft); }
+.sources ul { padding-left:1.4rem; margin:.7rem 0 1rem; }
+.sources li { margin:.45rem 0; }
+.sources a { text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.final { display:grid; gap:1rem; }
+@media (max-width:900px) { .steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:720px) { .concerns,.steps,.clinic { grid-template-columns:1fr; } }
