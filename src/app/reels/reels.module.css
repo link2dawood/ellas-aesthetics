@@ -1,13 +1,16 @@
 .viewer {
   position: relative;
-  width: min(100%, 32rem);
+  width: min(100%, 32rem, calc(100svh * 9 / 16));
+  width: min(100%, 32rem, calc(100dvh * 9 / 16));
   margin-inline: auto;
-  height: 100svh;
-  height: 100dvh;
+  aspect-ratio: 9 / 16;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
   background: var(--charcoal);
   color: var(--ash-white);
 }
 :global(body):has(.viewer) { background: var(--charcoal); }
+:global(main):has(.viewer) { min-height: 100svh; min-height: 100dvh; display: grid; place-items: center; }
 .heading {
   position: absolute;
   z-index: 4;

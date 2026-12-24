@@ -569,3 +569,16 @@ test('clinic-owned photos appear in the gallery and only their matching branch p
     }
   }
 });
+
+test('reel previews and immersive viewer use 9:16 without stretching while photos remain 4:3', () => {
+  for (const [file, selector] of [
+    ['src/components/gallery/GalleryReelPreview.module.css', /\.media\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*16/],
+    ['src/components/gallery/ReelTile.module.css', /\.poster\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*16/],
+    ['src/app/reels/reels.module.css', /\.viewer\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*16/]
+  ]) {
+    const css = fs.readFileSync(file, 'utf8');
+    assert.match(css, selector);
+  }
+  assert.match(fs.readFileSync('src/components/gallery/GalleryReelPreview.module.css','utf8'), /object-fit:contain/);
+  assert.match(fs.readFileSync('src/components/gallery/ClinicPhotoGrid.module.css','utf8'), /aspect-ratio: 4 \/ 3/);
+});
