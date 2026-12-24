@@ -7,7 +7,7 @@ const ts = require('typescript');
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
 const cityTreatmentRoutes = ['laser', 'hydrafacial'].flatMap(treatment => branches.map(city => `treatments/${treatment}/${city}`));
-const routes = ['site-map', 'faq', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const routes = ['site-map', 'faq', 'testimonials', 'blog', 'blog/choose-best-aesthetic-clinic-multan', 'blog/skin-care-clinic-or-dermatologist-multan', 'blog/laser-hair-removal-consultation-multan', 'blog/multan-aesthetic-clinic-first-visit', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -443,5 +443,20 @@ test('owner-supplied dark and white logo variants appear in shared header and fo
   assert.ok(built('index').includes('https://www.ellasaesthetics.pk/media/ellas-logo-square.png'));
   for (const [file, width, height] of [['public/media/ellas-logo-ink.png',840,202], ['public/media/ellas-logo-white.png',840,201], ['public/media/ellas-logo-square.png',512,512], ['src/app/icon.png',64,64]]) {
     const data = fs.readFileSync(file); assert.equal(data.readUInt32BE(16),width,file); assert.equal(data.readUInt32BE(20),height,file);
+  }
+});
+
+test('dedicated testimonial archive and educational blog preserve attribution and provide direct routes', () => {
+  const reviews=built('testimonials');
+  for(const city of ['Multan','Karachi','Bahawalpur']) assert.ok(reviews.includes('Read all '+city+' Google Maps reviews'));
+  assert.equal((reviews.match(/Original branch reviews/g)||[]).filter(Boolean).length >= 21,true);
+  assert.doesNotMatch(reviews, /"@type"\s*:\s*"(Review|AggregateRating)"/);
+  const home=built('index');
+  assert.match(home,/5\+/);
+  for(const r of routes.filter(r=>r.startsWith('blog/'))){
+    assert.ok(built('blog').includes('/'+r));
+    const html=built(r);
+    assert.ok(html.includes('https://www.aad.org/public/'));
+    assert.ok(html.includes('general information, not individual medical advice'));
   }
 });

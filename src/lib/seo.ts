@@ -6,7 +6,7 @@ export const siteOrigin = "https://www.ellasaesthetics.pk";
 
 export const publicRoutes = [
   "/", "/about", "/book", "/contact", "/faq", "/gallery",
-  "/locations", "/reels", "/site-map", "/services", "/privacy-policy", "/terms-and-conditions",
+  "/locations", "/blog", "/testimonials", "/reels", "/site-map", "/services", "/privacy-policy", "/terms-and-conditions",
 ] as const;
 
 export function pageCanonical(path: string): Pick<Metadata, "alternates"> {

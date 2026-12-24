@@ -244,7 +244,7 @@
   color: var(--ink);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .navToggle {
     display: inline-flex;
   }

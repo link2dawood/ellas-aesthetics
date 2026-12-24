@@ -183,6 +183,8 @@ export default function Header() {
             <Link href="/contact" className={styles.navLink} onClick={closeAll}>Contact</Link>
 
             <Link href="/gallery" className={styles.navLink} onClick={closeAll}>Gallery</Link>
+            <Link href="/testimonials" className={styles.navLink} onClick={closeAll}>Reviews</Link>
+            <Link href="/blog" className={styles.navLink} onClick={closeAll}>Blog</Link>
             <Link href="/faq" className={styles.navLink} onClick={closeAll}>FAQs</Link>
 
             <Link href="/book" className={styles.navCta} onClick={closeAll}>

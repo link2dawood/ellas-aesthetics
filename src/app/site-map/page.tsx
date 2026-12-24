@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
+import { articles } from "@/data/articles";
 import { branchList } from "@/data/branches";
 import { localTreatmentContent, localTreatmentRoutes } from "@/data/local-treatments";
 import { treatmentList } from "@/data/treatments";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 const links = [
   ["/", "Home"], ["/about", "About us"], ["/locations", "All locations"],
   ["/contact", "Contact"], ["/faq", "Appointment and clinic FAQ"], ["/book", "Appointment information"],
-  ["/gallery", "Gallery"], ["/reels", "Treatment reels"],
+  ["/gallery", "Gallery"], ["/testimonials", "Client testimonials"], ["/blog", "Skin care blog"], ["/reels", "Treatment reels"],
   ["/privacy-policy", "Privacy policy"], ["/terms-and-conditions", "Terms and conditions"],
 ] as const;
 
@@ -37,6 +38,7 @@ export default function SiteMap() {
               {treatmentList.map((item) => <li key={item.slug}><Link href={`/treatments/${item.slug}`}>{item.name}</Link></li>)}
             </ul>
           </div>
+          <div className={styles.group}><h2>Clinical care guides</h2><ul>{articles.map(article => <li key={article.slug}><Link href={`/blog/${article.slug}`}>{article.title}</Link></li>)}</ul></div>
           {branchList.map((branch) => (
             <div className={styles.group} key={branch.slug}>
               <h2>{branch.city}</h2>

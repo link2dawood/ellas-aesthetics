@@ -3,6 +3,7 @@ import styles from "./About.module.css";
 
 const stats = [
   { value: "3", label: "Branches" },
+  { value: "5+", label: "Years of experience" },
   { value: "11–10", label: "Open 11 AM – 10 PM" },
 ];
 

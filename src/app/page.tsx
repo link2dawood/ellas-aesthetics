@@ -1,4 +1,5 @@
 import { homeStructuredData, pageCanonical } from "@/lib/seo";
+import BlogPreview from "@/components/home/BlogPreview";
 import GoogleReviews from "@/components/home/GoogleReviews";
 import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <ServicesGrid />
       <InstagramReels />
       <GoogleReviews />
+      <BlogPreview />
       <ConsultCta />
 
       <section className="section" id="book">

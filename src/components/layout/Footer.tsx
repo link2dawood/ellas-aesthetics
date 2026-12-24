@@ -45,7 +45,8 @@ export default function Footer() {
               <li><Link href="/reels">Treatment reels</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><Link href="/faq">Clinic FAQ</Link></li>
-              <li><Link href="/#google-reviews-title">Client feedback</Link></li>
+              <li><Link href="/testimonials">Client testimonials</Link></li>
+              <li><Link href="/blog">Skin care blog</Link></li>
               <li><Link href="/site-map">Site map</Link></li>
               <li><Link href="/book">Book appointment</Link></li>
             </ul>
