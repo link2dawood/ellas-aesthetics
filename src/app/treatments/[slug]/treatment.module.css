@@ -73,3 +73,11 @@
 .demo { max-width: 30rem; margin: 2rem auto 0; }
 .demo video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #171313; border-radius: 12px; }
 .demo figcaption { margin-top: .75rem; text-align: center; }
+
+.guideGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-8); }
+.guideSection { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.guideSection h3 { font: var(--text-heading-3); margin-bottom: var(--space-3); }
+.guideSection p, .guideFooter { color: var(--ink-soft); }
+.guideFooter { margin-top: var(--space-8); display: grid; gap: var(--space-3); }
+.guideFooter a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 850px) { .guideGrid { grid-template-columns: 1fr; gap: var(--space-6); } }

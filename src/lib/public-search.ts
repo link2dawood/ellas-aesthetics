@@ -3,6 +3,7 @@ import { branchList } from "@/data/branches";
 import { faqSections } from "@/data/faqs";
 import { articles } from "@/data/articles";
 import { treatmentList } from "@/data/treatments";
+import { treatmentGuides } from "@/data/treatment-guides";
 import { site } from "@/data/site";
 
 export type PublicSearchResult = { title: string; url: string; description: string };
@@ -41,13 +42,19 @@ const faqRecords: PublicSearchResult[] = faqSections.flatMap(section => section.
   url: new URL("/faq#" + section.id, PUBLIC_SEARCH_ORIGIN).href,
 })));
 
+const guideRecords: PublicSearchResult[] = treatmentList.flatMap(treatment => treatmentGuides[treatment.slug].sections.map(section => ({
+  title: `${treatment.name}: ${section.heading}`,
+  description: section.body,
+  url: new URL(`/treatments/${treatment.slug}#consultation-guide`, PUBLIC_SEARCH_ORIGIN).href,
+})));
+
 const stopWords = new Set(("a an about and are at be by can could did do does for from had has have how i in is it me my of on or our should that the their them this to was we were what when where which who will with would you your please tell find get" ).split(" "));
 function tokens(value: string): string[] {
   const normalized = value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/hydra[\s-]+facial/g, "hydrafacial").replace(/skin[\s-]+care/g, "skincare");
   return Array.from(new Set((normalized.match(/[\p{L}\p{N}]+/gu) ?? []).filter(word => word.length > 1 && !stopWords.has(word))));
 }
 
-const indexed = [...records, ...faqRecords].map((record, index) => ({
+const indexed = [...records, ...faqRecords, ...guideRecords].map((record, index) => ({
   record, index, title: new Set(tokens(record.title)),
   description: new Set(tokens(record.description)),
   path: new Set(tokens(new URL(record.url).pathname)),

@@ -9,6 +9,7 @@ import TreatmentOptions from "@/components/treatment/TreatmentOptions";
 import ProcessSteps from "@/components/treatment/ProcessSteps";
 import PageFaq from "@/components/ui/PageFaq";
 import { treatmentPageFaqs, treatmentSources } from "@/data/page-faqs";
+import { treatmentGuides } from "@/data/treatment-guides";
 import BookingForm from "@/components/booking/BookingForm";
 import { getTreatment, treatmentSlugs, treatmentList } from "@/data/treatments";
 import { site } from "@/data/site";
@@ -49,6 +50,7 @@ export default async function TreatmentPage({ params }: Props) {
   if (!t) notFound();
 
   const others = treatmentList.filter((x) => x.slug !== t.slug).slice(0, 4);
+  const guide = treatmentGuides[t.slug];
 
   return (
     <>
@@ -115,6 +117,14 @@ export default async function TreatmentPage({ params }: Props) {
             <h2>What to expect</h2>
           </div>
           <ProcessSteps />
+        </div>
+      </section>
+
+      <section className="section" id="consultation-guide" aria-labelledby="consultation-guide-title">
+        <div className="container">
+          <div className="section-head"><p className="eyebrow">Patient education</p><h2 id="consultation-guide-title">{guide.title}</h2></div>
+          <div className={styles.guideGrid}>{guide.sections.map(section => <div key={section.heading} className={styles.guideSection}><h3>{section.heading}</h3><p>{section.body}</p></div>)}</div>
+          <div className={styles.guideFooter}><p>This is general educational information, not individual medical advice. Discuss suitability, risks and actual treatment availability with a qualified clinician. The references do not verify any particular product’s authorization in Pakistan.</p><p><strong>Further reading:</strong> {guide.sources.map((source, index) => <span key={source.href}>{index > 0 ? " · " : ""}<a href={source.href}>{source.label}</a></span>)}</p><p><Link href="/locations">Find a clinic near you</Link> · <Link href="#book">Request a consultation</Link></p></div>
         </div>
       </section>
 

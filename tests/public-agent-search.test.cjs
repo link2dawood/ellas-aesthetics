@@ -101,3 +101,9 @@ test('ARD, skills digest and signed-out Poppy manifest refer to real public reso
     assert.doesNotMatch(JSON.stringify(item), /\/api\/booking|supabase|service.role|access.token|password/i);
   }
 });
+
+
+test('public search also retrieves the published consultation guide content',()=>{
+  const results=search.searchPublicContent('chemical peel depth and downtime');
+  assert.ok(results.some(r=>r.url.endsWith('/treatments/peels#consultation-guide')));
+});

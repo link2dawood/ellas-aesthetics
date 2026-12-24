@@ -638,3 +638,16 @@ test('treatment services and directory have consistent factual entity markup', (
     assert.ok(entity.sameAs.includes(entity.hasMap));
   }
 });
+
+test('all nine treatments have distinct evidence-linked consultation guides in the rendered pages',()=>{
+  const { treatmentGuides }=load('src/data/treatment-guides.ts');
+  assert.deepEqual(Object.keys(treatmentGuides).sort(), [...treatments].sort());
+  const titles=new Set();
+  for(const slug of treatments){
+    const guide=treatmentGuides[slug];const html=built(`treatments/${slug}`);
+    assert.ok(!titles.has(guide.title),slug);titles.add(guide.title);
+    assert.match(html,/id="consultation-guide"/);assert.ok(html.includes('General educational information')||html.includes('general educational information'));
+    assert.equal(guide.sections.length,3);
+    for(const source of guide.sources)assert.ok(html.includes(`href="${source.href}"`),source.href);
+  }
+});

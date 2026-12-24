@@ -55,6 +55,7 @@ test('real search source integration returns a canonical clinic page and no refl
     '@/data/faqs':load('src/data/faqs.ts'),
     '@/data/articles':load('src/data/articles.ts'),
     '@/data/treatments':load('src/data/treatments.ts'),
+    '@/data/treatment-guides':load('src/data/treatment-guides.ts'),
     '@/data/site':load('src/data/site.ts'),
   });
   const actual=load('src/app/mcp/route.ts',{'@/lib/public-mcp':mcp,'@/lib/public-search':source});
