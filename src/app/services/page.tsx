@@ -1,6 +1,6 @@
 import PageFaq from "@/components/ui/PageFaq";
 import { pageFaqs } from "@/data/page-faqs";
-import { pageSeo } from "@/lib/seo";
+import { pageSeo, treatmentDirectoryStructuredData } from "@/lib/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,10 +16,11 @@ export const metadata: Metadata = pageSeo("/services");
 export default function ServicesPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(treatmentDirectoryStructuredData(treatmentList)).replace(/</g, "\\u003c") }} />
       <PageHero
         eyebrow="Our services"
         title="Treatments"
-        lead="Laser, facials, peels, PRP, injectables, drips and more, available at Multan, Karachi and Bahawalpur."
+        lead="Explore laser hair removal, HydraFacial, Carbon Laser, chemical peels, PRP and other aesthetic treatments. Our clinics are in Multan, Karachi and Bahawalpur; confirm the procedure with your chosen branch."
       >
         <Link href="/faq" className="btn btn--light">Treatment FAQs</Link>
       </PageHero>

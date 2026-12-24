@@ -73,7 +73,7 @@ export default function Header() {
 
           <div className={styles.topbarMeta}>
             <span className={styles.hours}>
-              <Icon name="clock" size={14} /> {site.hours}
+              <Icon name="clock" size={14} /> {branch.slug === "multan" ? site.hours : "Confirm clinic hours"}
             </span>
             <a href={branch.tel} className={styles.topbarPhone}>
               <Icon name="phone" size={14} /> {branch.phone}

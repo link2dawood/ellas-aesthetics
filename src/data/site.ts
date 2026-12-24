@@ -40,7 +40,7 @@ export const heroSlides = [
   {
     eyebrow: "HydraFacial",
     title: "Explore HydraFacial",
-    body: "From a quick 6-step facial to our 17-step and Signature facials. Open 11:00 AM – 10:00 PM.",
+    body: "From a quick 6-step facial to our 17-step and Signature facials. Ask your chosen clinic to confirm availability.",
     primary: { label: "Book a facial", href: "#book" },
     secondary: { label: "Find a branch", href: "#locations" },
   },
@@ -61,5 +61,5 @@ export const treatmentFaqs = [
   { q: "Do I need a consultation first?", a: "Yes. Every new client starts with a consultation so the plan fits your skin and your goals." },
   { q: "How many sessions will I need?", a: "It depends on the treatment and your skin. We give you a realistic number at your consultation rather than a fixed promise." },
   { q: "Can I choose a branch?", a: "Choose Multan, Karachi or Bahawalpur when booking. The team can confirm availability for your treatment." },
-  { q: "How do I book?", a: "Send the booking form on this page, message us on WhatsApp, or call your nearest branch between 11 AM and 10 PM." },
+  { q: "How do I book?", a: "Send the booking form on this page, message us on WhatsApp, or call your nearest branch to confirm hours and availability." },
 ] as const;

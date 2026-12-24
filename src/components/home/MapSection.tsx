@@ -78,7 +78,7 @@ export default function MapSection() {
               <div>
                 <dt>Plus code</dt>
                 <dd>
-                  {m.plus} · Open {site.hours}
+                  {m.plus} · {m.slug === "multan" ? `Open ${site.hours}` : "Confirm hours by phone"}
                 </dd>
               </div>
               <div>

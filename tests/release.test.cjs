@@ -600,3 +600,41 @@ test('photo lightbox navigates in both directions with wrapping and keeps access
   assert.equal((html.match(/aria-haspopup="dialog"/g)||[]).length, galleryPhotos.length);
   assert.match(html, /<dialog[^>]*aria-label="Clinic photo viewer"/);
 });
+
+test('llms.txt is a factual public guide covering every canonical indexable route', () => {
+  const guide = fs.readFileSync('.next/server/app/llms.txt.body', 'utf8');
+  const xml = fs.readFileSync('.next/server/app/sitemap.xml.body', 'utf8');
+  const robots = fs.readFileSync('.next/server/app/robots.txt.body', 'utf8');
+  assert.match(guide, /^# Ella's Aesthetics\n\n> /);
+  assert.match(guide, /Appointment requests are not confirmed appointments/);
+  assert.match(guide, /Confirm hours and procedure availability|confirm hours and procedure availability/);
+  for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) assert.ok(guide.includes(`](${url})`) || guide.includes(`](${url.endsWith('/') ? url.slice(0,-1) : url})`), url);
+  assert.doesNotMatch(guide, /\/api\/|AggregateRating|vercel|\b(?:Rs\.?|PKR)\s*\d/i);
+  assert.match(robots, /User-Agent: \*/i);
+  assert.match(robots, /Allow: \//i);
+  assert.match(robots, /Disallow: \/api\//i);
+  assert.match(built('site-map'), /href="\/llms.txt"/);
+});
+
+test('treatment services and directory have consistent factual entity markup', () => {
+  const blocks = html => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  const directory = blocks(built('services')).find(s=>s['@type']==='ItemList');
+  const org = blocks(built('index')).find(s=>s['@graph'])['@graph'].find(s=>s['@type']==='Organization');
+  assert.equal(org.subOrganization.length, 3);
+  assert.equal(directory.itemListElement.length, 9);
+  for (const item of directory.itemListElement) {
+    const slug = item.item.url.split('/').pop();
+    const service = blocks(built('treatments/'+slug)).find(s=>s['@type']==='Service');
+    assert.ok(service, slug);
+    assert.equal(service['@id'], item.item['@id']);
+    assert.equal(service.name, item.name);
+    assert.equal(service.provider['@id'], org['@id']);
+    assert.ok(service.description);
+    assert.equal('offers' in service, false);
+  }
+  for (const branch of branches) {
+    const entity = blocks(built('branches/'+branch)).find(s=>s['@type']==='LocalBusiness');
+    assert.ok(org.subOrganization.some(s=>s['@id']===entity['@id']));
+    assert.ok(entity.sameAs.includes(entity.hasMap));
+  }
+});

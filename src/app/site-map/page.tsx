@@ -28,6 +28,7 @@ export default function SiteMap() {
           <div className={styles.group}>
             <h2>Explore the website</h2>
             <ul>{links.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+            <p><a href="/sitemap.xml">XML sitemap</a> · <a href="/llms.txt">Plain-text site guide</a></p>
           </div>
           <div className={styles.group}>
             <h2>Treatments</h2>

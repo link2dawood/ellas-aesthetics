@@ -57,7 +57,7 @@ export default async function CityTreatment({ params }: Props) {
             <h2>Getting to the {branch.city} clinic</h2>
             <p>{arrival}</p>
             <p>{branch.addr}</p>
-            <p>Clinic hours: {site.hours}. Call ahead to confirm availability.</p>
+            <p>{branch.slug === "multan" ? `Clinic hours: ${site.hours} daily. Call ahead to confirm availability.` : "Call the clinic to confirm opening hours and appointment availability."}</p>
             <p><Link href={`/branches/${city}`}>More about the {branch.city} clinic</Link></p>
           </aside>
         </div>

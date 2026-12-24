@@ -1,5 +1,6 @@
 import { site } from "@/data/site";
-import type { Branch } from "@/types";
+import type { Branch, Treatment } from "@/types";
+import { branchList } from "@/data/branches";
 import type { Metadata } from "next";
 import { pageSearchCopy } from "./search-copy";
 import { multanSocialProfiles } from "@/data/social";
@@ -33,6 +34,7 @@ export function pageSeo(path: string): Metadata {
 }
 
 const organizationId = `${siteOrigin}/#organization`;
+const clinicId = (slug: string) => `${siteOrigin}/branches/${slug}#clinic`;
 
 export function homeStructuredData() {
   return {
@@ -45,6 +47,9 @@ export function homeStructuredData() {
         url: `${siteOrigin}/`,
         logo: `${siteOrigin}/media/ellas-logo-square.png`,
         sameAs: [site.instagramUrl],
+        description: "Ella’s Aesthetics offers laser, PRP, facials and skin care at three clinics: Multan (main branch), Karachi and Bahawalpur.",
+        telephone: `+${site.mainWhatsApp}`,
+        subOrganization: branchList.map(branch => ({ "@id": clinicId(branch.slug) })),
       },
       {
         "@type": "WebSite",
@@ -66,8 +71,8 @@ export function branchStructuredData(branch: Branch) {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": `${url}#clinic`,
-    name: site.name,
+    "@id": clinicId(branch.slug),
+    name: `${site.name} ${branch.city}`,
     url,
     telephone: branch.tel.replace(/^tel:/, ""),
     address: {
@@ -79,7 +84,7 @@ export function branchStructuredData(branch: Branch) {
     },
     hasMap: branch.map,
     parentOrganization: { "@id": organizationId },
-    sameAs: branch.slug === "multan" ? multanSocialProfiles.map(profile => profile.href) : [branch.igUrl],
+    sameAs: [branch.map, ...(branch.slug === "multan" ? multanSocialProfiles.map(profile => profile.href) : [branch.igUrl])],
     ...(branch.slug === "multan" ? {
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
@@ -110,6 +115,38 @@ export function breadcrumbStructuredData(
       position: index + 1,
       name: label,
       item: new URL(path, siteOrigin).href,
+    })),
+  };
+}
+
+/** Describe the visible treatment without asserting suitability or branch availability. */
+export function treatmentStructuredData(treatment: Treatment) {
+  const url = new URL(`/treatments/${treatment.slug}`, siteOrigin).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: treatment.name,
+    serviceType: treatment.name,
+    description: treatment.lead,
+    url,
+    provider: { "@id": organizationId },
+  };
+}
+
+/** The visible services directory in its existing display order. */
+export function treatmentDirectoryStructuredData(treatments: readonly Treatment[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${siteOrigin}/services#treatments`,
+    name: "Ella’s Aesthetics treatment directory",
+    numberOfItems: treatments.length,
+    itemListElement: treatments.map((treatment, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: treatment.name,
+      item: { "@id": `${siteOrigin}/treatments/${treatment.slug}#service`, url: `${siteOrigin}/treatments/${treatment.slug}` },
     })),
   };
 }

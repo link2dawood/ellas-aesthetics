@@ -1,6 +1,6 @@
 import { branchList } from "@/data/branches";
 import { isLocalTreatment } from "@/data/local-treatments";
-import { breadcrumbStructuredData, pageSeo } from "@/lib/seo";
+import { breadcrumbStructuredData, pageSeo, treatmentStructuredData } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -58,6 +58,7 @@ export default async function TreatmentPage({ params }: Props) {
           __html: JSON.stringify(breadcrumbStructuredData({ label: "Treatments", path: "/services" }, { label: t.name, path: `/treatments/${t.slug}` })).replace(/</g, "\\u003c"),
         }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(treatmentStructuredData(t)).replace(/</g, "\\u003c") }} />
       <PageHero
         eyebrow={t.category}
         title={t.name}
@@ -77,12 +78,13 @@ export default async function TreatmentPage({ params }: Props) {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>Treatment options</h2>
+            <h2>What should I know about {t.name}?</h2>
             <p>{procedureOverview[t.slug]}</p>
             <p>
               Your clinician can help you choose an option and explain the procedure, risks and aftercare.
             </p>
           </div>
+          <h2 style={{ marginBottom: "1rem" }}>Treatment options</h2>
           <TreatmentOptions items={t.items} />
           {isLocalTreatment(t.slug) && (
             <div className="section-head" style={{ marginTop: "2rem" }}>

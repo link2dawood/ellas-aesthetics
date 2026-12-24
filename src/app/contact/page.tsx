@@ -24,7 +24,7 @@ export default function ContactPage() {
       <ul className={styles.channels}>
         <li><Icon name="whatsapp" size={25}/><h3>WhatsApp booking</h3><p>One number for all three clinics.</p><a href={whatsAppLink()} target="_blank" rel="noopener noreferrer">{site.mainPhone} ↗</a></li>
         <li><Icon name="phone" size={25}/><h3>Call a clinic</h3><p>Reach the branch directly during opening hours.</p><a href="#branch-contacts">View branch numbers ↓</a></li>
-        <li><Icon name="clock" size={25}/><h3>Opening hours</h3><p>Monday to Sunday</p><strong>{site.hours}</strong></li>
+        <li><Icon name="clock" size={25}/><h3>Multan opening hours</h3><p>Monday to Sunday. Confirm hours with other branches.</p><strong>{site.hours}</strong></li>
         <li><h3>General enquiries</h3><p>For non-urgent questions and website privacy requests.</p><a href="mailto:support@ellasaesthetics.pk">support@ellasaesthetics.pk</a></li>
       </ul>
     </div></section>

@@ -84,6 +84,7 @@ export default async function BranchPage({ params }: Props) {
           <div className="section-head">
             <p className="eyebrow">Visit the clinic</p>
             <h2>Visit us in {b.city}</h2>
+            <p>Ella’s Aesthetics {b.city} is located at {b.addr}. Call {b.phone} or message our shared WhatsApp number {site.mainPhone} to request a consultation. Confirm treatment availability before your visit.</p>
           </div>
 
           <div className={styles.visit}>
@@ -99,7 +100,7 @@ export default async function BranchPage({ params }: Props) {
 
             <ul className={styles.facts}>
               <li><Icon name="pin" size={18} /><span>{b.addr}</span></li>
-              <li><Icon name="clock" size={18} /><span>Open {site.hours}</span></li>
+              <li><Icon name="clock" size={18} /><span>{b.slug === "multan" ? `Open daily ${site.hours}` : "Call the clinic to confirm opening hours"}</span></li>
               <li>
                 <Icon name="phone" size={18} />
                 <a href={b.tel}>{b.phone}</a>

@@ -4,7 +4,7 @@ import styles from "./About.module.css";
 const stats = [
   { value: "3", label: "Branches" },
   { value: "5+", label: "Years of experience" },
-  { value: "11–10", label: "Open 11 AM – 10 PM" },
+  { value: "11–10", label: "Multan: 11 AM – 10 PM" },
 ];
 
 export default function About() {
@@ -16,8 +16,10 @@ export default function About() {
             <p className="eyebrow">Welcome to Ella&apos;s Aesthetics</p>
             <h2>Advanced aesthetic and skin care in Multan</h2>
             <p>
-              Ella&apos;s Aesthetics offers laser, PRP, facials and skin care at
-              three clinics: Multan (our main branch), Karachi and Bahawalpur.
+              Ella&apos;s Aesthetics is an advanced aesthetic and skin care clinic in Pakistan with more
+              than five years of experience. We offer laser hair removal, HydraFacial, Carbon Laser, PRP and other
+              skin care consultations across our clinic network in Multan (our main branch), Karachi and Bahawalpur.
+              Confirm treatment availability with your chosen branch.
               Every new client starts with a consultation, so your treatment plan
               fits your skin and your goals.
             </p>

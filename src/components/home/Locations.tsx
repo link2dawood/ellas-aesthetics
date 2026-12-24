@@ -41,7 +41,7 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
 
                 <ul className={styles.facts}>
                   <li><Icon name="pin" size={16} /> {b.addr}</li>
-                  <li><Icon name="clock" size={16} /> {site.hoursShort}</li>
+                  <li><Icon name="clock" size={16} /> {b.slug === "multan" ? site.hoursShort : "Confirm hours by phone"}</li>
                   <li>
                     <Icon name="phone" size={16} />
                     <a href={b.tel}>{b.phone}</a>

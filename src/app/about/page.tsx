@@ -24,7 +24,7 @@ export default function AboutPage() {
           <h2 id="our-story">Aesthetic care, close to home</h2>
           <p>With more than five years of experience, Ella’s Aesthetics brings a range of skin, hair and aesthetic treatments together in three locations. Multan is our main branch, with clinics in Karachi and Bahawalpur. Our goal is to help you understand your options and make an informed decision about your care.</p>
           <p>From laser hair removal and Carbon Laser to HydraFacial, chemical peels and PRP, our treatment pages explain what each service involves. A consultation is the place to discuss your individual goals, suitability, risks and aftercare.</p>
-          <dl className={styles.facts}><div><dt>3</dt><dd>Clinic locations</dd></div><div><dt>{site.hours}</dt><dd>Daily clinic hours</dd></div></dl>
+          <dl className={styles.facts}><div><dt>3</dt><dd>Clinic locations</dd></div><div><dt>{site.hours}</dt><dd>Multan daily clinic hours</dd></div></dl>
         </div>
         <figure className={styles.photo}><Image src="/media/clinic-karachi-reception.webp" alt="Ella’s Aesthetics reception in Karachi" width={640} height={800} /><figcaption>Our Karachi clinic</figcaption></figure>
       </div>

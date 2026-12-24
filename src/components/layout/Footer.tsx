@@ -20,7 +20,7 @@ export default function Footer() {
               <Image src="/media/ellas-logo-white.png" alt={site.name} width={192} height={46} unoptimized />
             </Link>
             <p>{site.tagline}</p>
-            <p className={styles.hours}>Open daily · {site.hours}</p>
+            <p className={styles.hours}>Multan: daily · {site.hours}</p>
             <div className={styles.actions}>
               <Link href="/book" className={styles.booking}>Book consultation</Link>
               <a href={whatsAppLink()} target="_blank" rel="noopener noreferrer" className={styles.whatsapp} aria-label={`WhatsApp Ella's Aesthetics on ${site.mainPhone}`}>

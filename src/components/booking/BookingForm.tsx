@@ -161,7 +161,7 @@ export default function BookingForm({
             <Icon name="check" size={16} /> Consultation for new clients
           </li>
           <li>
-            <Icon name="clock" size={16} /> Open {site.hours}
+            <Icon name="clock" size={16} /> {fields.branch === "Multan" ? `Open ${site.hours}` : "Confirm hours with the clinic"}
           </li>
           <li>
             <Icon name="whatsapp" size={16} /> Prefer chat? WhatsApp{" "}
