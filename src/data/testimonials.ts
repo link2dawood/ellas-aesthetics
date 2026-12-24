@@ -30,4 +30,3 @@ export const reviewSnapshot = {
   karachi: { rating: "4.7", count: 533 },
   bahawalpur: { rating: "4.7", count: 412 },
 } as const;
-
