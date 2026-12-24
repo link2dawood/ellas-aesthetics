@@ -17,7 +17,7 @@ test('all public pages render without prices, placeholder reviews or old photos'
     assert.doesNotMatch(html, /(?:\b(?:Rs\.?|PKR)\s*\d|[0-9]+\s*%\s*off|offer prices|Paste a real Google review here|\[Photo:|\/images\/)/i, route);
   }
 });
-test('all ten approved reels have local posters and videos, and only Reels embeds the videos', () => {
+test('all ten approved reels have local posters and videos, and Gallery and Reels embed them', () => {
   const { galleryReels } = load('src/data/gallery.ts');
   const viewer = built('reels');
   assert.deepEqual(galleryReels.map(r => r.id), [
@@ -32,7 +32,8 @@ test('all ten approved reels have local posters and videos, and only Reels embed
     assert.ok(viewer.includes(reel.src));
     assert.ok(viewer.includes(reel.poster));
     assert.ok(built('gallery').includes('/reels#'+reel.id));
-    for (const route of routes.filter(r => r !== 'reels')) {
+    assert.ok(built('gallery').includes(reel.src));
+    for (const route of routes.filter(r => r !== 'reels' && r !== 'gallery')) {
       assert.ok(!built(route).replace(/<script[\s\S]*?<\/script>/g, '').includes(reel.src), route);
     }
   }
@@ -120,7 +121,8 @@ test('gallery uses safe app-local deep links and clamps playback seeks', () => {
   assert.equal(seekTime(12, 10, NaN), 0);
   assert.match(built('gallery'), /id="carbon-laser-hands"/);
   assert.match(built('reels'), /Like reel on this device/);
-  assert.doesNotMatch(built('gallery'), /<video[^>]*autoplay/i);
+  assert.equal((built('gallery').match(/<video\b/g)||[]).length,10);
+  assert.match(built('gallery'), /aria-label="Play preview: Carbon laser for hands"/);
 });
 
 test('gallery media are unique named assets on this site', () => {
@@ -534,4 +536,19 @@ test('main navigation uses four accessible parent groups and keeps booking direc
   assert.equal((nav.match(/aria-controls="nav-panel-/g)||[]).length,4);
   assert.match(nav,/href="\/book"/);
   assert.match(page,/aria-controls="main-navigation"/);
+});
+
+test('gallery previews auto-play when visible, pause offscreen, and retain uniform photo crops', () => {
+  const source = fs.readFileSync('src/components/gallery/GalleryReelPreview.tsx','utf8');
+  assert.match(source, /new IntersectionObserver/);
+  assert.match(source, /intersectionRatio >= 0\.25/);
+  assert.match(source, /shouldAutoplayReel\(visible, document\.hidden, motion\.matches, manualPaused\.current\)/);
+  assert.match(source, /video\.defaultMuted = true/);
+  assert.match(source, /video\.play\(\)/);
+  assert.match(source, /video\.pause\(\)/);
+  assert.match(source, /muted playsInline loop preload="none"/);
+  assert.match(source, /document\.addEventListener\("visibilitychange"/);
+  assert.match(source, /observer\.disconnect\(\)/);
+  const css = fs.readFileSync('src/app/gallery/gallery.module.css','utf8');
+  assert.match(css, /\.photos img\s*\{[^}]*aspect-ratio: 4 \/ 3;[^}]*object-fit: cover/);
 });

@@ -4,7 +4,7 @@ import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ReelTile from "@/components/gallery/ReelTile";
+import GalleryReelPreview from "@/components/gallery/GalleryReelPreview";
 import { galleryPhotos, galleryReels } from "@/data/gallery";
 import styles from "./gallery.module.css";
 
@@ -24,9 +24,9 @@ export default function GalleryPage() {
         <div className={`container ${styles.content}`}>
           <div className="section-head">
             <h2 id="reels-title">Reels</h2>
-            <p>Open a reel to watch it in the clinic viewer.</p>
+            <p>Treatment clips play automatically as you scroll. Open any reel for the full viewer.</p>
           </div>
-          <ul className={styles.photos}>{galleryReels.map(reel => <li key={reel.id}><ReelTile reel={reel} legacyAnchor /></li>)}</ul>
+          <ul className={styles.photos}>{galleryReels.map(reel => <li key={reel.id}><GalleryReelPreview reel={reel} /></li>)}</ul>
         </div>
       </section>
       {galleryPhotos.length > 0 && (
