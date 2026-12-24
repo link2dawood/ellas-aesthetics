@@ -22,3 +22,10 @@
   .intro,.branches { grid-template-columns:1fr; }
   .photo img { height:clamp(230px,60vw,340px); }
 }
+
+.profiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-5); }
+.profile { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius-lg); background:white; }
+.profile img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+.profileCopy { padding:1.25rem; display:grid; gap:.7rem; overflow-wrap:anywhere; }
+.designation { font-weight:600; color:var(--ink-soft); }
+@media(max-width:780px) { .profiles { grid-template-columns:1fr; } }

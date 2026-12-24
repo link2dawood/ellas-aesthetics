@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
-import { branchList } from "@/data/branches";
+import { branchList, branches } from "@/data/branches";
+import { doctorProfiles } from "@/data/doctors";
 import { site } from "@/data/site";
 import { pageSeo } from "@/lib/seo";
 import styles from "./doctors.module.css";
@@ -31,7 +32,7 @@ export default function DoctorsPage() {
         <div className={styles.copy}>
           <p className="eyebrow">Doctors &amp; practitioners</p>
           <h2 id="clinician-directory">Your consultation comes first</h2>
-          <p>Knowing who will assess you and perform your procedure matters. Our doctor and practitioner profiles will be added here after verification. For now, contact your preferred branch to confirm the name, designation, qualifications and availability of the clinician who would see you.</p>
+          <p>Knowing who will assess you and perform your procedure matters. {doctorProfiles.length === 0 ? "Our doctor and practitioner profiles will be added here after verification. For now, contact your preferred branch to confirm the name, designation, qualifications and availability of the clinician who would see you." : "Explore our verified care team below and contact the branch to confirm availability."}</p>
           <p>During your visit, ask about the experience relevant to your concern and the expected benefits, risks and alternatives. You can decide whether to proceed after you have had your questions answered.</p>
           <Link href="/services" className={styles.textLink}>Explore our treatments →</Link>
         </div>
@@ -42,6 +43,22 @@ export default function DoctorsPage() {
       </div>
     </section>
 
+    {doctorProfiles.length > 0 && <section className="section section--soft" aria-labelledby="doctor-profiles">
+      <div className="container">
+        <div className="section-head"><p className="eyebrow">Meet the team</p><h2 id="doctor-profiles">Doctors and practitioners</h2></div>
+        <div className={styles.profiles}>
+          {doctorProfiles.map(doctor => <article className={styles.profile} key={doctor.id}>
+            <Image src={doctor.portrait.src} alt={doctor.portrait.alt} width={480} height={520} sizes="(max-width: 780px) 100vw, 33vw" />
+            <div className={styles.profileCopy}><h3>{doctor.name}</h3><p className={styles.designation}>{doctor.designation}</p>
+              <p>{doctor.qualifications.join(" · ")}</p>
+              {doctor.bio && <p>{doctor.bio}</p>}
+              {doctor.registration && <p>{doctor.registration.authority}: {doctor.registration.number}</p>}
+              <div className={styles.actions}>{doctor.branches.map(slug => <Link key={slug} href={`/branches/${slug}#book`} className={styles.textLink}>Contact {branches[slug].city} →</Link>)}</div>
+            </div>
+          </article>)}
+        </div>
+      </div>
+    </section>}
     <section className="section section--soft" aria-labelledby="team-locations">
       <div className="container">
         <div className="section-head">
