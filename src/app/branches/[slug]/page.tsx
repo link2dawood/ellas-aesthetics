@@ -8,6 +8,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import BookingForm from "@/components/booking/BookingForm";
+import ClinicPhotoGrid from "@/components/gallery/ClinicPhotoGrid";
+import { galleryPhotos } from "@/data/gallery";
 import Icon from "@/components/ui/Icon";
 import { getBranch, branchSlugs, branchList } from "@/data/branches";
 import { treatmentList } from "@/data/treatments";
@@ -35,6 +37,7 @@ export default async function BranchPage({ params }: Props) {
   const b = getBranch(slug);
   if (!b) notFound();
 
+  const clinicPhotos = galleryPhotos.filter(photo => photo.branch === b.slug);
   const otherBranches = branchList.filter((x) => x.slug !== b.slug);
 
   return (
@@ -56,7 +59,9 @@ export default async function BranchPage({ params }: Props) {
         title={`Aesthetic & skin care clinic in ${b.city}`}
         lead={b.addr}
         image={b.photo ?? undefined}
-        imageAlt={`${site.name} ${b.photoCity ?? b.city} reception`}
+        imageAlt={b.photoAlt ?? `${site.name} ${b.photoCity ?? b.city} reception`}
+        position={b.photoPosition}
+        strongScrim={b.slug === "bahawalpur"}
       >
         <div className={styles.heroMeta}>
           <a href={b.tel} className="btn btn--light">
@@ -126,6 +131,17 @@ export default async function BranchPage({ params }: Props) {
         </div>
       </section>
 
+      {clinicPhotos.length > 0 && <section className="section section--soft" aria-labelledby="branch-photos-title">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Clinic photos</p>
+            <h2 id="branch-photos-title">Explore our {b.city} clinic</h2>
+          </div>
+          <ClinicPhotoGrid photos={clinicPhotos} />
+          <Link href="/gallery" className="btn btn--ghost">View the full gallery</Link>
+        </div>
+      </section>}
+
       <section className="section section--soft">
         <div className="container">
           <div className="section-head">
@@ -178,7 +194,8 @@ export default async function BranchPage({ params }: Props) {
                     <span className={styles.otherPhoto}>
                       <Image
                         src={o.photo}
-                        alt={`${site.name} ${o.photoCity ?? o.city} reception`}
+                        alt={o.photoAlt ?? `${site.name} ${o.photoCity ?? o.city} reception`}
+                        style={{ objectPosition: o.photoPosition ?? "center" }}
                         fill
                         sizes="(max-width: 720px) 100vw, 50vw"
                         className={styles.otherImg}

@@ -54,8 +54,9 @@ export const branches: Record<BranchSlug, Branch> = {
     dir: "https://www.google.com/maps/dir/?api=1&destination=Ella%27s+Aesthetics+Bahawalpur%2C+Dubai+Chowk%2C+beside+14+Street+Pizza%2C+Sadiq+Colony%2C+Bahawalpur+63100",
     ig: "ellas_aesthetics_bahawalpur",
     igUrl: "https://www.instagram.com/ellas_aesthetics_bahawalpur",
-    photo: "/media/clinic-multan-reception.webp",
-    photoCity: "Multan",
+    photo: "/media/bahawalpur-gbp-exterior.webp",
+    photoAlt: "Illuminated Ella’s Aesthetics sign above the Bahawalpur clinic entrance.",
+    photoPosition: "center 28%",
   },
 };
 

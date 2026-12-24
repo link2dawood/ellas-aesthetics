@@ -228,7 +228,7 @@ test('hero wraps navigation, distinguishes deliberate swipe from vertical scroll
   assert.match(locations, /wa\.me\/923000557102\?text=/);
 });
 
-test('branch photos use the original locations and disclose the Bahawalpur fallback', () => {
+test('branch photos accurately represent each location without fallback', () => {
   const { branches } = load('src/data/branches.ts');
   for (const city of ['multan', 'karachi']) {
     const src = `/media/clinic-${city}-reception.webp`;
@@ -237,9 +237,13 @@ test('branch photos use the original locations and disclose the Bahawalpur fallb
       assert.ok(built(route).includes(src), route);
     }
   }
-  assert.equal(branches.bahawalpur.photo, branches.multan.photo);
-  assert.equal(branches.bahawalpur.photoCity, 'Multan');
-  assert.match(built('branches/bahawalpur'), /Photo: (?:<!-- -->)?Multan(?:<!-- -->)? clinic/);
+  assert.equal(branches.bahawalpur.photo, '/media/bahawalpur-gbp-exterior.webp');
+  assert.equal(branches.bahawalpur.photoCity, undefined);
+  assert.match(branches.bahawalpur.photoAlt, /Bahawalpur clinic entrance/);
+  for (const route of ['index', 'locations', 'gallery', 'contact', 'branches/bahawalpur']) {
+    assert.ok(built(route).includes(branches.bahawalpur.photo), route);
+  }
+  assert.doesNotMatch(built('branches/bahawalpur'), /Photo: (?:<!-- -->)?Multan(?:<!-- -->)? clinic/);
 });
 
 test('location cards keep clinic photos and omit the repeated branch logos', () => {
@@ -288,11 +292,11 @@ test('all branch pages show the shared WhatsApp booking number and retain local 
 
 test('branch structured data matches the right address, phone, and map', () => {
   const expected = {
-    multan: ['Multan', '60000', '+923000557102', 'nSa7XMANdWzP9YbY7', true],
-    karachi: ['Karachi', '75500', '+923000557101', 'yHE7YxaCiZFfnyxc6', true],
-    bahawalpur: ['Bahawalpur', '63100', '+923000557103', 'MoLGJeGCy2ToqH6G6', false],
+    multan: ['Multan', '60000', '+923000557102', 'nSa7XMANdWzP9YbY7', '/media/clinic-multan-reception.webp'],
+    karachi: ['Karachi', '75500', '+923000557101', 'yHE7YxaCiZFfnyxc6', '/media/clinic-karachi-reception.webp'],
+    bahawalpur: ['Bahawalpur', '63100', '+923000557103', 'MoLGJeGCy2ToqH6G6', '/media/bahawalpur-gbp-exterior.webp'],
   };
-  for (const [slug, [city, postalCode, phone, mapsId, hasPhoto]] of Object.entries(expected)) {
+  for (const [slug, [city, postalCode, phone, mapsId, photo]] of Object.entries(expected)) {
     const data = [...built('branches/' + slug).matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((entry) => entry['@type'] === 'LocalBusiness');
@@ -304,7 +308,7 @@ test('branch structured data matches the right address, phone, and map', () => {
     assert.equal(data.address.addressCountry, 'PK');
     assert.equal(data.telephone, phone);
     assert.equal(data.hasMap, 'https://maps.app.goo.gl/' + mapsId);
-    assert.equal(Object.hasOwn(data, 'image'), hasPhoto, 'No borrowed photo in branch schema');
+    assert.equal(data.image, 'https://www.ellasaesthetics.pk'+photo, 'Only the actual branch photo in schema');
     assert.equal(Object.hasOwn(data, 'review'), false);
     assert.equal(Object.hasOwn(data, 'aggregateRating'), false);
   }
@@ -549,6 +553,19 @@ test('gallery previews auto-play when visible, pause offscreen, and retain unifo
   assert.match(source, /muted playsInline loop preload="none"/);
   assert.match(source, /document\.addEventListener\("visibilitychange"/);
   assert.match(source, /observer\.disconnect\(\)/);
-  const css = fs.readFileSync('src/app/gallery/gallery.module.css','utf8');
-  assert.match(css, /\.photos img\s*\{[^}]*aspect-ratio: 4 \/ 3;[^}]*object-fit: cover/);
+  const css = fs.readFileSync('src/components/gallery/ClinicPhotoGrid.module.css','utf8');
+  assert.match(css, /\.grid img\s*\{[^}]*aspect-ratio: 4 \/ 3;[^}]*object-fit: cover/);
+});
+
+test('clinic-owned photos appear in the gallery and only their matching branch photo section', () => {
+  const { galleryPhotos } = load('src/data/gallery.ts');
+  assert.equal(galleryPhotos.filter(p=>p.id.includes('-gbp-')).length, 13);
+  for (const photo of galleryPhotos.filter(photo => photo.branch)) {
+    assert.ok(built('gallery').includes(photo.src), photo.id);
+    const page = built('branches/'+photo.branch);
+    assert.ok(page.includes(`id="${photo.id}"`), photo.id);
+    for (const other of branches.filter(city=>city!==photo.branch)) {
+      assert.ok(!built('branches/'+other).includes(`id="${photo.id}"`), photo.id+' : '+other);
+    }
+  }
 });

@@ -2,7 +2,7 @@ import PageFaq from "@/components/ui/PageFaq";
 import { pageFaqs } from "@/data/page-faqs";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
-import Image from "next/image";
+import ClinicPhotoGrid from "@/components/gallery/ClinicPhotoGrid";
 import Link from "next/link";
 import GalleryReelPreview from "@/components/gallery/GalleryReelPreview";
 import { galleryPhotos, galleryReels } from "@/data/gallery";
@@ -33,14 +33,7 @@ export default function GalleryPage() {
         <section className="section section--soft" aria-labelledby="photos-title">
           <div className="container">
             <div className="section-head"><h2 id="photos-title">Photos</h2></div>
-            <ul className={styles.photos}>
-              {galleryPhotos.map(photo => <li key={photo.id} id={photo.id}>
-                <figure>
-                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 700px) 100vw, 33vw" />
-                  <figcaption>{photo.title}</figcaption>
-                </figure>
-              </li>)}
-            </ul>
+            <ClinicPhotoGrid photos={galleryPhotos} />
           </div>
         </section>
       )}

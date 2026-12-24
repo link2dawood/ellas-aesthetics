@@ -26,6 +26,10 @@
   );
 }
 
+.hero[data-strong-scrim="true"] .scrim {
+  background: linear-gradient(180deg, rgba(20, 19, 18, .76), rgba(20, 19, 18, .88));
+}
+
 .inner {
   position: relative;
   width: 100%;

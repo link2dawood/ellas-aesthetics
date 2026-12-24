@@ -16,6 +16,8 @@ export interface Branch {
   igUrl: string;
   photo: string | null;
   photoCity?: string;
+  photoAlt?: string;
+  photoPosition?: string;
 }
 
 export type TreatmentSlug =

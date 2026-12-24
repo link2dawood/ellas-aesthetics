@@ -10,6 +10,7 @@ interface PageHeroProps {
   /** CSS object-position for the image crop. */
   position?: string;
   imageCaption?: string;
+  strongScrim?: boolean;
   children?: React.ReactNode;
 }
 
@@ -21,10 +22,11 @@ export default function PageHero({
   imageAlt = "",
   position = "center",
   imageCaption,
+  strongScrim = false,
   children,
 }: PageHeroProps) {
   return (
-    <section className={styles.hero} data-has-image={Boolean(image)}>
+    <section className={styles.hero} data-has-image={Boolean(image)} data-strong-scrim={strongScrim}>
       {image && (
         <>
           <Image

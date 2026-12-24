@@ -23,7 +23,8 @@ export default function Locations({ showAllLink = false }: { showAllLink?: boole
               <div className={styles.photo}>
                   <Image
                     src={b.photo}
-                    alt={`${site.name} ${b.photoCity ?? b.city} reception`}
+                    alt={b.photoAlt ?? `${site.name} ${b.photoCity ?? b.city} reception`}
+                    style={{ objectPosition: b.photoPosition ?? "center" }}
                     fill
                     sizes="(max-width: 960px) 100vw, 33vw"
                     className={styles.img}

@@ -1,3 +1,5 @@
+import type { BranchSlug } from "@/types";
+
 export interface GalleryPhoto {
   id: string;
   title: string;
@@ -5,6 +7,8 @@ export interface GalleryPhoto {
   src: string;
   width: number;
   height: number;
+  branch?: BranchSlug;
+  position?: string;
 }
 
 export interface GalleryReel {
@@ -17,8 +21,21 @@ export interface GalleryReel {
 }
 
 export const galleryPhotos: readonly GalleryPhoto[] = [
-  { id: "multan-clinic-reception", title: "Multan clinic reception", alt: "Ella’s Aesthetics reception desk and arched doorway in Multan.", src: "/media/clinic-multan-reception.webp", width: 1420, height: 900 },
-  { id: "karachi-clinic-reception", title: "Karachi clinic reception", alt: "Ella’s Aesthetics reception below the illuminated clinic logo in Karachi.", src: "/media/clinic-karachi-reception.webp", width: 640, height: 800 },
+  { id: "multan-clinic-reception", branch: "multan", title: "Multan clinic reception", alt: "Ella’s Aesthetics reception desk and arched doorway in Multan.", src: "/media/clinic-multan-reception.webp", width: 1420, height: 900 },
+  { id: "multan-gbp-exterior", branch: "multan", title: "Multan clinic entrance", alt: "Illuminated Ella’s Aesthetics sign above the clinic entrance and stairs in Multan.", src: "/media/multan-gbp-exterior.webp", width: 765, height: 1020, position: "center 31%" },
+  { id: "multan-gbp-reception", branch: "multan", title: "Multan reception and seating", alt: "Multan clinic reception area with an arched doorway and blue seating.", src: "/media/multan-gbp-reception.webp", width: 1360, height: 1020, position: "center" },
+  { id: "multan-gbp-reception-wide", branch: "multan", title: "Multan waiting area", alt: "Wide view of the Multan clinic waiting area and reception desk.", src: "/media/multan-gbp-reception-wide.webp", width: 1360, height: 1020, position: "center top" },
+  { id: "multan-gbp-interior", branch: "multan", title: "Multan clinic interior", alt: "Interior hallway at Ella’s Multan with brown panelling, wall lighting and a seating area.", src: "/media/multan-gbp-interior.webp", width: 765, height: 1020, position: "center" },
+  { id: "multan-gbp-corridor", branch: "multan", title: "Multan clinic corridor", alt: "A warmly lit corridor in the Multan clinic.", src: "/media/multan-gbp-corridor.webp", width: 765, height: 1020, position: "center" },
+  { id: "multan-gbp-equipment", branch: "multan", title: "Multan clinic equipment", alt: "A treatment device in a room at Ella’s Multan clinic.", src: "/media/multan-gbp-equipment.webp", width: 765, height: 1020, position: "center" },
+  { id: "karachi-clinic-reception", branch: "karachi", title: "Karachi clinic reception", alt: "Ella’s Aesthetics reception below the illuminated clinic logo in Karachi.", src: "/media/clinic-karachi-reception.webp", width: 640, height: 800 },
+  { id: "karachi-gbp-exterior", branch: "karachi", title: "Karachi clinic exterior", alt: "Illuminated Ella’s clinic signage on the exterior of the Karachi building.", src: "/media/karachi-gbp-exterior.webp", width: 574, height: 1020, position: "center 38%" },
+  { id: "karachi-gbp-reception", branch: "karachi", title: "Karachi reception", alt: "Daylit reception desk and waiting chairs at Ella’s Karachi clinic.", src: "/media/karachi-gbp-reception.webp", width: 1360, height: 765, position: "center" },
+  { id: "karachi-gbp-waiting-room", branch: "karachi", title: "Karachi waiting room", alt: "Bright reception lounge and upholstered chairs in the Karachi clinic.", src: "/media/karachi-gbp-waiting-room.webp", width: 1360, height: 1020, position: "center" },
+  { id: "karachi-gbp-seating", branch: "karachi", title: "Karachi waiting area", alt: "Upholstered waiting-room armchairs inside Ella’s Karachi clinic.", src: "/media/karachi-gbp-seating.webp", width: 765, height: 1020, position: "center" },
+  { id: "karachi-gbp-interior", branch: "karachi", title: "Karachi clinic interior", alt: "An arched alcove with a chair in the Karachi clinic.", src: "/media/karachi-gbp-interior.webp", width: 765, height: 1020, position: "center" },
+  { id: "karachi-gbp-corridor", branch: "karachi", title: "Karachi clinic corridor", alt: "Warm-lit hallway with a waiting bench inside Ella’s Karachi clinic.", src: "/media/karachi-gbp-corridor.webp", width: 765, height: 1020, position: "center" },
+  { id: "bahawalpur-gbp-exterior", branch: "bahawalpur", title: "Bahawalpur clinic entrance", alt: "Illuminated Ella’s Aesthetics sign above the Bahawalpur clinic entrance.", src: "/media/bahawalpur-gbp-exterior.webp", width: 765, height: 1020, position: "center 28%" },
   {
     id: "carbon-laser-hands-photo",
     title: "Carbon laser for hands — from the clinic video",

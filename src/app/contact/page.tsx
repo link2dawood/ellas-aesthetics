@@ -32,7 +32,7 @@ export default function ContactPage() {
       <div className="section-head"><h2 id="branch-contacts">Contact a branch</h2><p>Find the correct address, local phone number and directions to each clinic.</p></div>
       <ul className={styles.branches}>
         {branchList.map(branch => <li key={branch.slug}>
-          {branch.photo && <figure className={styles.branchPhoto}><Image src={branch.photo} alt={`Ella’s Aesthetics ${branch.photoCity ?? branch.city} reception`} fill sizes="(max-width: 780px) 100vw, 33vw" />{branch.photoCity && <figcaption>Photo: {branch.photoCity} clinic</figcaption>}</figure>}
+          {branch.photo && <figure className={styles.branchPhoto}><Image src={branch.photo} alt={branch.photoAlt ?? `Ella’s Aesthetics ${branch.photoCity ?? branch.city} reception`} style={{objectPosition: branch.photoPosition ?? "center"}} fill sizes="(max-width: 780px) 100vw, 33vw" />{branch.photoCity && <figcaption>Photo: {branch.photoCity} clinic</figcaption>}</figure>}
           <div className={styles.body}><h3>{branch.city}{branch.main ? " · Main branch" : ""}</h3><p>{branch.addr}</p><a href={branch.tel} className={styles.call}>Call {branch.phone}</a>
             <div className={styles.actions}><a href={branch.dir} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">Get directions</a><a href={branch.igUrl} target="_blank" rel="noopener noreferrer">Instagram ↗</a><Link href={`/branches/${branch.slug}`}>Branch details ↗</Link></div>
           </div>
