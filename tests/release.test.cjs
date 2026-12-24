@@ -447,7 +447,7 @@ test('owner-supplied dark and white logo variants appear in shared header and fo
 });
 
 test('dedicated testimonial archive and educational blog preserve attribution and provide direct routes', () => {
-  const reviews=built('testimonials');
+  const reviews=built('testimonials').replace(/<!--\s*-->/g,'');
   for(const city of ['Multan','Karachi','Bahawalpur']) assert.ok(reviews.includes('Read all '+city+' Google Maps reviews'));
   assert.equal((reviews.match(/Original branch reviews/g)||[]).filter(Boolean).length >= 21,true);
   assert.doesNotMatch(reviews, /"@type"\s*:\s*"(Review|AggregateRating)"/);
