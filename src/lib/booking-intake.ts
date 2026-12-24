@@ -20,6 +20,7 @@ export function parseBooking(input: unknown) {
   if (!phone && !email) return null;
   let date: string|null = null, time: string|null = null, treatment: string|null = null;
   if (d.state === "submitted") {
+    if (!email) return null;
     if (d.date !== "" && d.date != null) {
       if (typeof d.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null;
       const parsed = new Date(d.date+"T00:00:00Z");

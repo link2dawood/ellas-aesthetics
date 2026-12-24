@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function BookingPage() {
   return <>
-    <PageHero eyebrow="Appointments" title="Book an appointment" lead="Choose a clinic, treatment and preferred time. Send your request on WhatsApp so the team can confirm availability." />
+    <PageHero eyebrow="Appointments" title="Book an appointment" lead="Choose a clinic, treatment and preferred time. Request an appointment and the clinic team will confirm availability." />
     <section className="section" aria-label="Appointment request">
       <div className="container">
         <BookingForm heading="Your appointment details" />

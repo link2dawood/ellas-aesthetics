@@ -5,7 +5,7 @@ import Icon from "@/components/ui/Icon";
 import { branchList } from "@/data/branches";
 import { bookableTreatments } from "@/data/treatments";
 import { site, timeSlots } from "@/data/site";
-import { bookingWhatsAppLink, isValidPhone } from "@/lib/whatsapp";
+import { bookingWhatsAppLink, isValidPhone, whatsAppLink } from "@/lib/whatsapp";
 import { suggestedBranch } from "@/lib/branch-default";
 import type { BookingFields } from "@/types";
 import styles from "./BookingForm.module.css";
@@ -23,7 +23,7 @@ export default function BookingForm({
   defaultBranch,
   defaultTreatment = "Consultation",
   heading = "Book your appointment",
-  lead = "Choose your branch, treatment and a time that suits you. Send your request and our team will confirm your slot.",
+  lead = "Choose your branch, treatment and a time that suits you. Our team will confirm availability after receiving your request.",
 }: BookingFormProps) {
   const [fields, setFields] = useState<BookingFields>({
     name: "",
@@ -53,6 +53,9 @@ export default function BookingForm({
   },[]);
   async function saveIntake(state: "draft" | "submitted") {
     if (!intakeConsent || savingIntake || savedRequest) return;
+    if (state==="submitted" && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(intakeEmail.trim())) {
+      setIntakeStatus("Enter a valid email for your appointment receipt."); return;
+    }
     if (!fields.name.trim() || (!intakeEmail.trim() && !isValidPhone(fields.phone))) {
       setIntakeStatus("Enter your name and either an email address or a phone number."); return;
     }
@@ -96,8 +99,7 @@ export default function BookingForm({
       setError(false);
     };
 
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const prepareWhatsApp = () => {
     if (!fields.name.trim() || !isValidPhone(fields.phone)) {
       setError(true);
       return;
@@ -107,7 +109,15 @@ export default function BookingForm({
     setError(false);
   };
 
-  if (savedRequest) return <div className={styles.sent} role="status"><span className={styles.sentIcon}><Icon name="check" size={28}/></span><h3>Appointment request received</h3><p>{intakeStatus}</p><p>Reference: {intakeId.current}</p><a className="btn btn--primary" href={bookingWhatsAppLink(fields)} target="_blank" rel="noopener noreferrer">Contact clinic on WhatsApp</a></div>;
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (intakeEnabled) {
+      if (!intakeConsent) { setIntakeStatus("Please agree to the appointment request privacy notice."); return; }
+      void saveIntake("submitted");
+    } else prepareWhatsApp();
+  };
+
+  if (savedRequest) return <div className={styles.sent} role="status"><span className={styles.sentIcon}><Icon name="check" size={28}/></span><h3>Appointment request received</h3><p>{intakeStatus}</p><p>Reference: {intakeId.current}</p><a className="btn btn--primary" href={whatsAppLink("Assalam o Alaikum, I would like to follow up on appointment request "+intakeId.current+".")} target="_blank" rel="noopener noreferrer">Optional: follow up on WhatsApp</a><p>No additional message is required to submit your request.</p></div>;
   if (sent) {
     return (
       <div className={styles.sent}>
@@ -174,7 +184,7 @@ export default function BookingForm({
         </label>
 
         <label className={styles.field}>
-          <span>Phone / WhatsApp *</span>
+          <span>Phone / WhatsApp {intakeEnabled ? "(optional)" : "*"}</span>
           <input
             type="tel"
             name="phone"
@@ -183,7 +193,7 @@ export default function BookingForm({
             autoComplete="tel"
             inputMode="tel"
             placeholder="03xx xxxxxxx"
-            required
+            required={!intakeEnabled}
           />
         </label>
       </div>
@@ -240,7 +250,7 @@ export default function BookingForm({
         </label>
       </div>
 
-      <label className={styles.field}>
+      {!intakeEnabled && <label className={styles.field}>
         <span>Notes (optional)</span>
         <textarea
           name="notes"
@@ -249,13 +259,13 @@ export default function BookingForm({
           onChange={set("notes")}
           placeholder="General appointment notes (no sensitive medical details)"
         />
-      </label>
+      </label>}
 
       {intakeEnabled && <div className={styles.intake}>
         <p><strong>Request an appointment online</strong></p>
-        <label className={styles.field}><span>Email (optional)</span><input type="email" autoComplete="email" value={intakeEmail} onChange={e=>setIntakeEmail(e.target.value)} maxLength={254}/></label>
+        <label className={styles.field}><span>Email for appointment receipt *</span><input type="email" autoComplete="email" value={intakeEmail} onChange={e=>setIntakeEmail(e.target.value)} maxLength={254}/></label>
         <label className={styles.consent}><input type="checkbox" checked={intakeConsent} onChange={e=>setIntakeConsent(e.target.checked)}/><span>I agree that the clinic may store my contact and selected appointment details for this request and may send a receipt to my provided email. See <a href="/privacy-policy">Privacy Policy</a>. No promotional consent is included.</span></label>
-        <div className={styles.sentActions}>{draftsEnabled && <button type="button" disabled={!intakeConsent||savingIntake} className="btn btn--ghost" onClick={()=>void saveIntake("draft")}>Save contact draft</button>}<button type="button" disabled={!intakeConsent||savingIntake} className="btn btn--primary" onClick={()=>void saveIntake("submitted")}>Submit online request</button></div>
+        <div className={styles.sentActions}>{draftsEnabled && <button type="button" disabled={!intakeConsent||savingIntake} className="btn btn--ghost" onClick={()=>void saveIntake("draft")}>Save contact draft</button>}</div>
         {intakeStatus && <p role="status">{intakeStatus}</p>}
       </div>}
       {error && (
@@ -264,12 +274,13 @@ export default function BookingForm({
         </p>
       )}
 
-      <button type="submit" className={`btn btn--primary ${styles.submit}`}>
-        {intakeEnabled ? "Prepare WhatsApp request" : "Request appointment"}
+      <button type="submit" disabled={savingIntake} className={`btn btn--primary ${styles.submit}`}>
+        {intakeEnabled ? (savingIntake ? "Saving request…" : "Submit online request") : "Continue to WhatsApp"}
       </button>
+      {intakeEnabled && <button type="button" className="btn btn--ghost" onClick={prepareWhatsApp}>Prefer WhatsApp? Prepare a message instead</button>}
 
       <p className={styles.fineprint}>
-        This form prepares a WhatsApp message. {intakeEnabled ? "Online requests are stored only when you explicitly choose to save or submit." : "No booking is stored by the website."} Your appointment is confirmed by our team after you send the message. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>.
+        {intakeEnabled ? "Your online request is stored only when you explicitly choose to save or submit. A receipt is not a confirmed appointment." : "This form prepares a WhatsApp message. No booking is stored by the website. Send the message to the clinic; our team will confirm availability."} Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>.
       </p>
     </form>
   );
