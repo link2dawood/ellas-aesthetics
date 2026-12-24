@@ -32,3 +32,12 @@
   border-radius: 50%;
 }
 .close:focus-visible { outline: 2px solid var(--ash-white); outline-offset: 3px; }
+
+.headerActions { position:relative; display:flex; align-items:center; gap:.5rem; pointer-events:auto; }
+.reelHelp summary { display:grid; place-items:center; cursor:pointer; min-height:44px; min-width:44px; border-radius:100px; padding:0 .6rem; background:rgba(18,17,16,.72); font-size:.8rem; list-style:none; }
+.reelHelp summary::-webkit-details-marker { display:none; }
+.helpPanel { position:absolute; z-index:5; right:0; top:calc(100% + .5rem); width:min(22rem,calc(100vw - 2rem)); max-height:calc(100dvh - 100px); overflow-y:auto; padding:1rem; background:#252421; border:1px solid #a6a19c; border-radius:.75rem; color:white; }
+.helpPanel h2 { font-size:1.15rem; margin-bottom:.75rem; }
+.helpPanel h3 { font-size:.92rem; margin-top:.75rem; }
+.helpPanel p { font-size:.83rem; line-height:1.5; margin:.3rem 0; color:var(--mist); }
+.helpPanel a { display:block; margin-top:.75rem; text-decoration:underline; }

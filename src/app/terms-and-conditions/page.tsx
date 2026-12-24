@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import Link from "next/link";
 import { pageSeo } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = pageSeo("/terms-and-conditions");
 
-export default function Terms(){return <LegalPage title="Terms & Conditions" lead="Information about using the Ella’s Aesthetics website and arranging a consultation." sections={[
+export default function Terms(){return <><LegalPage title="Terms & Conditions" lead="Information about using the Ella’s Aesthetics website and arranging a consultation." sections={[
   {id:"scope",title:"Using this website",body:<p>These terms describe use of the Ella’s Aesthetics website at ellasaesthetics.pk. The website provides clinic information, treatment overviews, locations and contact options. These website terms do not replace the separate consultation and consent process for any clinical treatment.</p>},
   {id:"appointments",title:"Appointment requests",body:<><p>The WhatsApp booking option prepares a message. Review and send the message to the clinic yourself. Where the separate online request option is available, explicitly submitting it stores your request for the clinic to review. A preferred date, time or treatment is a request, not a confirmed appointment. Your booking is confirmed when the clinic team responds and agrees the details.</p><p>If you need to cancel, reschedule or ask about availability, contact the clinic directly through the <Link href="/contact">Contact page</Link>. Please provide accurate contact details and confirm the correct branch before travelling.</p></>},
   {id:"medical",title:"Treatment information and consultation",body:<><p>The service descriptions, images, videos and other content are general information, not medical advice, a diagnosis or a personal treatment recommendation. Suitability, expected outcomes, possible risks and aftercare depend on individual circumstances and should be discussed with a qualified clinician before treatment. Results differ between individuals.</p><p>The website is not an emergency medical service. If you need urgent medical assistance, seek immediate local care.</p></>},
@@ -13,4 +15,4 @@ export default function Terms(){return <LegalPage title="Terms & Conditions" lea
   {id:"conduct",title:"Respectful and legitimate use",body:<p>Use the website for lawful enquiries. Do not impersonate others, submit misleading requests, interfere with website operation or upload content that infringes anyone’s rights. Brand and third-party materials remain subject to their respective rights and licenses. Do not reuse them without the necessary permission.</p>},
   {id:"external",title:"External services",body:<p>Maps, social media and messaging links open third-party services. They have their own terms and privacy practices, and their availability is outside the website’s control. Read our <Link href="/privacy-policy">Privacy Policy</Link> to understand how this website handles personal information.</p>},
   {id:"updates",title:"Changes and questions",body:<p>We aim to keep website information accurate and may update it when services, hours or contact details change. Confirm details with your chosen branch. Nothing in these website terms is intended to limit rights that cannot lawfully be excluded. For questions, contact <a href="mailto:support@ellasaesthetics.pk">support@ellasaesthetics.pk</a>.</p>},
-]}/>}
+ ]}/><PageFaq questions={pageFaqs.terms} /></>}

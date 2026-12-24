@@ -44,6 +44,10 @@ export default function ServicesGrid() {
             </li>
           ))}
         </ul>
+        <aside className={styles.ageCare} aria-label="Care by age">
+          <div><p className="eyebrow">Care by age · Multan</p><h3>Teen skin &amp; hair concerns</h3><p>Age-appropriate consultation guidance for breakouts, oily skin and hair concerns.</p></div>
+          <Link className="btn btn--ghost" href="/teen-care">Explore Teen Care <Icon name="arrow" size={16} /></Link>
+        </aside>
       </div>
     </section>
   );

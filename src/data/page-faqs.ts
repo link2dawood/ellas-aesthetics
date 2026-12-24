@@ -37,6 +37,18 @@ export const pageFaqs = {
     ["How should I interpret the testimonials on this website?", "The page displays selected excerpts or summaries of public Google Maps feedback. These describe individual experiences, not evidence of guaranteed treatment results."],
     ["Where can I check the most recent feedback for my particular branch?", "Choose your clinic on the testimonials page and follow its original Google Maps review link for the complete, current public reviews."]
   ],
+  privacy: [
+    ["How can I correct or ask about information I submitted?", "Use the privacy contact address listed on this page to request access, correction or deletion. Requests are reviewed by the clinic in light of applicable obligations."],
+    ["Is optional analytics required to use the website?", "No. You can decline optional analytics and still navigate treatment information and contact or booking options."]
+  ],
+  terms: [
+    ["Does reading a treatment page mean I have consented to treatment?", "No. Treatment information is educational; any decision requires a separate appropriate consultation and consent process."],
+    ["Who should I contact if my appointment request needs changing?", "Contact the clinic listed in your request, explain which appointment you wish to change and wait for the team to confirm the amended details."]
+  ],
+  sitemap: [
+    ["Where can I find a particular treatment or branch?", "Use the treatment and location lists above to open the relevant page, including local Laser Hair Removal and HydraFacial guides."],
+    ["Where can I find recent educational content or clinic feedback?", "Open the blog or client testimonials links above; the gallery also links to short procedure demonstrations."]
+  ],
   blog: [
     ["Are journal articles a substitute for professional assessment?", "No. Our guides provide general educational information and questions for your consultation. A qualified medical professional should assess individual concerns."],
     ["How can I follow up on a guide that interests me?", "Each article includes related clinic or treatment pages and relevant further reading. You can contact your preferred branch to arrange a consultation."]

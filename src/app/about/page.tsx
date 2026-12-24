@@ -32,7 +32,7 @@ export default function AboutPage() {
     <section className="section section--soft" aria-labelledby="approach"><div className="container">
       <div className="section-head"><p className="eyebrow">Your visit</p><h2 id="approach">From consultation to aftercare</h2><p>We encourage you to ask questions before deciding on any treatment. Your clinician can determine whether a procedure is appropriate for you.</p></div>
       <ol className={styles.steps}>{treatmentSteps.map(step=><li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
-      <div className={styles.actions}><Link href="/services" className="btn btn--primary">Explore all treatments</Link><Link href="/testimonials" className="btn btn--ghost">Read client feedback</Link></div>
+      <div className={styles.actions}><Link href="/services" className="btn btn--primary">Explore all treatments</Link><Link href="/testimonials" className="btn btn--ghost">Read client feedback</Link><Link href="/doctors" className="btn btn--ghost">Meet your care team</Link></div>
     </div></section>
     <Locations />
     <ConsultCta />

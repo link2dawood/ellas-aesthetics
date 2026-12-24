@@ -1,3 +1,5 @@
+import PageFaq from "@/components/ui/PageFaq";
+import { pageFaqs } from "@/data/page-faqs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
@@ -49,6 +51,7 @@ export default function SiteMap() {
           ))}
         </div>
       </section>
+      <PageFaq questions={pageFaqs.sitemap} />
     </>
   );
 }
