@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { branchList } from "@/data/branches";
 import { treatmentList } from "@/data/treatments";
 import { site } from "@/data/site";
+import { multanSocialProfiles } from "@/data/social";
 import { whatsAppLink } from "@/lib/whatsapp";
 import styles from "./Footer.module.css";
 
@@ -26,6 +27,12 @@ export default function Footer() {
                 <Icon name="whatsapp" size={18} /> WhatsApp
               </a>
             </div>
+            <div className={styles.follow} aria-label="Official Ella’s social media">
+              <p>Follow Ella’s Multan</p>
+              <div className={styles.networks}>
+                {multanSocialProfiles.map(profile => <a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={`Ella’s Multan on ${profile.name}`}><Icon name={profile.icon} size={19} /><span>{profile.name}</span></a>)}
+              </div>
+            </div>
           </div>
           <nav className={styles.col} aria-label="Footer treatments">
             <h3>Our services</h3>
@@ -34,12 +41,14 @@ export default function Footer() {
                 <li key={t.slug}><Link href={`/treatments/${t.slug}`}>{t.name}</Link></li>
               ))}
               <li><Link href="/services" className={styles.strong}>All treatments</Link></li>
+              <li><Link href="/teen-care">Teen skin &amp; hair care</Link></li>
             </ul>
           </nav>
           <nav className={styles.col} aria-label="Footer clinic pages">
             <h3>Explore Ella’s</h3>
             <ul>
               <li><Link href="/about">About us</Link></li>
+              <li><Link href="/doctors">Our doctors</Link></li>
               <li><Link href="/locations">Locations</Link></li>
               <li><Link href="/gallery">Gallery</Link></li>
               <li><Link href="/reels">Treatment reels</Link></li>

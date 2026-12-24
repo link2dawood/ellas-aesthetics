@@ -1,6 +1,7 @@
 export type IconName =
   | "laser" | "facial" | "skin" | "prp"
   | "pin" | "clock" | "phone" | "star" | "whatsapp" | "instagram"
+  | "facebook" | "tiktok" | "youtube"
   | "arrow" | "chevron" | "menu" | "close" | "check" | "grid" | "play" | "heart" | "share";
 
 interface IconProps {
@@ -20,6 +21,9 @@ const paths: Record<IconName, React.ReactNode> = {
   star: <path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8Z" />,
   whatsapp: <path d="M3.5 20.5 5 16.4A8 8 0 1 1 8 19.3l-4.5 1.2Zm6-9.6c.3 1.5 2.1 3.3 3.6 3.6.5.1 1.2.1 1.6-.4l.5-.7-2-1-.6.7a5.6 5.6 0 0 1-2-2l.7-.6-1-2-.7.5c-.5.4-.5 1.1-.4 1.6Z" />,
   instagram: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="3.8" /><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none" /></>,
+  facebook: <path d="M14 21v-8h3l.5-3H14V7.7c0-1 .5-1.7 1.7-1.7H18V3.2a18 18 0 0 0-2.5-.2C12.6 3 11 4.8 11 7.5V10H8v3h3v8" />,
+  tiktok: <path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5H11m3-8c.6 3.7 2.8 5.5 6.2 5.5v3.1c-2.5 0-4.5-.8-6.2-2" />,
+  youtube: <><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="m10 9 5 3-5 3Z"/></>,
   arrow: <path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5" />,
   chevron: <path d="m7 10 5 5 5-5" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,

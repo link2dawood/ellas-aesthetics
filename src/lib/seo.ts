@@ -2,12 +2,13 @@ import { site } from "@/data/site";
 import type { Branch } from "@/types";
 import type { Metadata } from "next";
 import { pageSearchCopy } from "./search-copy";
+import { multanSocialProfiles } from "@/data/social";
 
 export const siteOrigin = "https://www.ellasaesthetics.pk";
 
 export const publicRoutes = [
   "/", "/about", "/book", "/contact", "/faq", "/gallery",
-  "/locations", "/blog", "/testimonials", "/reels", "/site-map", "/services", "/privacy-policy", "/terms-and-conditions",
+  "/locations", "/teen-care", "/doctors", "/blog", "/testimonials", "/reels", "/site-map", "/services", "/privacy-policy", "/terms-and-conditions",
 ] as const;
 
 export function pageCanonical(path: string): Pick<Metadata, "alternates"> {
@@ -56,12 +57,6 @@ export function homeStructuredData() {
   };
 }
 
-const multanSocialProfiles = [
-  "https://www.instagram.com/ellas_aesthetics_multan/",
-  "https://www.facebook.com/p/Ellas-Aesthetics-61572349804503/",
-  "https://www.youtube.com/@EllasAestheticsclinic",
-];
-
 export function branchStructuredData(branch: Branch) {
   const url = new URL(`/branches/${branch.slug}`, siteOrigin).href;
   const suffix = `, ${branch.city} `;
@@ -84,7 +79,7 @@ export function branchStructuredData(branch: Branch) {
     },
     hasMap: branch.map,
     parentOrganization: { "@id": organizationId },
-    sameAs: branch.slug === "multan" ? multanSocialProfiles : [branch.igUrl],
+    sameAs: branch.slug === "multan" ? multanSocialProfiles.map(profile => profile.href) : [branch.igUrl],
     ...(branch.slug === "multan" ? {
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",

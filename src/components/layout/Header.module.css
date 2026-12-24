@@ -340,3 +340,8 @@
   .navToggle { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { .navLink svg { transition: none; } }
+
+.careCategory { display:grid; gap:.4rem; padding:.75rem; border-top:1px solid var(--line); margin-top:.65rem; }
+.careCategory > span { font:var(--text-caption); text-transform:uppercase; letter-spacing:.08em; color:var(--ink-muted); }
+.categoryLink { display:flex; align-items:center; justify-content:space-between; gap:.5rem; font:var(--text-label); border-radius:var(--radius-sm); min-height:44px; }
+.categoryLink:hover { color:var(--ink); text-decoration:underline; }

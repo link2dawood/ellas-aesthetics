@@ -109,6 +109,7 @@ export default function Header() {
                     </Link>
                   ))}
                 </div>
+                <div className={styles.careCategory}><span>Care by age</span><Link href="/teen-care" className={styles.categoryLink} onClick={closeAll}>Teen skin &amp; hair care <Icon name="arrow" size={16} /></Link></div>
                 <Link href="/services" className={styles.megaFooter} onClick={closeAll}>All treatments <Icon name="arrow" size={16} /></Link>
               </div>
             </div>
@@ -136,6 +137,7 @@ export default function Header() {
               </button>
               <div id="nav-panel-clinic" className={styles.dropdown} aria-labelledby="nav-trigger-clinic" hidden={openMenu !== "clinic"}>
                 <Link href="/about" className={styles.dropdownItem} onClick={closeAll}><strong>About us</strong></Link>
+                <Link href="/doctors" className={styles.dropdownItem} onClick={closeAll}><strong>Our doctors</strong></Link>
                 <Link href="/testimonials" className={styles.dropdownItem} onClick={closeAll}><strong>Client testimonials</strong></Link>
                 <Link href="/contact" className={styles.dropdownItem} onClick={closeAll}><strong>Contact us</strong></Link>
               </div>

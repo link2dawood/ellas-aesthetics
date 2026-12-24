@@ -30,3 +30,9 @@
 .social { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
 @media (max-width: 760px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 1.25rem; } .brand { grid-column: 1 / -1; } .branches { grid-template-columns: 1fr; } .bottom { padding-bottom: 5rem; } }
 @media (max-width: 360px) { .col ul { font-size: .86rem; } .actions { gap: .5rem; } .actions a { padding-inline: .75rem; } }
+
+.follow { margin-top: 1.5rem; }
+.follow p { color: var(--ash-white); font-weight: 600; font-size: .875rem; }
+.networks { display:flex; flex-wrap:wrap; gap: .5rem .9rem; margin-top: .5rem; }
+.networks a { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font-size:.85rem; white-space:nowrap; }
+.networks svg { flex-shrink:0; }

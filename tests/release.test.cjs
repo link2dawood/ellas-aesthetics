@@ -7,7 +7,7 @@ const ts = require('typescript');
 const branches = ['multan', 'karachi', 'bahawalpur'];
 const treatments = ['laser','carbon','hydrafacial','peels','prp','fillers','drips','fat','other'];
 const cityTreatmentRoutes = ['laser', 'hydrafacial'].flatMap(treatment => branches.map(city => `treatments/${treatment}/${city}`));
-const routes = ['site-map', 'faq', 'testimonials', 'blog', 'blog/choose-best-aesthetic-clinic-multan', 'blog/skin-care-clinic-or-dermatologist-multan', 'blog/laser-hair-removal-consultation-multan', 'blog/multan-aesthetic-clinic-first-visit', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
+const routes = ['site-map', 'faq', 'teen-care', 'doctors', 'testimonials', 'blog', 'blog/choose-best-aesthetic-clinic-multan', 'blog/skin-care-clinic-or-dermatologist-multan', 'blog/laser-hair-removal-consultation-multan', 'blog/multan-aesthetic-clinic-first-visit', ...cityTreatmentRoutes, 'index','services','gallery','reels','about','contact','locations','book','privacy-policy','terms-and-conditions', ...branches.map(x => 'branches/'+x), ...treatments.map(x => 'treatments/'+x)];
 const built = name => fs.readFileSync(path.join('.next/server/app', name+'.html'),'utf8');
 test('all public pages render without prices, placeholder reviews or old photos', () => {
   for (const route of routes) {
@@ -519,9 +519,9 @@ test('main navigation uses four accessible parent groups and keeps booking direc
   const nav = page.match(/<nav id="main-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
   const expected = {
-    services: ['/services', ...treatments.map(t=>'/treatments/'+t)],
+    services: ['/teen-care','/services', ...treatments.map(t=>'/treatments/'+t)],
     locations: ['/locations', ...branches.map(b=>'/branches/'+b)],
-    clinic: ['/about','/testimonials','/contact'],
+    clinic: ['/about','/doctors','/testimonials','/contact'],
     resources: ['/gallery','/reels','/blog','/faq']
   };
   for (const [group, links] of Object.entries(expected)) {

@@ -11,7 +11,7 @@ import styles from "./directory.module.css";
 export const metadata: Metadata = pageSeo("/site-map");
 
 const links = [
-  ["/", "Home"], ["/about", "About us"], ["/locations", "All locations"],
+  ["/", "Home"], ["/about", "About us"], ["/doctors", "Our doctors"], ["/locations", "All locations"],
   ["/contact", "Contact"], ["/faq", "Appointment and clinic FAQ"], ["/book", "Appointment information"],
   ["/gallery", "Gallery"], ["/testimonials", "Client testimonials"], ["/blog", "Skin care blog"], ["/reels", "Treatment reels"],
   ["/privacy-policy", "Privacy policy"], ["/terms-and-conditions", "Terms and conditions"],
@@ -31,6 +31,7 @@ export default function SiteMap() {
             <h2>Treatments</h2>
             <ul>
               <li><Link href="/services">All treatments</Link></li>
+              <li><Link href="/teen-care">Teen skin and hair care</Link></li>
               {treatmentList.map((item) => <li key={item.slug}><Link href={`/treatments/${item.slug}`}>{item.name}</Link></li>)}
             </ul>
           </div>
