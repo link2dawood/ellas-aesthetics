@@ -121,7 +121,7 @@
 /* ===== Mega menu ===== */
 .mega {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%);
   width: min(720px, calc(100vw - 48px));
@@ -189,7 +189,7 @@
 /* ===== Locations dropdown ===== */
 .dropdown {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%);
   min-width: 240px;
@@ -244,14 +244,14 @@
   color: var(--ink);
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1060px) {
   .navToggle {
     display: inline-flex;
   }
 
   .nav {
-    position: fixed;
-    inset: calc(var(--header-h) + 38px) 0 auto 0;
+    position: absolute;
+    inset: 100% 0 auto 0;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -259,7 +259,7 @@
     background: var(--surface-raised);
     border-bottom: 1px solid var(--line);
     box-shadow: var(--shadow-soft);
-    max-height: calc(100vh - var(--header-h) - 38px);
+    max-height: calc(100dvh - var(--header-h) - 48px);
     overflow-y: auto;
     display: none;
   }
@@ -311,3 +311,32 @@
   .topbarMeta { gap: .3rem; }
   .social a { min-width: 28px; }
 }
+
+/* Compact disclosure navigation: one open panel at a time. */
+.navLink { white-space: nowrap; cursor: pointer; }
+.navCta { white-space: nowrap; }
+.navLink[aria-expanded="true"] { background: var(--surface-soft); color: var(--ink); }
+.navLink[aria-expanded="true"] svg { transform: rotate(180deg); }
+.navLink svg { transition: transform .18s ease; }
+.mega[hidden], .dropdown[hidden] { display: none; }
+.navLink:focus-visible, .navCta:focus-visible, .navToggle:focus-visible,
+.megaItem:focus-visible, .dropdownItem:focus-visible, .megaFooter:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.mega, .dropdown { z-index: 2; }
+.dropdown { width: max-content; max-width: min(300px, calc(100vw - 32px)); }
+.megaItem strong { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 1061px) and (max-width: 1240px) {
+  .headerInner { gap: var(--space-3); }
+  .nav { gap: 0; }
+  .navLink { padding-inline: 10px; }
+  .navCta { margin-left: .25rem; padding-inline: 16px; }
+  .mega { width: min(590px,calc(100vw - 48px)); }
+}
+@media (max-width: 1060px) {
+  .dropdown { width: 100%; max-width: none; min-width: 0; }
+  .mega, .dropdown { padding-left: .75rem; border-left: 1px solid var(--line); border-radius: 0; }
+  .navLink, .navCta { min-height: 44px; }
+  .navToggle { cursor: pointer; }
+}
+@media (prefers-reduced-motion: reduce) { .navLink svg { transition: none; } }

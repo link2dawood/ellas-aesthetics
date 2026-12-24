@@ -513,3 +513,25 @@ test('reels autoplay only the most visible item and respect manual pause and red
   for(const args of [[false,false,false,false],[true,true,false,false],[true,false,true,false],[true,false,false,true]]) assert.equal(shouldAutoplayReel(...args),false);
   assert.equal((built('reels').match(/data-active-reel="false"/g)||[]).length,10);
 });
+
+test('main navigation uses four accessible parent groups and keeps booking direct', () => {
+  const page = built('index');
+  const nav = page.match(/<nav id="main-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);
+  const expected = {
+    services: ['/services', ...treatments.map(t=>'/treatments/'+t)],
+    locations: ['/locations', ...branches.map(b=>'/branches/'+b)],
+    clinic: ['/about','/testimonials','/contact'],
+    resources: ['/gallery','/reels','/blog','/faq']
+  };
+  for (const [group, links] of Object.entries(expected)) {
+    assert.match(nav,new RegExp('aria-controls="nav-panel-'+group+'" aria-expanded="false"'));
+    const panel = nav.match(new RegExp('<div id="nav-panel-'+group+'"[^>]*>[\\s\\S]*?(?=<button type="button" id="nav-trigger-|<a href="/book"|$)'))?.[0];
+    assert.ok(panel,group);
+    assert.match(panel,/\bhidden\b/);
+    for (const link of links) assert.ok(panel.includes('href="'+link+'"'), group+' '+link);
+  }
+  assert.equal((nav.match(/aria-controls="nav-panel-/g)||[]).length,4);
+  assert.match(nav,/href="\/book"/);
+  assert.match(page,/aria-controls="main-navigation"/);
+});
