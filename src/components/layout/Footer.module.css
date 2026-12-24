@@ -36,3 +36,6 @@
 .networks { display:flex; flex-wrap:wrap; gap: .5rem .9rem; margin-top: .5rem; }
 .networks a { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font-size:.85rem; white-space:nowrap; }
 .networks svg { flex-shrink:0; }
+
+.credits { display: grid; gap: .5rem; min-width: 0; }
+.credits a { color: var(--ash-white); text-decoration: underline; text-underline-offset: 3px; }

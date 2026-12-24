@@ -77,7 +77,10 @@ export default function Footer() {
           </ul>
         </section>
         <div className={styles.bottom}>
-          <p>© {year} {site.name}. All rights reserved.</p>
+          <div className={styles.credits}>
+            <p>© {year} {site.name}. All rights reserved.</p>
+            <p>Developed by <a href="https://dawoodzafar.us/" target="_blank" rel="noopener noreferrer">Dawood Zafar</a></p>
+          </div>
           <div className={styles.socials}>
             <Link href="/privacy-policy" className={styles.social}>Privacy Policy</Link>
             <Link href="/terms-and-conditions" className={styles.social}>Terms &amp; Conditions</Link>
