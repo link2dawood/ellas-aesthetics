@@ -31,3 +31,5 @@ Before launch:
 - [ ] Monitor failures and keep the WhatsApp fallback available.
 
 Keep keys/passwords out of Git, public content, logs and screenshots.
+
+Deployment record: 20261224154250_booking_ops_queue.sql was applied in the SQL editor on December 24, 2026. Queue exists, RLS enabled and anon/authenticated/website-service/mail-worker SELECT privileges denied. The SQL editor does not add CLI migration history automatically.
