@@ -2,7 +2,7 @@
 // Render only reviewed migration source into a single transaction. Never contacts a database.
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const root=path.join(__dirname,'..','supabase','migrations');
-const names=fs.readdirSync(root).filter(f=>/^\d{14}_[a-z0-9_]+\.sql$/.test(f)&&f.slice(0,14)>='20261225155835').sort();
+const names=fs.readdirSync(root).filter(f=>/^\d{14}_[a-z0-9_]+\.sql$/.test(f)&&f.slice(0,14)>='20261225155835'&&f.slice(0,14)<='20261225161500').sort();
 const known=['20261225155835_branch_scoped_staff_crm.sql','20261225160532_clinic_content_cms.sql','20261225160702_crm_dashboard_clients_reporting.sql','20261225160934_crm_phase1_doctors_followup.sql','20261225161057_crm_clinical_private.sql','20261225161500_crm_billing_ledger.sql'];
 if (JSON.stringify(names)!==JSON.stringify(known)) throw Error('Pending migration list differs from reviewed deployment set');
 if(new Set(names.map(f=>f.slice(0,14))).size!==names.length) throw Error('Duplicate migration version');

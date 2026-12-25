@@ -50,9 +50,9 @@ test('adapter invokes only fixed validated operations at the exact HTTPS endpoin
 test('database replay gate is role-limited and prunes nonces',async()=>{
  const fs=require('node:fs');
  const {PGlite}=await import('@electric-sql/pglite');
- const db=new PGlite();
+ const db=new PGlite({extensions:{btree_gist:(await import("@electric-sql/pglite/contrib/btree_gist")).btree_gist}});
  try{
-  await db.exec('create role anon;create role authenticated;create role service_role bypassrls');
+  await db.exec('create role anon;create role authenticated;create role service_role bypassrls');await db.exec(require('./fixtures/supabase-auth.cjs').authFixture);
   for(const f of fs.readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort())
     await db.exec(fs.readFileSync('supabase/migrations/'+f,'utf8'));
   const dead='01'.repeat(16), fresh='02'.repeat(16);

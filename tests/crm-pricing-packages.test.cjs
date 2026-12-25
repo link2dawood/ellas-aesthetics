@@ -1,0 +1,62 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {authFixture}=require('./fixtures/supabase-auth.cjs');
+test('branch-specific pricing, package version snapshots and explicitly authorized financial rollups',async()=>{
+ const {PGlite}=await import('@electric-sql/pglite');
+ const db=new PGlite({extensions:{btree_gist:(await import("@electric-sql/pglite/contrib/btree_gist")).btree_gist}});
+ const ids=Array.from({length:20},(_,i)=>'00000000-0000-4000-8000-'+String(i+1).padStart(12,'0'));
+ const [owner,operator,reception,s1,s2,s3,client,foreign,purchase,payment,use1,use2,use3,expense,otherPurchase]=ids;
+ try{
+ await db.exec('create role anon;create role authenticated;create role service_role bypassrls;'+authFixture);
+ for(const f of fs.readdirSync('supabase/migrations').filter(x=>x.endsWith('.sql')).sort())await db.exec(fs.readFileSync('supabase/migrations/'+f,'utf8'));
+ const call=async(fn,args=[])=>(await db.query('select public.crm_'+fn+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') r',args)).rows[0].r;
+ const login=async(uid,sid,aal='aal2')=>db.query("select set_config('request.jwt.claim.sub',$1,false),set_config('request.jwt.claims',$2,false)",[uid,JSON.stringify({aal,session_id:sid,user_metadata:{role:'owner'}})]);
+ await db.query("insert into ell_aesthetics_private.crm_admins(staff_id) values($1),($2),($3)",[owner,operator,reception]);
+ await db.query("insert into ell_aesthetics_private.crm_staff_branches values($1,'Multan','viewer'),($1,'Karachi','viewer'),($2,'Multan','operator'),($3,'Bahawalpur','operator')",[owner,operator,reception]);
+ await db.query("insert into ell_aesthetics_private.crm_billing_roles values($1,'Multan','viewer'),($1,'Karachi','viewer'),($2,'Multan','operator')",[owner,operator]);
+ await db.query("insert into ell_aesthetics_private.crm_billing_report_owners values($1)",[owner]);
+ await db.query("insert into auth.sessions(id,user_id) values($1,$2),($3,$4),($5,$6)",[s1,owner,s2,operator,s3,reception]);
+ await db.query("insert into ell_aesthetics_private.crm_clients(id,branch,name,email,consent_version) values($1,'Multan','Synthetic','a@example.test','booking-v1'),($2,'Karachi','Foreign','b@example.test','booking-v1')",[client,foreign]);
+ const {rows:[d]}=await db.query("select (now() at time zone 'Asia/Karachi')::date::text as today,((now() at time zone 'Asia/Karachi')::date+1)::text as tomorrow");
+ const {today,tomorrow}=d; const service=(branch='Multan',effective=today,price='100.10',cost='35.00')=>call('service_price_version',[branch,'laser',effective,true,45,price,cost]);
+ const catalog=(branch='Multan',day=today)=>call('pricing_catalog',[branch,day]);
+ const version=(day=today,price='240.00',off='40.00',sessions=2)=>call('package_version',['Multan','two-visits',day,'laser','Synthetic package',sessions,30,price,off,true]);
+ const buy=(id=purchase,c=client,effective=today)=>call('package_purchase',['Multan',id,c,'two-visits',effective,today]);
+ const use=(id=use1,branch='Multan')=>call('package_use',[branch,id,purchase]);
+ const roll=(branches=['Multan','Karachi'])=>call('financial_rollup',[branches,today,today]);
+ await db.exec('set role anon');await assert.rejects(catalog(),/permission denied/);
+ await db.exec('reset role;set role service_role');await assert.rejects(catalog(),/permission denied/);
+ await db.exec('reset role;set role authenticated');
+ await login(reception,s3);assert.equal(await catalog('Bahawalpur'),null);assert.equal(await service('Bahawalpur'),false);
+ await login(operator,s2,'aal1');assert.equal(await catalog(),null);assert.equal(await service(),false);
+ await login(operator,s2);
+ assert.deepEqual(await catalog(),{packages:[],services:[]});
+ assert.equal(await service('Karachi'),false);assert.equal(await service('Multan',today,'100.101'),false);assert.equal(await service('Multan',today,'100.10','-1'),false);
+ assert.equal(await service(),true);assert.equal(await service(),true);assert.equal(await service('Multan',today,'101.10'),false);
+ assert.equal(await service('Multan',tomorrow,'110.00'),true);
+ assert.equal((await catalog()).services[0].price,'100.10');assert.equal((await catalog('Multan',tomorrow)).services[0].price,'110.00');
+ assert.equal(await version(today,'240.00','240.00'),false);assert.equal(await version(),true);assert.equal(await version(),true);
+ assert.equal(await version(tomorrow,'300.00','50.00',3),true);
+ assert.equal(await buy(purchase,foreign),false);assert.equal(await buy(purchase,client,tomorrow),false);
+ assert.equal(await buy(),true);assert.equal(await buy(),true);
+ assert.equal(await use(),false); // not yet paid
+ assert.equal(await call('billing_payment',['Multan',payment,purchase,'200.00','cash']),true);
+ assert.equal(await use(use1,'Karachi'),false);assert.equal(await use(),true);assert.equal(await use(),true);assert.equal(await use(use2),true);assert.equal(await use(use3),false);
+ const [balance]=await call('package_balances',['Multan',client]);
+ assert.equal(balance.session_count,2);assert.equal(balance.list_price,'240.00');assert.equal(balance.discount,'40.00');assert.equal(balance.remaining_sessions,0);
+ assert.equal(await call('package_balances',['Multan',foreign]),null);
+ assert.equal(await call('billing_expense',['Multan',expense,'Rent','20.00']),true);
+ assert.equal(await roll(['Multan']),null);
+ await login(owner,s1);assert.equal(await version(),false);assert.equal(await service(),false);
+ const summary=await roll();assert.equal(summary.issued,'200.00');assert.equal(summary.receipts,'200.00');assert.equal(summary.expenses,'20.00');assert.equal(summary.outstanding,'0.00');assert.equal(summary.branches.length,2);
+ assert.equal(await roll(['Multan','Bahawalpur']),null);assert.equal(await roll(['Multan','Multan']),null);
+ await assert.rejects(db.query('select * from ell_aesthetics_private.crm_purchased_packages'),/permission denied/);
+ await assert.rejects(db.query("update ell_aesthetics_private.crm_branch_service_prices set price=0"),/permission denied/);
+ await db.exec('reset role');
+ assert.equal((await db.query("select count(*)::int n from ell_aesthetics_private.crm_pricing_events")).rows[0].n,7);
+ // Snapshots and original invoice amount survive later price changes; direct access is only the migration/database owner.
+ const saved=(await db.query('select total::text from ell_aesthetics_private.crm_invoices where id=$1',[purchase])).rows[0];
+ assert.equal(saved.total,'200.00');
+ await db.query("delete from ell_aesthetics_private.crm_staff_branches where staff_id=$1 and branch='Karachi'",[owner]);
+ await db.exec('set role authenticated');assert.equal(await roll(),null);
+ }finally{await db.close();}
+});

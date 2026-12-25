@@ -5,8 +5,8 @@ test('exact pending migration bundle atomically creates private non-fabricated h
  try {
   await db.exec('create role anon;create role authenticated;create role service_role bypassrls;'+authFixture);
   const names=fs.readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort();
-  const pending=names.filter(n=>n.startsWith('20261225'));
-  for(const f of names.filter(n=>!pending.includes(n))) await db.exec(fs.readFileSync('supabase/migrations/'+f,'utf8'));
+  const pending=names.filter(n=>n.slice(0,14)>='20261225155835'&&n.slice(0,14)<='20261225161500');
+  for(const f of names.filter(n=>n.slice(0,14)<'20261225155835')) await db.exec(fs.readFileSync('supabase/migrations/'+f,'utf8'));
   // Failed preflight must abort before applying changes or fabricating history.
   const sql=execFileSync(process.execPath,['scripts/render-crm-migration-bundle.cjs'],{encoding:'utf8'});
   await db.exec(sql);
