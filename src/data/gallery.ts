@@ -36,7 +36,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   { id: "karachi-gbp-interior", branch: "karachi", title: "Karachi clinic interior", alt: "An arched alcove with a chair in the Karachi clinic.", src: "/media/karachi-gbp-interior.webp", width: 765, height: 1020, position: "center" },
   { id: "karachi-gbp-corridor", branch: "karachi", title: "Karachi clinic corridor", alt: "Warm-lit hallway with a waiting bench inside Ella’s Karachi clinic.", src: "/media/karachi-gbp-corridor.webp", width: 765, height: 1020, position: "center" },
   { id: "bahawalpur-clinic-storefront", branch: "bahawalpur", title: "Bahawalpur clinic storefront", alt: "Illuminated Ella’s Aesthetics storefront signage in Bahawalpur.", src: "/media/clinic-bahawalpur-storefront.webp", width: 1440, height: 900 },
-  { id: "bahawalpur-clinic-reception", branch: "bahawalpur", title: "Bahawalpur clinic reception", alt: "Ella’s Aesthetics Bahawalpur clinic reception and waiting area.", src: "/media/clinic-bahawalpur-reception.webp", width: 1440, height: 1080 },
+  { id: "bahawalpur-clinic-reception", branch: "bahawalpur", title: "Bahawalpur clinic reception", alt: "Ella’s Aesthetics Bahawalpur reception, seating and illuminated ceiling logo.", src: "/media/clinic-bahawalpur-reception-2026.webp", width: 1280, height: 800 },
   { id: "bahawalpur-gbp-exterior", branch: "bahawalpur", title: "Bahawalpur clinic entrance", alt: "Illuminated Ella’s Aesthetics sign above the Bahawalpur clinic entrance.", src: "/media/bahawalpur-gbp-exterior.webp", width: 765, height: 1020, position: "center 28%" },
   {
     id: "carbon-laser-hands-photo",

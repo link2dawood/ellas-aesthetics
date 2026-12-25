@@ -5,3 +5,5 @@ On 23 December 2026 the owner supplied `AE LOGO-01.png` (gray mark) and `AE LOGO
 On 25 December 2026 the owner supplied new photographs of the Bahawalpur branch. The landscape reception photo (IMG_9113.jpg) is the source of `public/media/clinic-bahawalpur-reception.webp` (1440 × 1080). Visitors in the background have been obscured for privacy, and image metadata has been removed. The original is not included. The existing Bahawalpur entrance photo remains in the gallery.
 
 Later on 25 December, following the owner’s feedback, the primary Bahawalpur location photo was changed to the actual illuminated storefront sign, cropped from the supplied IMG_9112.jpg at 1440 × 900 to match the location card ratio. The crop excludes road traffic and people and metadata is not retained. The reception photo and original entrance photo remain in the gallery.
+
+The owner selected option A on 25 December: the brightened reception crop from IMG_9115.jpg. It is now the primary location photo and gallery reception photo (1280 × 800, with background staff obscured). The original is not published. The storefront remains a separate gallery image.
