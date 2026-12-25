@@ -682,3 +682,15 @@ test('WhatsApp calls to action use the accessible green brand variant', () => {
   assert.match(fs.readFileSync('src/app/globals.css','utf8'), /\.btn--whatsapp\s*\{[^}]*background: #087a45;[^}]*color: #fff;/);
   assert.match(fs.readFileSync('src/components/layout/FloatingWhatsApp.module.css','utf8'), /background: #087a45;[^}]*color: #fff;/);
 });
+
+
+test('all eight supplied Bahawalpur source photographs are represented on the correct branch page', () => {
+  const { galleryPhotos } = load('src/data/gallery.ts');
+  const expected = ['bahawalpur-storefront-9111','bahawalpur-clinic-storefront','bahawalpur-reception-wide','bahawalpur-storefront-9114','bahawalpur-clinic-reception','bahawalpur-storefront-9116','bahawalpur-storefront-9117','bahawalpur-reception-9118'];
+  for (const id of expected) {
+    const photo = galleryPhotos.find(p=>p.id===id);
+    assert.ok(photo && photo.branch==='bahawalpur', id);
+    assert.ok(built('branches/bahawalpur').includes(photo.src), id);
+    assert.ok(fs.statSync('public'+photo.src).size<500_000, id);
+  }
+});
