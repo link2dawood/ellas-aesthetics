@@ -124,10 +124,11 @@ test('staff HTTP entry rejects cross-origin actions and protects a mock authenti
  const env={STAFF_CRM_ENABLED:'1',STAFF_SITE_ORIGIN:origin,STAFF_SUPABASE_URL:'https://testproject.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test_fixture'};
  const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
  const realFetch=global.fetch,calls=[];
+ const pendingToken='x.'+Buffer.from(JSON.stringify({aal:'aal1',iat:Math.floor(Date.now()/1000)})).toString('base64url')+'.synthetic';
  const ref='00000000-0000-4000-8000-000000000001';
  global.fetch=async(url,opts)=>{
   calls.push([url,opts]);
-  if(url.endsWith('/auth/v1/token?grant_type=password')) return Response.json({access_token:'pending-token',expires_in:900});
+  if(url.endsWith('/auth/v1/token?grant_type=password')) return Response.json({access_token:pendingToken,expires_in:900});
   if(url.endsWith('/auth/v1/user')) return Response.json({factors:[{id:ref,status:'verified',factor_type:'totp'}]});
   if(url.endsWith('/challenge')) return Response.json({id:ref});
   if(url.endsWith('/verify')) return Response.json({access_token:'synthetic-token',expires_in:900});
@@ -148,10 +149,10 @@ test('staff HTTP entry rejects cross-origin actions and protects a mock authenti
   const login=await mod.exports.POST(post('action=login&email=test%40example.test&password=Synthetic123'));
   assert.equal(login.status,200);
   assert.match(await login.text(),/six-digit code/);
-  assert.match(login.headers.get('set-cookie'),/__Host-ellas_staff_mfa=pending-token/);
-  assert.equal(calls.length,1);
+  assert.ok(login.headers.get('set-cookie').includes('__Host-ellas_staff_mfa='+pendingToken));
+  assert.equal(calls.length,2);
   assert.match(await (await mod.exports.POST(post('action=mfa&code=123456'))).text(),/window expired/);
-  const verified=await mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded',cookie:'__Host-ellas_staff_mfa=pending-token'},body:'action=mfa&code=123456'}));
+  const verified=await mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded',cookie:'__Host-ellas_staff_mfa='+pendingToken},body:'action=mfa&code=123456'}));
   assert.equal(verified.status,303);
   const cookie=verified.headers.get('set-cookie');
   for(const attr of ['Max-Age=600','Secure','HttpOnly','SameSite=strict','Path=/']) assert.ok(cookie.toLowerCase().includes(attr.toLowerCase()));
@@ -166,4 +167,58 @@ test('staff HTTP entry rejects cross-origin actions and protects a mock authenti
   global.fetch=realFetch;
   for(const [k,v] of Object.entries(saved)) if(v===undefined) delete process.env[k]; else process.env[k]=v;
  }
+});
+
+test('preapproved first-login TOTP setup uses one-time private key, short pending session and AAL2 database verification',async()=>{
+ const {NextRequest}=require('next/server'), ts=require('typescript'),Module=require('node:module');
+ const file=require('node:path').resolve('src/app/staff/route.ts'),mod=new Module(file,module);
+ mod.filename=file;mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+ const origin='https://staff.example.test',endpoint=origin+'/staff',uid='00000000-0000-4000-8000-000000000001',factor='00000000-0000-4000-8000-000000000002';
+ const env={STAFF_CRM_ENABLED:'1',STAFF_SITE_ORIGIN:origin,STAFF_SUPABASE_URL:'https://testproject.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test_fixture',STAFF_TOTP_ENROLL_EMAIL:'approved@example.test',STAFF_TOTP_ENROLL_UID:uid};
+ const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
+ const realFetch=global.fetch,calls=[],mkToken=age=>'x.'+Buffer.from(JSON.stringify({aal:'aal1',iat:Math.floor(Date.now()/1000)-age})).toString('base64url')+'.fixture';
+ const pending=mkToken(0),stale=mkToken(180);
+ const key='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let state='none',approved=false,confirmed=true,dbAllowed=true;
+ global.fetch=async(url,o)=>{
+  const body=o.body?JSON.parse(o.body):{};calls.push([url,body]);
+  if(url.endsWith('/token?grant_type=password'))return Response.json({access_token:pending,expires_in:600});
+  if(url.endsWith('/auth/v1/user'))return Response.json({id:approved?uid:factor,email:approved?'approved@example.test':'unknown@example.test',email_confirmed_at:confirmed?'2026-01-01T00:00:00Z':null,factors:state==='none'?[]:[{id:factor,status:state,factor_type:'totp'}]});
+  if(url.endsWith('/auth/v1/factors')){state='unverified';return Response.json({id:factor,totp:{secret:key,uri:'never-render-this-uri'}});}
+  if(url.endsWith('/challenge'))return Response.json({id:uid});
+  if(url.endsWith('/verify')){if(body.code!=='123456')return Response.json({}, {status:400});state='verified';return Response.json({access_token:'synthetic-aal2',expires_in:600});}
+  if(url.endsWith('/crm_list'))return Response.json(dbAllowed?{branches:[{branch:'Multan',role:'operator'}],bookings:[]}:null);
+  if(url.includes('/logout'))return new Response(null,{status:204});
+  return Response.json({}, {status:400});
+ };
+ const post=(body,token='',extra='',source=origin)=>mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers:{origin:source,'content-type':'application/x-www-form-urlencoded',...(token?{cookie:'__Host-ellas_staff_mfa='+token+extra}:{})},body}));
+ try{
+  const denied=await post('action=login&email=unknown%40example.test&password=Synthetic123');
+  assert.match(await denied.text(),/Authenticator setup is unavailable/);
+  assert.ok(!calls.some(([u])=>u.endsWith('/auth/v1/factors')));
+  assert.match(await (await post('action=mfa_enroll',pending)).text(),/unavailable/);
+  approved=true;confirmed=false;
+  assert.match(await (await post('action=mfa_enroll',pending)).text(),/unavailable/);
+  confirmed=true;
+  assert.equal((await post('action=mfa_enroll',pending,'','https://other.example')).status,403);
+  assert.match(await (await post('action=mfa_enroll',stale)).text(),/unavailable/);
+  assert.match(await (await post('action=mfa_enroll')).text(),/window expired/);
+  const pre=await post('action=login&email=approved%40example.test&password=Synthetic123');
+  assert.match(await pre.text(),/Begin authenticator setup/);
+  const enrolled=await post('action=mfa_enroll',pending);
+  assert.equal(enrolled.headers.get('cache-control'),'private, no-store, max-age=0');
+  const html=await enrolled.text();assert.match(html,new RegExp(key));assert.ok(!html.includes('never-render-this-uri'));
+  const factorCookie=enrolled.headers.get('set-cookie');assert.ok(factorCookie.includes('__Host-ellas_staff_mfa_factor='+factor));assert.ok(factorCookie.includes('HttpOnly'));assert.ok(!factorCookie.includes(key));
+  assert.match(await (await post('action=mfa_enroll',pending)).text(),/unavailable/);
+  assert.match(await (await post('action=mfa&code=123456',pending)).text(),/No verified authenticator/);
+  assert.match(await (await post('action=mfa&code=123456',stale,'; __Host-ellas_staff_mfa_factor='+factor)).text(),/window expired/);
+  const err=await post('action=mfa&code=000000',pending,'; __Host-ellas_staff_mfa_factor='+factor);
+  const errText=await err.text();assert.match(errText,/Verification failed/);assert.ok(!errText.includes(key));
+  dbAllowed=false;
+  assert.match(await (await post('action=mfa&code=123456',pending,'; __Host-ellas_staff_mfa_factor='+factor)).text(),/Verification failed/);
+  dbAllowed=true;
+  const verified=await post('action=mfa&code=123456',pending,'; __Host-ellas_staff_mfa_factor='+factor);
+  assert.equal(verified.status,303);assert.ok(verified.headers.get('set-cookie').includes('__Host-ellas_staff=synthetic-aal2'));assert.ok(verified.headers.get('set-cookie').includes('__Host-ellas_staff_mfa_factor=;'));
+  const out=await mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded',cookie:'__Host-ellas_staff=synthetic-aal2'},body:'action=logout'}));
+  assert.equal(out.status,303);assert.ok(out.headers.get('set-cookie').includes('__Host-ellas_staff=;'));assert.ok(calls.some(([u])=>u.includes('/logout')));
+ }finally{global.fetch=realFetch;for(const [k,v] of Object.entries(saved))if(v===undefined)delete process.env[k];else process.env[k]=v;}
 });

@@ -2,16 +2,13 @@ import { NextRequest } from "next/server";
 import { cmsBranches, cmsTemplates, cmsSections, isNotice } from "@/lib/clinic-cms";
 import { cmsConfig, cmsRpc } from "@/lib/clinic-cms-server";
 
-const headers = {"Content-Type":"text/html; charset=utf-8", "Cache-Control":"no-store, private", "X-Robots-Tag":"noindex, nofollow", "Referrer-Policy":"no-referrer", "X-Content-Type-Options":"nosniff", "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
-const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
-function page(body: string, status=200) {
-  return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clinic CMS</title><style>body{font:16px system-ui;max-width:950px;margin:auto;padding:24px;color:#222}article{padding:20px;border:1px solid #bbb;border-radius:12px;margin:16px 0}button,select{font:inherit;padding:8px;margin:6px}small{display:block}a{color:#24576d}blockquote{background:#f2f2f2;padding:12px}</style><main><a href="/staff">Staff dashboard</a><h1>Clinic content</h1>'+body+'</main></html>',{status,headers});
-}
+import { staffPage,staffEscape as esc,staffHeaders as headers } from "../../../lib/staff-shell.cjs";
+function page(body:string,status=200,authenticated=false) {return staffPage("Content CMS",body,{status,active:"/staff/content",authenticated});}
 function token(req: NextRequest) { const t = req.cookies.get("__Host-ellas_staff")?.value; return t && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t) && t.length < 8192 ? t : null; }
 const cfg = () => cmsConfig();
 type Row = { section:keyof typeof cmsSections; branch: string; role: "editor"|"publisher"; version:number; stateVersion:number; publishedTemplate:string|null; publishedVersion:number|null; revisions: {version:number;template:string;created_at:string}[]; events:{version:number;action:string;actor:string;created_at:string}[] };
 function render(rows: Row[]) {
-  return '<p>Choose a vetted clinic notice, save a new draft, and have a publisher approve it. Public notices never contain pricing, medical claims, patient media, or custom HTML.</p>' + rows.map(row => {
+  return '<p>Choose a reviewed template, save a draft, and have a publisher approve it. Public rendering stays disabled until separately authorized. Public notices never contain pricing, medical claims, patient media, or custom HTML.</p>' + rows.map(row => {
     const current=row.revisions.find(r=>r.version===row.version);
     const published=row.publishedTemplate ? {version:row.publishedVersion??0,template:row.publishedTemplate,created_at:""} : undefined;
     const preview=(r: typeof current)=>r && isNotice({branch:row.branch,section:row.section,template:r.template}) ? esc(cmsTemplates[r.template as keyof typeof cmsTemplates]) : 'No notice';
@@ -24,7 +21,7 @@ export async function GET(req: NextRequest) {
   const config=cfg(), t=token(req);
   if(!config) return page("CMS is disabled.",404);
   if(!t) return page("Sign in and verify MFA from the staff dashboard.",401);
-  try { const data=await cmsRpc(config,"cms_list",t); if(!Array.isArray(data)||!data.length) return page("CMS access requires an approved branch role and MFA.",403); return page(render(data as Row[])); } catch { return page("CMS temporarily unavailable.",503); }
+  try { const data=await cmsRpc(config,"cms_list",t); if(!Array.isArray(data)||!data.length) return page("CMS access requires an approved branch role and MFA.",403); return page(render(data as Row[]),200,true); } catch { return page("CMS temporarily unavailable.",503); }
 }
 export async function POST(req: NextRequest) {
   const config=cfg(), t=token(req);

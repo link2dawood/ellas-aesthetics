@@ -66,7 +66,7 @@ test('billing ledger uses exact PKR, independent branch permission, immutable re
 test('billing HTTP route rejects tamper and requires same origin, staff token and enabled mode',async()=>{
  const ts=require('typescript'),Module=require('node:module'),{NextRequest}=require('next/server'),path=require('node:path');
  const file=path.resolve('src/app/staff/billing/route.ts'), mod=new Module(file,module);
- mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+ mod.filename=file;mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
  const {GET,POST}=mod.exports, oldFetch=global.fetch,env={...process.env};
  try{
  const origin='https://clinic.example.test';
@@ -88,4 +88,35 @@ test('billing HTTP route rejects tamper and requires same origin, staff token an
  assert.equal(JSON.parse(calls.at(-1).options.body).p_amount,'2.50');
  process.env.STAFF_BILLING_ENABLED='0';assert.equal((await GET(req())).status,404);
  }finally{global.fetch=oldFetch;for(const k of Object.keys(process.env)) if(!(k in env))delete process.env[k];Object.assign(process.env,env);}
+});
+
+test('finance UI displays only RPC-authorized pricing/rollup, safely dispatches package actions',async()=>{
+ const ts=require('typescript'),Module=require('node:module'),{NextRequest}=require('next/server'),path=require('node:path');
+ const file=path.resolve('src/app/staff/billing/route.ts'), mod=new Module(file,module);
+ mod.filename=file;mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+ const {GET,POST}=mod.exports,oldFetch=global.fetch,env={...process.env};
+ const origin='https://clinic.example.test',id='00000000-0000-4000-8000-000000000001';
+ try{
+ Object.assign(process.env,{STAFF_CRM_ENABLED:'1',STAFF_BILLING_ENABLED:'1',STAFF_SITE_ORIGIN:origin,STAFF_SUPABASE_URL:'https://test.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test'});
+ const totals={issued:'0.00',receipts:'0.00',expenses:'0.00',outstanding:'0.00'};
+ let owner=false,role='operator';const calls=[];
+ global.fetch=async(url,o)=>{
+ const key=url.split('/').pop();calls.push([key,JSON.parse(o.body)]);
+ const data=key==='crm_billing_branches'?[{branch:'Multan',role}]:key==='crm_billing_dashboard'?{...totals,role,clients:[{id,name:'Synthetic <script>'}],services:[{slug:'laser',name:'Laser'}],categories:[],invoices:[]}:key==='crm_pricing_catalog'?{services:[{service_slug:'laser',effective_on:'2026-12-25',available:true,duration_minutes:45,price:'100.00',internal_cost:null}],packages:[{package_id:'test',effective_on:'2026-12-25',name:'Synthetic package',session_count:2,validity_days:30,list_price:'100.00',discount:'10.00',net_price:'90.00',available:true}]}:key==='crm_financial_rollup'?owner?{...totals,branches:[{...totals,branch:'Multan'}]}:null:key==='crm_package_balances'?[{id,package_name:'Synthetic package',expires_on:'2028-01-01',session_count:2,remaining_sessions:1,paid_amount:'90.00',list_price:'100.00',discount:'10.00'}]:true;
+ return new Response(JSON.stringify(data));
+ };
+ const req=(method='GET',body='')=>new NextRequest(origin+'/staff/billing',{method,headers:{origin,cookie:'__Host-ellas_staff=opaque','content-type':'application/x-www-form-urlencoded'},body:method==='POST'?body:undefined});
+ let body=await (await GET(req())).text();assert.match(body,/Service price history/);assert.match(body,/Synthetic package/);assert.doesNotMatch(body,/Consolidated report/);assert.doesNotMatch(body,/<script>/);
+ owner=true;body=await (await GET(req())).text();assert.match(body,/Consolidated report/);
+ role='viewer';body=await (await GET(req())).text();assert.doesNotMatch(body,/Add a service price version/);assert.doesNotMatch(body,/Add package version/);
+ role='operator';
+ const prefix='branch=Multan&id='+id+'&action=';
+ const service=prefix+'service_version&service=laser&effective=2026-12-25&available=yes&duration=45&price=100.10';
+ assert.equal((await POST(req('POST',service.replace('100.10','100.101')))).status,400);
+ assert.equal((await POST(req('POST',service))).status,303);assert.equal(calls.at(-1)[0],'crm_service_price_version');
+ const buy=prefix+'package_purchase&client='+id+'&due=2026-12-25&offer=test%7C2026-12-25';
+ assert.equal((await POST(req('POST',buy))).status,303);assert.equal(calls.at(-1)[0],'crm_package_purchase');
+ const balance=await POST(req('POST',prefix+'package_balances&client='+id));assert.match(await balance.text(),/1 of 2 sessions remaining/);
+ assert.equal((await POST(req('POST',prefix+'package_use&purchase='+id))).status,400);
+ }finally{global.fetch=oldFetch;for(const k of Object.keys(process.env))if(!(k in env))delete process.env[k];Object.assign(process.env,env);}
 });

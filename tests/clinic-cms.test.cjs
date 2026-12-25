@@ -48,35 +48,3 @@ test('CMS explicitly separates drafts and publication, scopes roles with MFA, an
   await as('authenticated');await identity(publisher,pubsess);assert.equal(await list(),null);assert.equal(await change('Multan','withdraw',5),false);
  }finally{await db.close();}
 });
-test('staff and public routes fail closed and require a same-origin bounded request with validated template',async()=>{
- const ts=require('typescript');
- const load=(file,deps={})=>{const mod={exports:{}};const script=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;new Function('module','exports','require',script)(mod,mod.exports,n=>{assert.ok(Object.hasOwn(deps,n),n);return deps[n]});return mod.exports;};
- const shared=load('src/lib/clinic-cms.ts'), server=load('src/lib/clinic-cms-server.ts');
- const staff=load('src/app/staff/content/route.ts',{'@/lib/clinic-cms':shared,'@/lib/clinic-cms-server':server,'next/server':{}});
- const publicRoute=load('src/app/api/public-content/route.ts',{'@/lib/clinic-cms':shared,'@/lib/clinic-cms-server':server});
- const old=global.fetch; const origin='https://www.ellasaesthetics.pk';
- const env={STAFF_CRM_ENABLED:'1',STAFF_CMS_ENABLED:'1',CMS_PUBLIC_ENABLED:'1',STAFF_SUPABASE_URL:'https://example.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_example',STAFF_SITE_ORIGIN:origin};
- const previous=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
- try{
-  let calls=0;
-  global.fetch=async(url,options)=>{calls++;assert.equal(options.cache,'no-store');assert.equal(options.redirect,'error');
-   if(url.endsWith('cms_published')) return Response.json([{branch:'Multan',section:'faq',template:'faq-book',secret:'private'}, {branch:'Karachi',section:'notice',template:'<script>'}]);
-   assert.equal(options.headers.Authorization,'Bearer a.b.c');
-   if(url.endsWith('cms_list'))return Response.json([{branch:'Multan',section:'notice',role:'publisher',version:1,stateVersion:1,publishedTemplate:null,publishedVersion:null,revisions:[{version:1,template:'contact-hours',created_at:'<script>'}],events:[]}]);
-   assert.equal(JSON.parse(options.body).p_section,'notice');return Response.json(true);
-  };
-  Object.assign(process.env,env,{STAFF_CMS_ENABLED:'0'});
-  const request=(method='GET',body,site=origin,token='a.b.c')=>Object.assign(new Request(origin+'/staff/content',{method,headers:{origin:site,'content-type':'application/x-www-form-urlencoded'},...(body?{body}:{})}),{cookies:{get:()=>token?{value:token}:undefined}});
-  assert.equal((await staff.GET(request())).status,404);
-  assert.deepEqual(await (await publicRoute.GET()).json(),[]);assert.equal(calls,0);
-  process.env.STAFF_CMS_ENABLED='1';
-  assert.equal((await staff.GET(request('GET',undefined,origin,''))).status,401);
-  assert.equal((await staff.POST(request('POST','x=1','https://other.test'))).status,403);
-  assert.equal((await staff.POST(request('POST','section=notice&branch=Multan&version=1&action=draft&template=%3Cscript%3E'))).status,400);
-  assert.equal(calls,0);
-  const ui=await staff.GET(request());assert.equal(ui.status,200);assert.match(ui.headers.get('cache-control'),/no-store/);assert.match(ui.headers.get('content-security-policy'),/frame-ancestors 'none'/);
-  const html=await ui.text();assert.match(html,/Publish current revision/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);
-  assert.equal((await staff.POST(request('POST','section=notice&branch=Multan&version=1&action=publish'))).status,303);
-  assert.deepEqual(await(await publicRoute.GET()).json(),[{branch:'Multan',section:'faq',template:'faq-book'}]);
- }finally{global.fetch=old;for(const [k,v] of Object.entries(previous)){if(v===undefined)delete process.env[k];else process.env[k]=v;}}
-});

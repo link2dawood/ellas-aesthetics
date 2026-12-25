@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 const cookie = "__Host-ellas_staff";
 const pending = "__Host-ellas_staff_mfa";
+const pendingFactor = "__Host-ellas_staff_mfa_factor";
 const uuid = /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const path = "/staff";
 const stateNames: Record<string, string> = {new:"New",contacted:"Contacted",confirmed:"Confirmed",cancelled:"Cancelled",closed:"Closed"};
@@ -56,8 +57,30 @@ function dashboard(q: Queue, failed=false, view?:ReportView) {
     return `<article><h2>${h(b.name)}</h2><p class="meta">${h(b.branch)} · ${h(stateNames[b.status])} · ${h(b.created_at.slice(0,10))}</p><p>${[b.email,b.phone].filter(Boolean).map(h).join(" · ")}</p><p><small>Reference: ${h(b.reference)}</small></p>${booked ? `<p>Confirmed slot: ${h(time(booked.starts_at))}</p>` : ""}${assign}${followForm}${allowed ? `<form class="actions" method="post" action="${path}"><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="${h(b.reference)}"><input type="hidden" name="expected" value="${h(b.status)}"><label>Next status <select name="next">${allowed.map(x=>`<option value="${x}">${stateNames[x]}</option>`).join("")}</select></label><button>Save status</button></form>` : ""}</article>`;
   }).join("") || "<p>No appointment requests for your assigned branches.</p>"}${panels}`,200,true);
 }
-function mfa(note="") {
-  return page(`<form class="login" method="post" action="${path}"><input type="hidden" name="action" value="mfa"><p>Enter the current six-digit code from your enrolled authenticator app.</p>${note ? `<p class="notice" role="status">${h(note)}</p>` : ""}<label>Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button>Verify</button> <a href="${path}">Start over</a></form>`);
+type Factor={id:string;status:string;factor_type:string};
+type AuthUser={id?:string;email?:string;email_confirmed_at?:string;factors?:Factor[]};
+const cookieOptions={secure:true,httpOnly:true,sameSite:"strict" as const,path:"/"};
+function activeFactors(user:AuthUser|null){
+ return Array.isArray(user?.factors) ? user.factors.filter(f=>f && f.factor_type==="totp" && uuid.test(f.id)) : [];
+}
+function canEnroll(user:AuthUser|null){
+ const email=process.env.STAFF_TOTP_ENROLL_EMAIL?.trim().toLowerCase(),id=process.env.STAFF_TOTP_ENROLL_UID;
+ return !!email&&!!id&&uuid.test(id)&&user?.id===id&&user.email?.trim().toLowerCase()===email&&typeof user.email_confirmed_at==="string"&&Number.isFinite(Date.parse(user.email_confirmed_at));
+}
+// Only used after Supabase has cryptographically accepted the token via /user, to shorten the pending window.
+function recentPendingToken(token:string){
+ try {const parts=token.split(".");if(parts.length!==3)return false;
+  const claims=JSON.parse(Buffer.from(parts[1]??"","base64url").toString("utf8"));
+  const now=Math.floor(Date.now()/1000);
+  return Number.isInteger(claims.iat)&&claims.iat<=now+5&&now-claims.iat<=120&&claims.aal==="aal1";
+ }catch{return false;}
+}
+function setupPrompt(){
+ return page(`<form class="login" method="post" action="${path}"><p>Your clinic has approved first-time authenticator setup. Use an authenticator app you control and save your setup key privately.</p><button name="action" value="mfa_enroll">Begin authenticator setup</button></form>`);
+}
+function mfa(note="",setupKey?:string) {
+ const help=setupKey?`<p>In your authenticator app choose manual key entry, account "Ella staff", time-based (TOTP). The setup key is displayed only once. Do not share or save it in chat.</p><p class="notice"><code>${h(setupKey)}</code></p>`:"";
+ return page(`<form class="login" method="post" action="${path}"><input type="hidden" name="action" value="mfa"><p>Enter the current six-digit code from your enrolled authenticator app.</p>${help}${note ? `<p class="notice" role="status">${h(note)}</p>` : ""}<label>Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button>Verify</button></form><form method="post" action="${path}"><button name="action" value="logout">Start over securely</button></form>`);
 }
 async function request(c: Config, endpoint: string, body: object | null, token?: string) {
   try {
@@ -119,16 +142,40 @@ export async function POST(req: NextRequest) {
     const session=await request(c,"/auth/v1/token?grant_type=password",{email,password});
     const token=session?.access_token;
     if(typeof token!=="string" || token.length>3200) return login("Sign-in failed or staff access has not been assigned.");
-    const result=mfa();
-    result.cookies.set(pending,token,{secure:true,httpOnly:true,sameSite:"strict",path:"/",maxAge:120});
+      const user=await request(c,"/auth/v1/user",null,token) as AuthUser|null;
+    if(!user||!recentPendingToken(token))return login("Sign-in failed. Try again.");
+    const factors=activeFactors(user);
+    const result=factors.some(f=>f.status==="verified") ? mfa() :
+     canEnroll(user)&&factors.length===0 ? setupPrompt() : login("Authenticator setup is unavailable. Contact your clinic administrator.");
+    if(!factors.some(f=>f.status==="verified")&&!(canEnroll(user)&&factors.length===0)) {
+      await request(c,"/auth/v1/logout?scope=local",{},token);
+      result.cookies.set(pending,"",{...cookieOptions,maxAge:0});
+    } else result.cookies.set(pending,token,{...cookieOptions,maxAge:120});
+    result.cookies.set(pendingFactor,"",{...cookieOptions,maxAge:0});
+    return result;
+  }
+  if(action==="mfa_enroll") {
+    const token=req.cookies.get(pending)?.value;
+    if(!token)return login("Your verification window expired. Sign in again.");
+    const user=await request(c,"/auth/v1/user",null,token) as AuthUser|null;
+    if(!user||!recentPendingToken(token)||!canEnroll(user)||activeFactors(user).length!==0)
+      return login("Authenticator setup is unavailable. Contact your clinic administrator.");
+    const factor=await request(c,"/auth/v1/factors",{factor_type:"totp",friendly_name:"Ella staff authenticator"},token);
+    const id=factor?.id,secret=factor?.totp?.secret;
+    if(typeof id!=="string"||!uuid.test(id)||typeof secret!=="string"||!/^[A-Z2-7]{16,128}={0,6}$/i.test(secret))
+      return login("Authenticator setup could not be completed. Contact your clinic administrator.");
+    const result=mfa("",secret);
+    result.cookies.set(pendingFactor,id,{...cookieOptions,maxAge:120});
     return result;
   }
   if(action==="mfa") {
     const token=req.cookies.get(pending)?.value, code=form.get("code");
     if(!token) return login("Your verification window expired. Sign in again.");
     if(!code || !/^\d{6}$/.test(code)) return mfa("Enter a six-digit code.");
-    const user=await request(c,"/auth/v1/user",null,token);
-    const factor=Array.isArray(user?.factors) ? user.factors.find((f: {status:string;factor_type:string;id:string})=>f?.status==="verified" && f.factor_type==="totp" && uuid.test(f.id)) : null;
+    const user=await request(c,"/auth/v1/user",null,token) as AuthUser|null;
+    if(!user||!recentPendingToken(token))return login("Your verification window expired. Sign in again.");
+    const factors=activeFactors(user),enrolling=req.cookies.get(pendingFactor)?.value;
+    const factor=factors.find(f=>f.status==="verified") ?? (canEnroll(user)&&enrolling&&uuid.test(enrolling)?factors.find(f=>f.status==="unverified"&&f.id===enrolling):undefined);
     if(!factor) return login("No verified authenticator is available. Contact your clinic administrator.");
     const base="/auth/v1/factors/"+factor.id;
     const challenge=await request(c,base+"/challenge",{},token);
@@ -137,7 +184,8 @@ export async function POST(req: NextRequest) {
     const verified=session?.access_token;
     if(typeof verified!=="string" || verified.length>3200 || !(await queue(c,verified))) return mfa("Verification failed or staff access has not been assigned.");
     const result=redirect(c);
-    result.cookies.set(pending,"",{secure:true,httpOnly:true,sameSite:"strict",path:"/",maxAge:0});
+    result.cookies.set(pending,"",{...cookieOptions,maxAge:0});
+    result.cookies.set(pendingFactor,"",{...cookieOptions,maxAge:0});
     result.cookies.set(cookie,verified,{secure:true,httpOnly:true,sameSite:"strict",path:"/",maxAge:Math.min(600,Math.max(0,Number(session.expires_in)||0))});
     return result;
   }
@@ -146,7 +194,8 @@ export async function POST(req: NextRequest) {
     if(current) await request(c,"/auth/v1/logout?scope=local",{},current);
     const result=redirect(c);
     result.cookies.set(cookie,"",{secure:true,httpOnly:true,sameSite:"strict",path:"/",maxAge:0});
-    result.cookies.set(pending,"",{secure:true,httpOnly:true,sameSite:"strict",path:"/",maxAge:0});
+    result.cookies.set(pending,"",{...cookieOptions,maxAge:0});
+    result.cookies.set(pendingFactor,"",{...cookieOptions,maxAge:0});
     return result;
   }
   const token=req.cookies.get(cookie)?.value;

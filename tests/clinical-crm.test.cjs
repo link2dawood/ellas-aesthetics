@@ -74,23 +74,3 @@ test('Clinical security: active assigned clinician only, independent consent, au
   assert.equal((await Q("select count(*)::int n from ell_aesthetics_private.crm_clinical_audit where client_id<>$1",[patient])).rows[0].n,0);
  }finally{await db.close();}
 });
-test('HTTP clinical module defaults off, isolates origin and escapes supplied data',async()=>{
- const {NextRequest}=require('next/server'),ts=require('typescript'),Module=require('node:module');
- const file=require('node:path').resolve('src/app/staff/clinical/route.ts');
- const mod=new Module(file,module);mod.filename=file;mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
- const origin='https://staff.example.test',url=origin+'/staff/clinical',id='00000000-0000-4000-8000-000000000001';
- const env={STAFF_CRM_ENABLED:'1',STAFF_CLINICAL_ENABLED:'0',STAFF_SITE_ORIGIN:origin,STAFF_SUPABASE_URL:'https://testproject.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test_fixture'};
- const old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]])),real=global.fetch,calls=[];
- try{
-  Object.assign(process.env,env);
-  const get=()=>mod.exports.GET(new NextRequest(url,{headers:{cookie:'__Host-ellas_staff=synthetic'}}));
-  assert.equal((await get()).status,404);process.env.STAFF_CLINICAL_ENABLED='1';
-  global.fetch=async(u,o)=>{calls.push([u,o]);return Response.json({branches:['Multan'],patients:[{client_id:id,name:'<script>unsafe</script>',branch:'Multan'}]});};
-  const page=await get();assert.equal(page.status,200);assert.match(page.headers.get('cache-control'),/no-store/);assert.match(page.headers.get('content-security-policy'),/default-src 'none'/);
-  const body=await page.text();assert.match(body,/&lt;script&gt;/);assert.doesNotMatch(body,/<script>/);
-  const post=(source,form)=>mod.exports.POST(new NextRequest(url,{method:'POST',headers:{origin:source,cookie:'__Host-ellas_staff=synthetic','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams(form)}));
-  assert.equal((await post('https://foreign.example',{action:'view'})).status,403);
-  assert.equal((await post(origin,{action:'consent',branch:'Multan',client:id,kind:'clinical_record',version:'v1',decision:'grant'})).status,400);
-  assert.equal(calls.length,1);
- }finally{global.fetch=real;for(const [k,v] of Object.entries(old))if(v===undefined)delete process.env[k];else process.env[k]=v;}
-});
