@@ -85,3 +85,35 @@ test('doctor windows forbid cross-branch overlaps, slots cannot be double booked
   assert.equal((await db.query("select count(*)::int n from ell_aesthetics_private.crm_calendar_events where operation='book'")).rows[0].n,1);
  }finally{await db.close();}
 });
+test('calendar route enforces flags, authenticated branch permissions and origin checks',async()=>{
+ const {NextRequest}=require('next/server'),ts=require('typescript'),Module=require('node:module'),file=require('node:path').resolve('src/app/staff/calendar/route.ts');
+ const mod=new Module(file,module);mod.filename=file;mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+ const env={STAFF_CRM_ENABLED:'1',STAFF_CALENDAR_ENABLED:'0',STAFF_SITE_ORIGIN:'https://staff.example.test',STAFF_SUPABASE_URL:'https://testproject.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test'};
+ const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);const original=global.fetch;
+ try{
+  const endpoint=env.STAFF_SITE_ORIGIN+'/staff/calendar',headers={cookie:'__Host-ellas_staff=synthetic',origin:env.STAFF_SITE_ORIGIN,'content-type':'application/x-www-form-urlencoded'};
+  assert.equal((await mod.exports.GET(new NextRequest(endpoint))).status,404);
+  process.env.STAFF_CALENDAR_ENABLED='1';assert.equal((await mod.exports.GET(new NextRequest(endpoint))).status,401);
+  assert.equal((await mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers:{...headers,origin:'https://elsewhere.example'},body:'action=book'}))).status,403);
+  global.fetch=async(url)=>url.endsWith('crm_phase2_access')?Response.json([{branch:'Multan',role:'viewer'}]):url.endsWith('crm_manual_list')?Response.json([]):url.endsWith('crm_dashboard')?Response.json({clients:[]}):Response.json({doctors:[],windows:[],slots:[],requests:[],appointments:[],reminders_enabled:false});
+  const allowed=await mod.exports.GET(new NextRequest(endpoint,{headers}));assert.equal(allowed.status,200);assert.match(await allowed.text(),/No availability windows/);
+  assert.equal((await mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers,body:'action=open_window&branch=Multan'}))).status,403);
+  const reqId='00000000-0000-4000-8000-000000000001',doctor='00000000-0000-4000-8000-000000000002',client='00000000-0000-4000-8000-000000000003',free='00000000-0000-4000-8000-000000000004',occupied='00000000-0000-4000-8000-000000000005';
+  const start=new Date(Date.now()+86400000).toISOString(),end=new Date(Date.now()+90000000).toISOString(),calls=[];
+  global.fetch=async(url,options)=>{const body=JSON.parse(options.body);calls.push([url,body]);
+   if(url.endsWith('crm_phase2_access'))return Response.json([{branch:'Multan',role:'operator'}]);
+   if(url.endsWith('crm_manual_list'))return Response.json([{id:reqId,client_id:client,status:'contacted'}]);
+   if(url.endsWith('crm_dashboard'))return Response.json({clients:[{id:client,name:'Synthetic <client>'}]});
+   if(url.endsWith('crm_calendar'))return Response.json({doctors:[{id:doctor,name:'Synthetic doctor',designation:'Synthetic'}],windows:[{doctor_id:doctor,starts_at:start,ends_at:end}],slots:[{id:free,starts_at:start,ends_at:end,booking_id:null,manual_request_id:null},{id:occupied,starts_at:start,ends_at:end,booking_id:null,manual_request_id:reqId}],requests:[],manual_requests:[{id:reqId,client_id:client}],appointments:[],reminders_enabled:false});
+   return Response.json(true);
+  };
+  const dashboard=await mod.exports.GET(new NextRequest(endpoint,{headers}));assert.equal(dashboard.status,200);
+  const html=await dashboard.text();assert.ok(html.includes('Synthetic &lt;client&gt;'));assert.ok(!html.includes('value="'+occupied+'"'));assert.ok(html.includes('value="manual:'+reqId+'"'));assert.ok(html.includes('aria-current="page"'));
+  const submit=body=>mod.exports.POST(new NextRequest(endpoint,{method:'POST',headers,body}));
+  assert.equal((await submit('action=manual_create&branch=Multan&request='+reqId+'&client='+client)).status,400);
+  assert.equal((await submit('action=manual_create&branch=Multan&request='+reqId+'&client='+client+'&consent=yes')).status,303);
+  assert.equal((await submit('action=book&branch=Multan&source=manual:'+reqId+'&doctor='+doctor+'&slot='+free)).status,303);
+  assert.equal(calls.find(x=>x[0].endsWith('crm_manual_doctor_book'))[1].p_request,reqId);
+
+ }finally{global.fetch=original;for(const [k,v] of Object.entries(saved))if(v===undefined)delete process.env[k];else process.env[k]=v;}
+});

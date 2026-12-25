@@ -55,3 +55,32 @@ test('patient identities require explicit approved cross-branch linking and neve
   assert.equal((await db.query("select count(*)::int n from ell_aesthetics_private.crm_clients where consent_version='lead-converted-v1'")).rows[0].n,1);
  }finally{await db.close();}
 });
+test('phase-two module remains disabled without both flags and refuses cross-site input',async()=>{
+ const {NextRequest}=require('next/server'),ts=require('typescript'),Module=require('node:module'),file=require('node:path').resolve('src/app/staff/leads/route.ts');
+ const mod=new Module(file,module);mod.filename=file;mod.paths=module.paths;mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+ const env={STAFF_CRM_ENABLED:'1',STAFF_PHASE2_ENABLED:'0',STAFF_SITE_ORIGIN:'https://staff.example.test',STAFF_SUPABASE_URL:'https://testproject.supabase.co',STAFF_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test'};
+ const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
+ const realFetch=global.fetch;const calls=[];
+ try{
+  const url=env.STAFF_SITE_ORIGIN+'/staff/leads';
+  assert.equal((await mod.exports.GET(new NextRequest(url))).status,404);
+  process.env.STAFF_PHASE2_ENABLED='1';
+  assert.equal((await mod.exports.GET(new NextRequest(url))).status,401);
+  assert.equal((await mod.exports.POST(new NextRequest(url,{method:'POST',headers:{origin:'https://other.example','content-type':'application/x-www-form-urlencoded'},body:'action=create'}))).status,403);
+  const reqHeaders={cookie:'__Host-ellas_staff=synthetic',origin:env.STAFF_SITE_ORIGIN,'content-type':'application/x-www-form-urlencoded'};
+  global.fetch=async(url,options)=>{calls.push([url,JSON.parse(options.body)]);assert.equal(options.headers.Authorization,'Bearer synthetic');
+   if(url.endsWith('crm_phase2_access'))return Response.json([{branch:'Multan',role:'operator',coordinator:false}]);
+   if(url.endsWith('crm_lead_list'))return Response.json([{id:'00000000-0000-4000-8000-000000000001',name:'<synthetic>',stage:'new'}]);
+   return Response.json(true);
+  };
+  const allowed=await mod.exports.GET(new NextRequest(url,{headers:reqHeaders}));
+  assert.equal(allowed.status,200);const html=await allowed.text();assert.ok(html.includes('&lt;synthetic&gt;'));assert.ok(!html.includes('<synthetic>'));
+  assert.equal((await mod.exports.GET(new NextRequest(url+'?branch=Karachi',{headers:reqHeaders}))).status,403);
+  const post=body=>mod.exports.POST(new NextRequest(url,{method:'POST',headers:reqHeaders,body}));
+  assert.equal((await post('action=create&branch=Multan&name=Test&email=test%40example.test')).status,400);
+  assert.equal((await post('action=create&branch=Karachi&name=Test&email=test%40example.test&consent=yes')).status,403);
+  assert.equal((await post('action=link&first=00000000-0000-4000-8000-000000000001&second=00000000-0000-4000-8000-000000000002&consent=yes')).status,400);
+  assert.equal((await post('action=create&branch=Multan&name=Test&email=test%40example.test&consent=yes')).status,303);
+  assert.equal(calls.filter(x=>x[0].endsWith('crm_lead_create')).length,1);
+ }finally{global.fetch=realFetch;for(const [k,v] of Object.entries(saved))if(v===undefined)delete process.env[k];else process.env[k]=v;}
+});
