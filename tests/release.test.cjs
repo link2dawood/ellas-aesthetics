@@ -238,9 +238,9 @@ test('branch photos accurately represent each location without fallback', () => 
       assert.ok(built(route).includes(src), route);
     }
   }
-  assert.equal(branches.bahawalpur.photo, '/media/clinic-bahawalpur-reception.webp');
+  assert.equal(branches.bahawalpur.photo, '/media/clinic-bahawalpur-storefront.webp');
   assert.equal(branches.bahawalpur.photoCity, undefined);
-  assert.match(branches.bahawalpur.photoAlt, /Bahawalpur clinic reception/);
+  assert.match(branches.bahawalpur.photoAlt, /storefront signage in Bahawalpur/);
   for (const route of ['index', 'locations', 'gallery', 'contact', 'branches/bahawalpur']) {
     assert.ok(built(route).includes(branches.bahawalpur.photo), route);
   }
@@ -252,7 +252,7 @@ test('location cards keep clinic photos and omit the repeated branch logos', () 
     const html = built(route);
     assert.match(html, /clinic-karachi-reception\.webp/);
     assert.match(html, /clinic-multan-reception\.webp/);
-    assert.match(html, /clinic-bahawalpur-reception\.webp/);
+    assert.match(html, /clinic-bahawalpur-storefront\.webp/);
     assert.doesNotMatch(html, /branch-(?:karachi|multan|bahawalpur)\.svg/);
   }
 });
@@ -296,7 +296,7 @@ test('branch structured data matches the right address, phone, and map', () => {
   const expected = {
     multan: ['Multan', '60000', '+923000557102', 'nSa7XMANdWzP9YbY7', '/media/clinic-multan-reception.webp'],
     karachi: ['Karachi', '75500', '+923000557101', 'yHE7YxaCiZFfnyxc6', '/media/clinic-karachi-reception.webp'],
-    bahawalpur: ['Bahawalpur', '63100', '+923000557103', 'MoLGJeGCy2ToqH6G6', '/media/clinic-bahawalpur-reception.webp'],
+    bahawalpur: ['Bahawalpur', '63100', '+923000557103', 'MoLGJeGCy2ToqH6G6', '/media/clinic-bahawalpur-storefront.webp'],
   };
   for (const [slug, [city, postalCode, phone, mapsId, photo]] of Object.entries(expected)) {
     const data = [...built('branches/' + slug).matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
